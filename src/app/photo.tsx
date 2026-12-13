@@ -187,9 +187,11 @@ export default function PhotoCoachScreen() {
             <View style={[styles.corner, styles.bl]} />
             <View style={[styles.corner, styles.br]} />
           </View>
-          <View style={styles.hintPill}>
-            <Text style={styles.hintText}>{shot.hint}</Text>
-          </View>
+          {cameraUsable && (
+            <View style={styles.hintPill}>
+              <Text style={styles.hintText}>{shot.hint}</Text>
+            </View>
+          )}
         </View>
       </View>
 
