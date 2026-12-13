@@ -26,7 +26,11 @@ export type Item = {
   /** Couleur du fond de la photo d'exemple */
   backdrop: string;
   purchasePrice: number;
+  /** Prix d'achat pas encore renseigné (article ajouté depuis une photo) */
+  purchaseUnknown?: boolean;
   price: number;
+  /** Vraie photo de l'article (prise ou importée) */
+  photoUri?: string;
   status: ItemStatus;
   addedAt: Date;
   soldAt?: Date;

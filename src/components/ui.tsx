@@ -182,7 +182,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  content: { paddingHorizontal: 20, paddingBottom: 32, gap: 14 },
+  // Marge basse : le dernier élément ne passe jamais sous la barre du bas ni sous le bouton Scanner.
+  content: { paddingHorizontal: 20, paddingBottom: 96, gap: 14 },
   title: { fontSize: 26, fontWeight: '800', color: colors.text, letterSpacing: -0.5, marginTop: 6 },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, ...shadow },
   chipRow: { gap: 8, paddingRight: 20 },

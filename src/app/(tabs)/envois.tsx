@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { GarmentPhoto } from '@/components/GarmentPhoto';
+import { ItemThumb } from '@/components/ItemThumb';
 import { Badge, Card, Chip, ChipRow, Screen } from '@/components/ui';
 import type { ShipmentStatus } from '@/data/demo';
 import { SHIPMENT_STATUS } from '@/data/labels';
@@ -52,7 +52,7 @@ export default function EnvoisScreen() {
         return (
           <Card key={s.id} style={styles.card}>
             <View style={styles.top}>
-              {item && <GarmentPhoto garment={item.garment} hue={item.hue} backdrop={item.backdrop} size={56} radius={12} />}
+              {item && <ItemThumb item={item} size={56} radius={12} />}
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={styles.name} numberOfLines={1}>
                   {item?.name ?? 'Article'}

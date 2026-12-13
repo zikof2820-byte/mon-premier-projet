@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { DailyChart } from '@/components/DailyChart';
-import { GarmentPhoto } from '@/components/GarmentPhoto';
+import { ItemThumb } from '@/components/ItemThumb';
 import { Card, Chip, Screen } from '@/components/ui';
 import { startOfToday } from '@/data/demo';
 import { useStore } from '@/data/store';
@@ -83,7 +83,7 @@ export default function AccueilScreen() {
         ) : (
           sales.slice(0, 5).map((i, idx) => (
             <View key={i.id} style={[styles.saleRow, idx > 0 && styles.saleBorder]}>
-              <GarmentPhoto garment={i.garment} hue={i.hue} backdrop={i.backdrop} size={48} radius={12} />
+              <ItemThumb item={i} size={48} radius={12} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.saleName} numberOfLines={1}>
                   {i.name}
