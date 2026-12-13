@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Revendo",
+    "slug": "revendo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#7C3AED",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Revendo utilise l'appareil photo pour photographier tes articles.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Revendo accède à tes photos pour importer les images de tes articles.",
+          "cameraPermission": "Revendo utilise l'appareil photo pour photographier tes articles.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "scheme": "revendo"
+  }
+}
