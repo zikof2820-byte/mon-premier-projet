@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b1f2a">
 <title>Parking Rush</title>
+<meta name="claude:search" content="Jeu de puzzle de parking : fais glisser ou touche les voitures pour libérer la sortie de ta voiture. 1000 niveaux, défi du jour, modes Chrono et Sans faute, trophées et garage de voitures et de parkings à débloquer. Style dessin animé coloré, jouable sur téléphone. Ressemble aux casse-têtes de voitures bloquées.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1020,7 +1021,7 @@ function loading(on,txt){$('loading').classList.toggle('on',on);if(txt)$('loadTx
 $('bSettings').onclick=()=>{AU.init();AU.tap();const sw=(k,l)=>`<div class="toggle">${l}<div class="sw ${S[k]?'on':''}" data-k="${k}"></div></div>`;
  modal(`<h2>Réglages</h2>${sw('music','🎵 Musique')}${sw('sound','🔊 Sons')}${sw('vib','📳 Vibrations')}<p class="small" style="margin-top:12px">Niveaux terminés : ${Object.keys(S.stars).length}/1000 · Parties : ${S.played}</p><div class="row"><button class="btn" id="rst">Réinitialiser</button><button class="btn primary" onclick="closeModal()">OK</button></div>`);
  document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{S[s.dataset.k]=!S[s.dataset.k];s.classList.toggle('on',S[s.dataset.k]);save();AU.tap();vib(20);if(s.dataset.k==='music')MUSIC.sync()});
- $('rst').onclick=()=>{if(confirm('Effacer toute ta progression ?')){S=Object.assign({},DEF,{daily:{},stars:{},best:{},themes:['b3_0'],heroes:['s0_8'],ach:{},streak:{n:0,last:''}});save();applyTheme();closeModal();updHome();updCoins();toast('Progression effacée')}}};
+ $('rst').onclick=()=>{AU.tap();modal(`<h2>Tout effacer ?</h2><p>Tes niveaux, étoiles, pièces, trophées et achats seront perdus.</p><div class="row"><button class="btn" id="rNo">Annuler</button><button class="btn primary" id="rYes">Effacer</button></div>`);$('rNo').onclick=()=>{AU.tap();closeModal()};$('rYes').onclick=()=>{S=Object.assign({},DEF,{daily:{},stars:{},best:{},themes:['b3_0'],heroes:['s0_8'],ach:{},streak:{n:0,last:''}});save();applyTheme();closeModal();updHome();updCoins();toast('Progression effacée')}}};
 
 /* ================= BOUCLE ================= */
 function loop(){T++;drawAmbient(T);if(conf.length)drawConf();else if(T%30===0)topc.clearRect(0,0,VW,VH);
