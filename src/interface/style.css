@@ -1,0 +1,476 @@
+/* ---------- Base : plein écran, aucun zoom ni sélection ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0f14;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+#app {
+  position: fixed;
+  inset: 0;
+}
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* marges de sécurité (encoche de l'iPhone) */
+:root {
+  --sl: max(12px, env(safe-area-inset-left));
+  --sr: max(12px, env(safe-area-inset-right));
+  --st: max(10px, env(safe-area-inset-top));
+  --sb: max(12px, env(safe-area-inset-bottom));
+}
+
+/* ---------- Boutons du haut ---------- */
+.hud-btn {
+  font: 600 14px/1 inherit;
+  font-family: inherit;
+  color: #fff;
+  background: rgba(15, 18, 26, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hud-btn:active {
+  background: rgba(255, 106, 19, 0.7);
+}
+.hud-btn.big {
+  font-size: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 106, 19, 0.85);
+}
+.top-left {
+  position: absolute;
+  top: var(--st);
+  left: var(--sl);
+}
+.top-right {
+  position: absolute;
+  top: var(--st);
+  right: var(--sr);
+}
+.fps {
+  position: absolute;
+  bottom: calc(var(--sb) - 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 11px/1 ui-monospace, Menlo, monospace;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Compteur (vitesse, rapport, compte-tours) ---------- */
+#dash {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--st) - 14px);
+  transform: translateX(-50%) scale(0.8);
+  transform-origin: 50% 0;
+  width: 260px;
+  height: 150px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+#tacho {
+  position: absolute;
+  inset: 0;
+  width: 260px;
+  height: 150px;
+}
+.dash-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62px;
+  text-align: center;
+}
+.speed {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.unit {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+.gear {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 106, 19, 0.92);
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Commandes tactiles ---------- */
+.pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(15, 18, 26, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  touch-action: none;
+  transition: transform 0.05s, background 0.05s;
+}
+.pad.pressed {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.35);
+}
+#steer-zone {
+  position: absolute;
+  left: var(--sl);
+  bottom: var(--sb);
+  width: 270px;
+  height: 190px;
+}
+#arrows {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  gap: 14px;
+}
+.arrow {
+  width: 118px;
+  height: 118px;
+  font-size: 44px;
+  border-radius: 50%;
+}
+#touch-wheel {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 180px;
+  height: 180px;
+  touch-action: none;
+}
+#touch-wheel-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 16px solid rgba(25, 28, 36, 0.78);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.wheel-spoke {
+  position: absolute;
+  background: rgba(25, 28, 36, 0.78);
+}
+.wheel-spoke.h {
+  left: 0;
+  right: 0;
+  top: calc(50% - 9px);
+  height: 18px;
+}
+.wheel-spoke.v {
+  left: calc(50% - 9px);
+  width: 18px;
+  top: 50%;
+  bottom: 0;
+}
+.wheel-top {
+  position: absolute;
+  left: calc(50% - 6px);
+  top: -16px;
+  width: 12px;
+  height: 16px;
+  background: #ff6a13;
+  border-radius: 3px;
+}
+.wheel-hub {
+  position: absolute;
+  left: calc(50% - 22px);
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ff6a13;
+}
+#gyro-box {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+#gyro-indicator {
+  width: 160px;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(15, 18, 26, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+#gyro-needle {
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: #ff6a13;
+}
+.gyro-msg {
+  font-size: 13px;
+  max-width: 240px;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* on n'affiche que la direction choisie */
+#arrows,
+#touch-wheel,
+#gyro-box {
+  display: none;
+}
+body[data-steering='arrows'] #arrows {
+  display: flex;
+}
+body[data-steering='wheel'] #touch-wheel {
+  display: block;
+}
+body[data-steering='gyro'] #gyro-box {
+  display: flex;
+}
+body[data-gyro='active'] #btn-gyro-enable {
+  display: none;
+}
+body:not([data-gyro='active']) #btn-recenter,
+body:not([data-gyro='active']) #gyro-indicator {
+  display: none;
+}
+
+#pedal-zone {
+  position: absolute;
+  right: var(--sr);
+  bottom: var(--sb);
+  display: grid;
+  grid-template-columns: 112px 112px;
+  grid-template-rows: 70px 150px;
+  gap: 12px;
+}
+.pedal {
+  font-size: 15px;
+  letter-spacing: 1px;
+  grid-row: 2;
+}
+.pedal.brake {
+  grid-column: 1;
+  background: rgba(120, 20, 20, 0.45);
+}
+.pedal.throttle {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  background: rgba(20, 110, 50, 0.45);
+}
+.pedal.brake.pressed {
+  background: rgba(230, 40, 40, 0.7);
+}
+.pedal.throttle.pressed {
+  background: rgba(40, 200, 90, 0.7);
+}
+.handbrake {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 13px;
+  line-height: 1.1;
+  border-radius: 14px;
+}
+.handbrake.pressed {
+  background: rgba(255, 106, 19, 0.75);
+}
+
+/* petits écrans (téléphones compacts) */
+@media (max-height: 380px) {
+  .arrow {
+    width: 96px;
+    height: 96px;
+    font-size: 36px;
+  }
+  #touch-wheel {
+    width: 150px;
+    height: 150px;
+  }
+  #pedal-zone {
+    grid-template-columns: 96px 96px;
+    grid-template-rows: 58px 120px;
+  }
+  #dash {
+    transform: translateX(-50%) scale(0.68);
+  }
+}
+
+/* ---------- Panneau Réglages ---------- */
+#settings {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--st) var(--sr) var(--sb) var(--sl);
+}
+#settings.hidden {
+  display: none;
+}
+.panel {
+  width: min(620px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(20, 23, 31, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.panel-body {
+  overflow-y: auto;
+  padding: 6px 16px 16px;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+.panel section {
+  margin-top: 10px;
+}
+.panel h3 {
+  margin: 8px 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ff8a4c;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 15px;
+}
+.row > span {
+  flex: 0 0 120px;
+}
+.row.toggle > span,
+#gyro-status-text {
+  flex: 1;
+}
+.row input[type='range'] {
+  flex: 1;
+  accent-color: #ff6a13;
+  height: 28px;
+  touch-action: none;
+}
+.row input[type='checkbox'] {
+  width: 26px;
+  height: 26px;
+  accent-color: #ff6a13;
+}
+.row output {
+  flex: 0 0 56px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.segmented {
+  display: flex;
+  gap: 8px;
+}
+.segmented button {
+  flex: 1;
+  font: 600 15px inherit;
+  font-family: inherit;
+  padding: 12px 8px;
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+.segmented button.active {
+  background: #ff6a13;
+  border-color: #ff6a13;
+}
+.help p {
+  margin: 4px 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+#btn-defaults {
+  margin-top: 16px;
+}
+
+/* ---------- Message "tourne ton téléphone" ---------- */
+#rotate-hint {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: #0d0f14;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  padding: 24px;
+}
+.phone-icon {
+  font-size: 56px;
+  animation: turn 1.8s ease-in-out infinite;
+}
+@keyframes turn {
+  0%,
+  30% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate-hint {
+    display: flex;
+  }
+}

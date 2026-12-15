@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0d0f14" />
+    <title>Jeu GT</title>
+  </head>
+  <body data-steering="arrows">
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- Haut de l'écran -->
+      <button id="btn-reset" class="hud-btn top-left" type="button">↺ Remettre sur la piste</button>
+      <div id="fps" class="fps"></div>
+      <button id="btn-settings" class="hud-btn top-right" type="button" aria-label="Réglages">⚙ Réglages</button>
+
+      <!-- Compteur -->
+      <div id="dash">
+        <canvas id="tacho" width="260" height="150"></canvas>
+        <div class="dash-center">
+          <div id="speed" class="speed">0</div>
+          <div class="unit">km/h</div>
+        </div>
+        <div id="gear" class="gear">1</div>
+      </div>
+
+      <!-- Direction (à gauche) -->
+      <div id="steer-zone">
+        <div id="arrows">
+          <div id="btn-left" class="pad arrow">◀</div>
+          <div id="btn-right" class="pad arrow">▶</div>
+        </div>
+        <div id="touch-wheel">
+          <div id="touch-wheel-rim">
+            <div class="wheel-spoke h"></div>
+            <div class="wheel-spoke v"></div>
+            <div class="wheel-top"></div>
+            <div class="wheel-hub"></div>
+          </div>
+        </div>
+        <div id="gyro-box">
+          <button id="btn-gyro-enable" class="hud-btn big" type="button">Activer le gyroscope</button>
+          <button id="btn-recenter" class="hud-btn" type="button">⊙ Recentrer</button>
+          <div id="gyro-indicator"><div id="gyro-needle"></div></div>
+          <div id="gyro-msg" class="gyro-msg"></div>
+        </div>
+      </div>
+
+      <!-- Pédales (à droite) -->
+      <div id="pedal-zone">
+        <div id="btn-handbrake" class="pad handbrake">Frein<br />à main</div>
+        <div id="btn-brake" class="pad pedal brake">FREIN</div>
+        <div id="btn-throttle" class="pad pedal throttle">ACCÉL.</div>
+      </div>
+
+      <!-- Panneau Réglages -->
+      <div id="settings" class="hidden" role="dialog" aria-label="Réglages">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Réglages</h2>
+            <button id="btn-close-settings" class="hud-btn" type="button">✕ Fermer</button>
+          </div>
+          <div class="panel-body">
+            <section>
+              <h3>Direction</h3>
+              <div class="segmented" id="seg-steering">
+                <button type="button" data-mode="arrows">Flèches</button>
+                <button type="button" data-mode="wheel">Volant</button>
+                <button type="button" data-mode="gyro">Gyroscope</button>
+              </div>
+            </section>
+            <section id="gyro-settings">
+              <h3>Gyroscope</h3>
+              <label class="row">
+                <span>Sensibilité</span>
+                <input id="in-gyro-sens" type="range" />
+                <output id="out-gyro-sens"></output>
+              </label>
+              <label class="row toggle">
+                <span>Inverser le sens</span>
+                <input id="in-gyro-invert" type="checkbox" />
+              </label>
+              <div class="row">
+                <span id="gyro-status-text">—</span>
+                <button id="btn-recenter-2" class="hud-btn" type="button">⊙ Recentrer</button>
+              </div>
+            </section>
+            <section>
+              <h3>Caméra</h3>
+              <label class="row">
+                <span>Distance</span>
+                <input id="in-cam-dist" type="range" />
+                <output id="out-cam-dist"></output>
+              </label>
+              <label class="row">
+                <span>Hauteur</span>
+                <input id="in-cam-height" type="range" />
+                <output id="out-cam-height"></output>
+              </label>
+              <label class="row">
+                <span>Angle de vue</span>
+                <input id="in-cam-fov" type="range" />
+                <output id="out-cam-fov"></output>
+              </label>
+            </section>
+            <section>
+              <h3>Graphismes</h3>
+              <label class="row toggle">
+                <span>Qualité haute (ombres détaillées)</span>
+                <input id="in-quality" type="checkbox" />
+              </label>
+            </section>
+            <section class="help">
+              <h3>Clavier (sur ordinateur)</h3>
+              <p>Flèches ou ZQSD/WASD : conduire · Espace : frein à main · R : remettre sur la piste</p>
+              <p>À l'arrêt, garder le frein appuyé pour passer la marche arrière.</p>
+            </section>
+            <button id="btn-defaults" class="hud-btn" type="button">Rétablir les réglages par défaut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message "tourne ton téléphone" -->
+      <div id="rotate-hint">
+        <div class="phone-icon">📱</div>
+        <p>Tourne ton téléphone en mode paysage</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
