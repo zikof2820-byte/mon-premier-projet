@@ -32,9 +32,9 @@ params! {
     /// Stabilité de la direction.
     inertia = 0.08,
     /// Part de la vitesse adverse prise en compte dans l'anticipation.
-    lead = 0.85,
+    lead = 1.0,
     /// Incertitude sur la position future de la cible.
-    evade = 0.55,
+    evade = 0.9,
     /// Chance minimale de toucher avec 3, 2 et 1 munitions.
     fire3 = 0.30,
     fire2 = 0.42,
@@ -52,6 +52,14 @@ params! {
     prefer = 0.82,
     /// Prudence en survie solo.
     solo_caution = 1.4,
+    /// Prudence en repli, avec ou vers le ballon, à l'assaut du coffre.
+    fear_retreat = 2.0,
+    fear_ball = 0.8,
+    fear_siege = 0.8,
+    /// Priorité donnée aux objectifs de chaque mode face au combat.
+    w_gems = 1.0,
+    w_ball = 1.0,
+    w_heist = 1.0,
 }
 impl Params {
     pub fn from_json(s: &str) -> Result<Self, String> {

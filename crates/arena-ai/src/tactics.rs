@@ -157,6 +157,17 @@ pub fn goals(c: &Ctx) -> Vec<Goal> {
         ModeKind::Heist => heist(c, &mut g),
         ModeKind::Knockout => knockout(c, &mut g),
     }
+    let w = match c.o.mode {
+        ModeKind::Gems => c.p.w_gems,
+        ModeKind::Ball => c.p.w_ball,
+        ModeKind::Heist => c.p.w_heist,
+        _ => 1.0,
+    };
+    for x in &mut g {
+        if !matches!(x.intent, Intent::Fight | Intent::Retreat) {
+            x.score *= w;
+        }
+    }
     if g.is_empty() {
         g.push(Goal { intent: Intent::Hold, pos: me, stop: 1.0, score: 0.1 });
     }

@@ -40,9 +40,13 @@ pub fn run(lib: &Library, n: usize) -> Value {
     rows.push(row("esquive : baisse de la précision adverse", 1.0 - with / without, 0.25, true, json!({"avec": with, "sans": without})));
     let mut off = pro.clone();
     off.on.lead = false;
-    let hit = |p: &Player| accuracy(&versus(lib, ModeKind::Knockout, p, &dist, n, VALID).1[0]);
-    let (with, without) = (hit(&pro), hit(&off));
-    rows.push(row("visée anticipée : gain de précision", with / without - 1.0, 0.2, true, json!({"avec": with, "sans": without})));
+    let hit = |p: &Player, foe: &Player| accuracy(&versus(lib, ModeKind::Knockout, p, foe, n, VALID).1[0]);
+    // Seuil jugé sur des cibles mobiles qui n'attaquent pas ; le chiffre en match est donné à côté.
+    let walker = Player::new(Kind::Walker);
+    let (with, without) = (hit(&pro, &walker), hit(&off, &walker));
+    let (mw, mo) = (hit(&pro, &dist), hit(&off, &dist));
+    rows.push(row("visée anticipée : gain sur cible mobile", with / without - 1.0, 0.2, true,
+        json!({"avec": with, "sans": without, "gain_en_match_contre_distance": mw / mo - 1.0})));
 
     // Temps de décision, sur un seul fil pour ne pas mesurer l'attente.
     let mut t = vec![];

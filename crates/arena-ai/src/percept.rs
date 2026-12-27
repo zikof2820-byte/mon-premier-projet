@@ -21,11 +21,23 @@ pub struct Track {
     pub last: u32,
     /// Munitions estimées en comptant ses tirs.
     pub ammo: f32,
-    /// Habitude de changer de direction : 0 = trajectoire droite, 1 = imprévisible.
-    pub jitter: f32,
+    /// Constance : corrélation (0 à 1) entre sa vitesse et celle d'il y a une demi-seconde.
+    pub steady: f32,
+    /// Âge de l'information au dernier calcul, en secondes.
+    pub lag: f32,
+    past: VecDeque<V2>,
     /// Distance moyenne à laquelle il nous tire dessus, rapportée à sa portée.
     pub aggression: f32,
     last_atk: u32,
+}
+
+impl Track {
+    /// Déplacement moyen attendu au bout de `t` secondes, en secondes de vitesse actuelle.
+    /// La direction est supposée se perdre à un rythme exponentiel, appris sur cet adversaire.
+    pub fn keep(&self, t: f32) -> f32 {
+        let tau = -0.5 / self.steady.clamp(0.05, 0.97).ln();
+        tau * (1.0 - (-t / tau).exp())
+    }
 }
 
 pub struct Perception {
@@ -77,7 +89,7 @@ impl Perception {
                 None => {
                     self.tracks.push(Track {
                         id: e.id, fighter: e.fighter, seen: e.pos, pos: e.pos, vel: V2::default(), hp: e.hp, max_hp: e.max_hp,
-                        gems: 0, cubes: 0, shielded: false, visible: true, last: o.tick, ammo: MAX_AMMO, jitter: 0.5, aggression: 0.8, last_atk: 0,
+                        gems: 0, cubes: 0, shielded: false, visible: true, last: o.tick, ammo: MAX_AMMO, steady: 0.6, lag: 0.0, past: VecDeque::new(), aggression: 0.8, last_atk: 0,
                     });
                     self.tracks.len() - 1
                 }
@@ -89,10 +101,17 @@ impl Perception {
                 let raw = moved * (1.0 / dt);
                 if dt > 0.5 || raw.len() > know.fighters[e.fighter].speed * 1.8 {
                     t.vel = V2::default(); // réapparition, ruée ou longue absence
+                    t.past.clear();
                 } else {
-                    let turn = (raw - t.vel).len() / know.fighters[e.fighter].speed;
-                    t.jitter += (turn.min(1.0) - t.jitter) * 0.03;
-                    t.vel = t.vel + (raw - t.vel) * 0.45;
+                    t.vel = t.vel + (raw - t.vel) * 0.6;
+                    t.past.push_back(t.vel);
+                    if t.past.len() > 15 {
+                        let old = t.past.pop_front().unwrap();
+                        let top = old.dot(old).max(t.vel.dot(t.vel));
+                        if top > 0.5 {
+                            t.steady += ((t.vel.dot(old) / top).clamp(0.0, 1.0) - t.steady) * 0.025;
+                        }
+                    }
                 }
             }
             t.seen = e.pos;
@@ -118,7 +137,8 @@ impl Perception {
         // Position présente : on prolonge le mouvement, de moins en moins loin s'il est perdu de vue.
         for t in &mut self.tracks {
             let age = (now - t.last) as f32 * DT;
-            let ahead = t.vel * (lag + (age - lag).clamp(0.0, 0.5));
+            t.lag = lag + (age - lag).clamp(0.0, 0.5);
+            let ahead = t.vel * t.keep(t.lag);
             t.pos = predict(&know.map, t.seen, ahead);
         }
         // Oubli : 6 s sans le voir, ou case visible et vide.
@@ -140,17 +160,17 @@ pub fn predict(map: &Map, p: V2, d: V2) -> V2 {
 }
 
 /// Point à viser pour toucher une cible mobile, et temps de vol.
-pub fn intercept(map: &Map, me: V2, e: &Effect, target: V2, vel: V2, lead: f32) -> (V2, f32) {
+pub fn intercept(map: &Map, me: V2, e: &Effect, t: &Track, lead: f32) -> (V2, f32) {
     let flight = |d: f32| match *e {
         Effect::Shot { speed, .. } | Effect::Dash { speed, .. } => d / speed,
         Effect::Lob { flight, .. } => flight,
         _ => 0.0,
     };
-    let mut t = flight(target.dist(me));
-    let mut p = target;
+    let mut time = flight(t.pos.dist(me));
+    let mut p = t.pos;
     for _ in 0..3 {
-        p = predict(map, target, vel * (t * lead));
-        t = flight(p.dist(me));
+        p = predict(map, t.seen, t.vel * (t.keep(t.lag + time) * lead));
+        time = flight(p.dist(me));
     }
-    (p, t)
+    (p, time)
 }

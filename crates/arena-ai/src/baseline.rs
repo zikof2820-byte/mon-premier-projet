@@ -11,18 +11,14 @@ pub struct Bot {
     rng: Rng,
     dir: V2,
     next: u32,
-    field: Option<(usize, Vec<f32>)>,
+    stroll: Option<V2>,
 }
 impl Bot {
     pub fn new(kind: Kind, know: Know, delay: usize, seed: u64) -> Self {
-        Self { kind, know, delay, buf: VecDeque::new(), rng: Rng(seed), dir: V2::default(), next: 0, field: None }
+        Self { kind, know, delay, buf: VecDeque::new(), rng: Rng(seed), dir: V2::default(), next: 0, stroll: None }
     }
-    fn walk(&mut self, from: V2, to: V2) -> V2 {
-        let k = self.know.map.idx(to);
-        if self.field.as_ref().is_none_or(|f| f.0 != k) {
-            self.field = Some((k, self.know.map.dist_field(to)));
-        }
-        follow(&self.know.map, &self.field.as_ref().unwrap().1, from, to)
+    fn walk(&self, from: V2, to: V2) -> V2 {
+        follow(&self.know.map, self.know.map.dist_field(to), from, to)
     }
     /// Objectif du mode, sans finesse.
     fn objective(&self, o: &Observation) -> V2 {
@@ -81,6 +77,14 @@ impl Agent for Bot {
         if self.kind == Kind::Random {
             let fire = self.rng.f() < 0.05;
             return Action { mv: self.dir, fire: fire.then_some(self.dir * 5.0), sup: Some(self.dir * 5.0), gadget: self.rng.f() < 0.003 };
+        }
+        if self.kind == Kind::Walker {
+            if self.stroll.is_none_or(|p| p.dist(me.pos) < 1.0) {
+                let m = &self.know.map;
+                let p = v2(self.rng.below(m.w) as f32 + 0.5, self.rng.below(m.h) as f32 + 0.5);
+                self.stroll = m.dist_field(m.center())[m.idx(p)].is_finite().then_some(p);
+            }
+            return Action { mv: self.stroll.map_or(self.dir, |p| self.walk(me.pos, p)), ..Default::default() };
         }
         let f = self.know.fighters[me.fighter].clone();
         let range = f.attack.range();

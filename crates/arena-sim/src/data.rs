@@ -1,6 +1,7 @@
 //! Combattants originaux et cartes. Toute donnée invalide est refusée au chargement.
 use crate::geom::{v2, V2};
 use serde::{Deserialize, Serialize};
+use std::sync::OnceLock;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
@@ -107,6 +108,8 @@ pub struct Map {
     pub spawns: [Vec<V2>; 2],
     pub crates: Vec<V2>,
     pub safes: [V2; 2],
+    /// Champs de distance déjà calculés, partagés par tous les agents.
+    fields: Vec<OnceLock<Vec<f32>>>,
 }
 
 #[derive(Deserialize)]
@@ -159,7 +162,7 @@ fn build_map(r: RawMap) -> Result<Map, String> {
     let (h, w) = (full.len(), full[0].len());
     let mut m = Map {
         id: r.id.clone(), name: r.name.clone(), w, h, solo, tiles: vec![],
-        spawns: [vec![], vec![]], crates: vec![], safes: [V2::default(); 2],
+        spawns: [vec![], vec![]], crates: vec![], safes: [V2::default(); 2], fields: vec![],
     };
     let mut safes = 0;
     for (y, row) in full.iter().enumerate() {
@@ -188,6 +191,7 @@ fn build_map(r: RawMap) -> Result<Map, String> {
             });
         }
     }
+    m.fields = vec![OnceLock::new(); w * h];
     if solo && m.spawns[0].len() < 10 {
         return err("il faut au moins 10 points de départ");
     }
@@ -270,7 +274,10 @@ impl Map {
         l < 1e-3 || self.ray(a, d.norm(), l) >= l - 1e-3
     }
     /// Distance de marche de chaque case jusqu'à `to` (8 directions, sans couper les coins).
-    pub fn dist_field(&self, to: V2) -> Vec<f32> {
+    pub fn dist_field(&self, to: V2) -> &[f32] {
+        self.fields[self.idx(to)].get_or_init(|| self.compute_field(to))
+    }
+    fn compute_field(&self, to: V2) -> Vec<f32> {
         let mut d = vec![f32::INFINITY; self.w * self.h];
         let s = self.idx(to);
         d[s] = 0.0;

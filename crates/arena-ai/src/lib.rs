@@ -1,5 +1,6 @@
 //! IA de combat. N'utilise que l'`Observation` : jamais l'état complet du monde.
 pub mod baseline;
+pub mod draft;
 pub mod params;
 pub mod percept;
 pub mod pro;
@@ -31,14 +32,20 @@ pub enum Kind {
     Random,
     Rusher,
     Ranged,
+    /// Cible d'exercice : se promène sans jamais attaquer.
+    Walker,
 }
 impl Kind {
+    pub fn parse(s: &str) -> Option<Self> {
+        [Kind::Pro, Kind::Random, Kind::Rusher, Kind::Ranged, Kind::Walker].into_iter().find(|k| k.id() == s)
+    }
     pub fn id(self) -> &'static str {
         match self {
             Kind::Pro => "arena",
             Kind::Random => "aleatoire",
             Kind::Rusher => "fonceur",
             Kind::Ranged => "distance",
+            Kind::Walker => "promeneur",
         }
     }
 }

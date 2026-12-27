@@ -27,7 +27,6 @@ pub struct ProAgent {
     flip: u32,
     hurt: bool,
     intent: Intent,
-    field: Option<(usize, Vec<f32>)>,
     why: Vec<(Intent, f32)>,
 }
 
@@ -37,22 +36,16 @@ impl ProAgent {
     pub fn new(know: Know, p: Params, on: Toggles, delay: usize, seed: u64) -> Self {
         Self {
             know, p, on, seen: Perception::new(delay), rng: Rng(seed), prev: V2::default(), side: 1.0, flip: 0,
-            hurt: false, intent: Intent::Hold, field: None, why: vec![],
+            hurt: false, intent: Intent::Hold, why: vec![],
         }
     }
 
-    fn field(&mut self, to: V2) {
-        let k = self.know.map.idx(to);
-        if self.field.as_ref().is_none_or(|f| f.0 != k) {
-            self.field = Some((k, self.know.map.dist_field(to)));
-        }
-    }
     /// Distance de marche jusqu'à l'objectif, lissée entre les cases.
     fn walk_dist(&self, p: V2, goal: V2) -> f32 {
         if p.dist(goal) < 1.5 {
             return p.dist(goal);
         }
-        let f = &self.field.as_ref().unwrap().1;
+        let f = self.know.map.dist_field(goal);
         let (x0, y0) = ((p.x - 0.5).floor(), (p.y - 0.5).floor());
         let (fx, fy) = (p.x - 0.5 - x0, p.y - 0.5 - y0);
         let here = f[self.know.map.idx(p)];
@@ -94,16 +87,15 @@ impl ProAgent {
     /// Chance de toucher et point visé pour un effet offensif.
     fn shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32)> {
         let me = o.me.pos;
-        let lead = if self.on.lead { self.p.lead * (1.0 - 0.35 * t.jitter) } else { 0.0 };
-        let vel = if self.on.lead { t.vel } else { V2::default() };
-        let base = if self.on.lead { t.pos } else { t.seen };
-        let (aim, time) = intercept(&self.know.map, me, e, base, vel, lead);
+        let (aim, time) = intercept(&self.know.map, me, e, t, if self.on.lead { self.p.lead } else { 0.0 });
         let d = aim.dist(me);
         if !t.visible && self.know.map.at(t.pos) != Tile::Bush {
             return None;
         }
         let clear = self.know.map.los(me, aim);
-        let speed = self.know.fighters[t.fighter].speed;
+        // Dérive possible : la part du trajet que la constance de la cible n'explique pas.
+        let total = t.lag + time;
+        let drift = self.p.evade * self.know.fighters[t.fighter].speed * (total - t.keep(total) * 0.8);
         // Largeur utile de l'attaque à l'arrivée, contre dérive possible de la cible.
         let half = match *e {
             Effect::Shot { range, radius, count, spread_deg, .. } => {
@@ -114,7 +106,6 @@ impl ProAgent {
                 // Dans l'éventail, seule une partie des plombs touche.
                 let share = if count > 1 { ((radius + UNIT_R) * 2.0 / (2.0 * fan + 0.01)).min(1.0) } else { 1.0 };
                 let half = radius + UNIT_R + fan * 0.5;
-                let drift = self.p.evade * speed * time * (0.6 + 0.8 * t.jitter);
                 let p = (half / (drift + 0.25)).min(1.0) * share.max(0.3);
                 return Some((aim - me, p * if t.visible { 1.0 } else { 0.4 }));
             }
@@ -135,7 +126,6 @@ impl ProAgent {
             }
             _ => return None,
         };
-        let drift = self.p.evade * speed * time * (0.6 + 0.8 * t.jitter);
         Some((aim - me, (half / (drift + 0.3)).min(1.0) * if t.visible { 1.0 } else { 0.4 }))
     }
 
@@ -179,7 +169,6 @@ impl ProAgent {
             }
             v
         });
-        self.field(goal.pos);
 
         let mut a = Action { mv: self.steer(o, &foes, &goal, adv, speed, range), ..Default::default() };
         let holding = o.ball.as_ref().is_some_and(|b| b.holder == Some(me.id));
@@ -213,9 +202,9 @@ impl ProAgent {
         // Arrivé à distance voulue avec vue dégagée : l'objectif n'attire plus.
         let arrived = here <= goal.stop && (goal.stop < 1.6 || map.los(me, goal.pos));
         let fear = match goal.intent {
-            Intent::Retreat => 2.0,
-            Intent::Carry | Intent::Chase => 0.5,
-            Intent::Siege => 0.6,
+            Intent::Retreat => self.p.fear_retreat,
+            Intent::Carry | Intent::Chase => self.p.fear_ball,
+            Intent::Siege => self.p.fear_siege,
             _ => 1.0,
         } / adv.sqrt();
         let horizon = 0.45;
