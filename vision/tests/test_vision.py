@@ -13,6 +13,7 @@ import rapport
 from detecter import detecter, largeur_barre
 from extraire import normaliser, redresser, zone_de_jeu
 from partie import bilan
+import tirs
 from mesurer import comparer, comparer_coups, comparer_tirs, intervalle
 from rapport import masquer_pseudos
 from suivre import Camera, combler, lisser_cubes, lisser_vie, vers_ecran, vers_sol
@@ -281,3 +282,15 @@ def test_un_nombre_mal_lu_mais_une_barre_pleine_n_est_pas_un_coup():
 
 def test_la_mesure_des_coups_compte_les_rates_et_les_inventions():
     assert comparer_coups([dict(image=105), dict(image=300)], [100, 200]) == (1, 2, [300])
+
+
+def test_un_nombre_a_moitie_cache_n_est_pas_un_enorme_coup():
+    # 10742 caché par le nombre d'un voisin se lit 142 puis 978 ; la vraie perte est 1824
+    vies = [10742] * 20 + [142] * 5 + [978] * 4 + [8918] * 20
+    vus = [dict(image=2 * n, vie=v, part=None) for n, v in enumerate(vies)]
+    analyse = dict(cadence=60, unites=[dict(type="moi", vus=vus)])
+    assert [(c["image"], c["perte"]) for c in tirs.coups_recus(analyse)] == [(40, 1824)]
+    # deux vrais coups de suite restent deux coups
+    vies = [5000] * 20 + [4000] * 10 + [2500] * 20
+    vus = [dict(image=2 * n, vie=v, part=None) for n, v in enumerate(vies)]
+    assert [c["perte"] for c in tirs.coups_recus(dict(cadence=60, unites=[dict(type="moi", vus=vus)]))] == [1000, 1500]

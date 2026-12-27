@@ -280,6 +280,32 @@ def barre_d_accord(vus, a, b):
     return perte < .12 or np.median(avant) - np.min(apres) > .4 * perte
 
 
+def _fin_du_creux(paliers, k, avant, duree):
+    """Si un creux trop bref pour être vrai commence en k, l'indice du palier qui le suit."""
+    for j in range(k + 1, len(paliers)):
+        if paliers[j][1] - paliers[k][1] >= duree:
+            return None
+        if paliers[j][0] <= avant and paliers[j][0] - max(p[0] for p in paliers[k:j]) > .25 * avant:
+            return j
+    return None
+
+
+def sans_creux(paliers, duree):
+    """Ma vie ne remonte pas d'un quart en une seconde : un tel creux est un nombre à moitié caché
+    (« 142 » pour « 10742 »). On garde l'instant de la baisse et la valeur lue juste après."""
+    out, k = [], 0
+    while k < len(paliers):
+        vie, debut, fin = paliers[k]
+        if out and vie < out[-1][0] and (j := _fin_du_creux(paliers, k, out[-1][0], duree)):
+            vie, _, fin = paliers[k := j]
+        if out and out[-1][0] == vie:
+            out[-1][2] = fin
+        else:
+            out.append([vie, debut, fin])
+        k += 1
+    return out
+
+
 def coups_recus(analyse, tirs=()):
     """Quand ma vie baisse : l'instant, la perte et, si on l'a vu arriver, le tir qui m'a touché.
     Sert aussi pour les tirs à bout portant, qui n'ont pas le temps d'être vus en vol."""
@@ -294,6 +320,7 @@ def coups_recus(analyse, tirs=()):
             paliers[-1][2] = m["image"]
         else:
             paliers.append([m["vie"], m["image"], m["image"]])
+    paliers = sans_creux(paliers, 1.2 * seconde)
     # un creux bref qui revient exactement à la valeur d'avant est une erreur de lecture
     k = 1
     while k < len(paliers) - 1:

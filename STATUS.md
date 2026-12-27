@@ -33,9 +33,11 @@ Au 27 décembre 2026.
 | Brawl Stars : sélection et plans de jeu | Testée | Règles de classe écrites à la main ; pas de preuve sur de vraies parties |
 | Brawl Stars : cartes réelles | En développement | Cartes dessinées à la main et enregistrées ; aucune carte officielle fournie |
 | Brawl Stars : import par tag joueur | En développement | Testé avec une fausse API ; jamais essayé avec une vraie clé |
-| Vision : Brawlers, vie, positions, compteur | En développement | Une seule partie, 23 images à l'aveugle : joueur 95,7 %, ennemis 94,1 %, vie 95,7 %, compteur 100 %, écart médian 0,09 case. Voir `vision/README.md` |
-| Vision : attaques du joueur | En développement | 15 sur 16 sur les passages de réglage, 4 sur 4 ailleurs |
-| Vision : tirs ennemis | En développement | 2 projectiles sur 6 : insuffisant |
+| Vision : Brawlers, vie, positions, compteur | En développement | Première partie, 23 images : joueur 22/23, ennemis 16/17, vie 45/47, compteur 23/23. Autres vidéos : joueur 152/160 et 139/153. Voir `vision/README.md` |
+| Vision : attaques du joueur | En développement | 14 sur 16, 1 en trop, sur les passages de réglage |
+| Vision : tirs ennemis en vol | En développement | 4 sur 6, aucun faux, sur les passages de réglage ; 0 sur 1 à l'aveugle : encore insuffisant pour esquiver |
+| Vision : coups reçus | Testée | 8 sur 8 à l'aveugle, aucun inventé, sur une seule vidéo |
+| Vision : adaptation au PC Windows modeste | En développement | Marche sous Windows chez GitHub, 2 fois plus rapide ; pas encore essayée sur le PC visé |
 | Vision : murs, eau, buissons | Non commencée | |
 | Cerveau branché sur la vision | Non commencée | La V2 perd son avantage avec une vue imparfaite ; une V3 devra apprendre avec ces défauts |
 | Niveau professionnel | Non démontré | Il faudrait affronter de bons joueurs humains |
