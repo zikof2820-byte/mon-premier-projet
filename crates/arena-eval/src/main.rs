@@ -20,6 +20,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
             }
         }
+        // null <parties> <graine> : V1 contre V1 en élimination, pour vérifier que le banc est équitable
+        Some("null") => {
+            let v1 = Player::new(arena_ai::Kind::V1);
+            let (k, seed) = (n.unwrap_or(1000), args.get(3).and_then(|a| a.parse().ok()).unwrap_or(90_000u64));
+            let r = parallel(k, |i| {
+                let (g, side) = mirror(&lib, arena_sim::ModeKind::Knockout, &v1, &v1, seed + i as u64);
+                (side, play(&lib, &g, None).outcome.winner.map(|w| w as usize))
+            });
+            let count = |f: &dyn Fn(&(usize, Option<usize>)) -> bool| r.iter().filter(|x| f(x)).count();
+            println!("graine {seed} : camp testé {}/{k} ; bleu gagne {} fois (testé bleu {}, testé rouge {})",
+                count(&|x| x.1 == Some(x.0)), count(&|x| x.1 == Some(0)), count(&|x| x.0 == 0 && x.1 == Some(0)), count(&|x| x.0 == 1 && x.1 == Some(1)));
+        }
+        // compare <parties par mode> [rapport.json] : V2 contre V1
+        Some("compare") => {
+            let r = ladder::compare(&lib, n.unwrap_or(500));
+            if let Some(path) = args.get(3) {
+                std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
+            }
+        }
         // ablate <parties par mode> [rapport.json]
         Some("ablate") => {
             let r = ladder::ablate(&lib, n.unwrap_or(150));
@@ -73,7 +92,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut off = Player::new(arena_ai::Kind::Pro);
             off.on.lead = false;
             let on = Player::new(arena_ai::Kind::Pro);
-            let foe = Player::new(arena_ai::Kind::Ranged);
+            // aim <parties> [adversaire] [-esquive]
+            let mut foe = Player::new(args.get(3).and_then(|k| arena_ai::Kind::parse(k)).unwrap_or(arena_ai::Kind::Ranged));
+            foe.on.dodge = args.get(4).is_none();
             for (f, d) in lib.fighters.iter().enumerate() {
                 let acc = |p: &Player| {
                     let st = parallel(n.unwrap_or(60), |i| {

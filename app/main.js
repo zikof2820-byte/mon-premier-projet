@@ -14,7 +14,7 @@ const store = {
 };
 const view = $("#view");
 const SIM = { survie: "Survie solo", gemmes: "Gemmes", ballon: "Ballon", coffre: "Coffre", elimination: "Élimination" };
-const FOES = { arena: "IA ARENA", "arena-v1": "IA ARENA, ancienne version", tacticien: "Bot tacticien", distance: "Bot à distance", fonceur: "Bot fonceur", aleatoire: "Bot aléatoire" };
+const FOES = { arena: "IA ARENA V2", "arena-v1": "IA ARENA V1", tacticien: "Bot tacticien", distance: "Bot à distance", fonceur: "Bot fonceur", aleatoire: "Bot aléatoire" };
 let call, info, bench, draftRep, bs, progress;
 
 const icon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -230,6 +230,9 @@ function measures() {
   const target = (r) => (r.at_least ? "au moins " : "au plus ") + (r.name.includes("µs") ? r.target + " µs" : r.name.includes("classement") ? r.target : pct(r.target));
   const bar = (v) => `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>`;
   view.innerHTML = `<h1>Mesures</h1>
+    ${progress.duel ? `<h2>V2 contre V1</h2><p class="dim">La V2 est l'IA entraînée, celle de cette app. ${progress.duel.v2.games} parties, mêmes combattants des deux côtés. V1 contre elle-même : ${pct(progress.duel.control.points, 1)}, donc le test est équitable.</p>
+    <table><tr><th>Mode</th><th class="n">Points de la V2</th><th class="n">Précision V2 / V1</th></tr>${progress.duel.v2.modes.map((m) => `<tr><td>${esc(SIM[m.mode])}${bar(m.points)}</td><td class="n"><b>${pct(m.points, 1)}</b><br><small class="dim">${m.wins} V · ${m.draws} N · ${m.losses} D</small></td><td class="n">${pct(m.nous.precision)} / ${pct(m.eux.precision)}</td></tr>`).join("")}</table>
+    <p class="small dim">En survie contre neuf V1, rang moyen sur 10 : ${num(progress.duel.survival.v2.rank)} pour la V2, ${num(progress.duel.survival.v1.rank)} pour la V1. Gagner contre une autre IA ne prouve pas un niveau professionnel face à des humains.</p>` : ""}
     ${progress.after.length ? `<h2>Avant et après l'entraînement</h2><p class="dim">Points obtenus en équipe contre des adversaires de plus en plus forts : une victoire vaut 1, une égalité 0,5. ${progress.after[0].games} parties par niveau, les mêmes pour les deux versions.</p>
     <table><tr><th>Adversaire</th><th class="n">Avant</th><th class="n">Après</th></tr>${progress.after.map((r, i) => `<tr><td>${esc(r.name)}${bar(r.points)}</td><td class="n dim">${pct(progress.before[i].points, 1)}</td><td class="n"><b>${pct(r.points, 1)}</b><br><small class="dim">${pct(r.ic95[0])} à ${pct(r.ic95[1])}</small></td></tr>`).join("")}</table>
     <h2>Ce que chaque compétence apporte</h2><p class="dim">Points perdus contre l'ancienne version quand on coupe une compétence, sur ${progress.ablation[0].games} parties identiques.</p>

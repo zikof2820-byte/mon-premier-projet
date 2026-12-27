@@ -2,7 +2,7 @@
 
 Au 27 décembre 2026.
 
-- **Validée** : seuil chiffré atteint, mesuré par `arena-eval bench 1000` ou `arena-eval draft 2000`.
+- **Validée** : seuil chiffré atteint, mesuré par `arena-eval bench 1000`, `compare 500`, `ablate 250`, `ladder 250` ou `draft 2000`.
 - **Testée** : tests automatiques réussis, sans seuil de performance.
 - **En développement** : incomplète ou jamais éprouvée.
 - **Non commencée**.
@@ -10,28 +10,35 @@ Au 27 décembre 2026.
 | Fonctionnalité | État | Preuve ou manque |
 |---|---|---|
 | Simulateur déterministe, 6 combattants, 5 cartes | Validée | 200 parties sur 200 rejouées à l'identique |
-| Survie solo | Validée | Rang moyen 2,89 sur 10 (seuil 3). Marge faible : l'intervalle à 95 % va jusqu'à 3,05 |
-| Gemmes | Validée | 100 % et 99,6 % de victoires contre les deux bots |
-| Ballon | Validée | 82,8 % et 99,1 % |
-| Coffre | Validée | 92,6 % et 98,1 % |
-| Élimination | Validée | 99,6 % et 99,7 % |
-| Esquive | Validée | Précision adverse réduite de 30 % |
-| Visée anticipée | Validée sur cible mobile | +57 % sur des cibles qui se déplacent ; seulement +7 % en match |
-| Vitesse de décision | Validée sur ordinateur | 99e centile : 23 µs. Pas encore mesurée sur un iPhone réel |
-| Super et gadgets | Testée | Chaque capacité vérifiée ; la qualité d'usage n'est pas mesurée |
-| Sélection apprise (simulateur) | Validée | 61,3 % de victoires contre 50,5 % au hasard, sur 2 000 situations |
-| Coordination d'équipe | En développement | Rôles, passes, escorte, tir groupé présents ; apport non mesuré séparément |
-| Mémoire des adversaires | En développement | Munitions et constance estimées pendant la partie ; rien n'est gardé d'une partie à l'autre |
-| Trickshots | Non commencée | Tir au but en ligne directe seulement |
-| Entraînement évolutif | En développement | Code écrit. Le premier entraînement a été arrêté avant son premier résultat |
-| Règle de promotion | Testée | Essai court ; aucune version entraînée n'a encore été jugée |
+| Survie solo | Validée de justesse | Rang moyen 2,87 sur 10 contre des bots (seuil 3, intervalle jusqu'à 3,03) ; 4,58 contre neuf V1 |
+| Gemmes | Validée | 100 % contre les deux bots ; V2 contre V1 : 91,6 % |
+| Ballon | Validée | 95,3 % et 98,8 % ; V2 contre V1 : 78,8 % |
+| Coffre | Validée | 99,7 % et 99,8 % ; V2 contre V1 : 89,0 % |
+| Élimination | Validée | 99,7 % et 99,9 % ; V2 contre V1 : 84,2 % |
+| Esquive | Validée | Précision adverse réduite de 42 % ; la couper coûte 69 points contre la V1 |
+| Visée anticipée | Validée | +42 % sur cible mobile, +9 % en match contre un bot ; la couper coûte 19 points |
+| Vitesse de décision | Validée sur ordinateur | 99e centile : 25 µs. Bouton de test dans l'app pour mesurer l'iPhone |
+| Super et gadgets | Validée | Les couper coûte 44 points |
+| Sélection apprise (simulateur) | Validée | Recalculée avec la V2 : 62,7 % de victoires contre 47,7 % au hasard |
+| Coordination d'équipe | En développement | Aucun apport prouvé : +0,8 ± 2,5 point |
+| Adaptation à l'adversaire | En développement | Apprend les habitudes en cours de partie, sans apport prouvé : -1,1 ± 2,6 point |
+| Trickshots au ballon | Testée | Tirs au but simulés avec rebonds ; gain non mesuré à part |
+| Entraînement évolutif | Validée | 45 générations ; V2 promue à 78,1 % contre ses réglages de départ (1 177 parties) |
+| Règle de promotion | Validée | A promu la V2 et rejeté une version identique |
 | Apprentissage par renforcement (réseau de neurones) | Non commencée | |
 | Application web au format iPhone | Testée | Parcours complet automatisé dans Chromium, hors ligne compris. Pas encore essayée dans Safari sur un iPhone réel |
 | Jouer contre l'IA | Testée | Commandes tactiles simulées |
 | Brawl Stars : liste et classes | Testée | 111 Brawlers. 99 classes lues sur le wiki, 12 déduites par élimination |
-| Brawl Stars : portées, vie, capacités | En développement | 2 Brawlers sur 111 (Shelly, Piper) ; les autres s'affichent « inconnues » |
+| Brawl Stars : portées, vie, vitesse | Testée | Vie et vitesse pour 111 Brawlers, portée pour 99, d'un site non officiel ; capacités détaillées pour 2 |
 | Brawl Stars : sélection et plans de jeu | Testée | Règles de classe écrites à la main ; pas de preuve sur de vraies parties |
-| Brawl Stars : cartes réelles | En développement | Terrain choisi ou dessiné à la main ; aucune carte officielle enregistrée |
-| Brawl Stars : import par tag joueur | Non commencée | Demande une clé d'API et un serveur relais |
+| Brawl Stars : cartes réelles | En développement | Cartes dessinées à la main et enregistrées ; aucune carte officielle fournie |
+| Brawl Stars : import par tag joueur | En développement | Testé avec une fausse API ; jamais essayé avec une vraie clé |
 | Vision sur vidéos | Non commencée | |
 | Niveau professionnel | Non démontré | Il faudrait affronter de bons joueurs humains |
+
+## Faiblesses connues de la V2
+
+- **Kaolin, le lanceur** : 8 % de tirs réussis contre une IA qui esquive, 41 % contre la même sans esquive. Il n'élimine presque jamais.
+- **Adversaires plus rapides** : 60 % contre la V1 à 100 ms de réaction, 30 % à réaction immédiate.
+- **Survie solo** : 4,58 de rang moyen contre neuf V1.
+- **Jeu d'équipe et adaptation** : présents, mais sans apport mesurable.

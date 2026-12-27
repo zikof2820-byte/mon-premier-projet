@@ -41,7 +41,7 @@ pub struct Played {
     pub seconds: f32,
 }
 
-/// Joue une partie. `clock` reçoit la durée de chaque décision de l'IA ARENA, en microsecondes.
+/// Joue une partie. `clock` reçoit la durée de chaque décision d’ARENA, toutes versions, en microsecondes.
 pub fn play(lib: &Library, m: &Match, mut clock: Option<&mut Vec<f32>>) -> Played {
     let mut w = World::new(lib.fighters.clone(), m.map.clone(), m.mode, &m.picks, m.seed).expect("partie invalide");
     let know = Know { fighters: lib.fighters.clone(), map: m.map.clone() };
@@ -56,7 +56,7 @@ pub fn play(lib: &Library, m: &Match, mut clock: Option<&mut Vec<f32>>) -> Playe
                 let o = observe(&w, i);
                 let t = Instant::now();
                 acts[i] = agents[i].act(o);
-                if let Some(c) = clock.as_deref_mut().filter(|_| m.players[i].kind == Kind::Pro) {
+                if let Some(c) = clock.as_deref_mut().filter(|_| matches!(m.players[i].kind, Kind::Pro | Kind::V1)) {
                     c.push(t.elapsed().as_nanos() as f32 / 1000.0);
                 }
             }

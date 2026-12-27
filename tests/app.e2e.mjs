@@ -89,7 +89,7 @@ try {
 
   // Hors ligne : recharger sans réseau après installation du service worker.
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(async () => (await (await caches.open("arena-2")).keys()).length >= 15);
+  await page.waitForFunction(async () => (await (await caches.open("arena-3")).keys()).length >= 15);
   await page.reload(); await page.waitForSelector("text=Mesures");
   await ctx.setOffline(true); server.closeAllConnections(); server.close();
   await page.reload();
