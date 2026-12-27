@@ -23,6 +23,26 @@ pub struct Ball {
 pub fn own_goal(map: &crate::data::Map, t: u8) -> V2 {
     v2(map.w as f32 / 2.0, if t == 0 { map.h as f32 } else { 0.0 })
 }
+/// Un pas de ballon libre : décélération constante (portée v²/2a), rebond amorti sur les murs.
+pub fn advance(map: &crate::data::Map, pos: &mut V2, vel: &mut V2) {
+    let sp = (vel.len() - KICK_SPEED * KICK_SPEED / (2.0 * KICK_RANGE) * DT).max(0.0);
+    *vel = vel.norm() * sp;
+    // Le ballon peut franchir la ligne de but, seule ouverture du bord.
+    let mouth = |p: V2| (p.x - map.w as f32 / 2.0).abs() < GOAL_HALF && (p.y < 0.0 || p.y >= map.h as f32);
+    let solid = |p: V2| map.at(p) == Tile::Wall && !mouth(p);
+    for _ in 0..2 {
+        let d = *vel * (DT / 2.0);
+        let nx = v2(pos.x + d.x, pos.y);
+        if solid(nx) { vel.x *= -0.6 } else { *pos = nx }
+        let ny = v2(pos.x, pos.y + d.y);
+        if solid(ny) { vel.y *= -0.6 } else { *pos = ny }
+    }
+}
+/// Équipe qui marque si le ballon est ici.
+pub fn scored(map: &crate::data::Map, p: V2) -> Option<u8> {
+    let wide = (p.x - map.w as f32 / 2.0).abs() < GOAL_HALF;
+    if wide && p.y < 0.6 { Some(0) } else if wide && p.y > map.h as f32 - 0.6 { Some(1) } else { None }
+}
 pub fn reset(w: &mut World) {
     if let ModeState::Ball(b) = &mut w.mode {
         *b = Ball { pos: w.map.center(), score: b.score, ..Default::default() };
@@ -54,19 +74,7 @@ pub fn update(w: &mut World) {
     if let Some(h) = b.holder {
         b.pos = w.units[h].pos;
     } else {
-        // Décélération constante : portée v²/2a. Rebond amorti sur les murs.
-        let sp = (b.vel.len() - KICK_SPEED * KICK_SPEED / (2.0 * KICK_RANGE) * DT).max(0.0);
-        b.vel = b.vel.norm() * sp;
-        for _ in 0..2 {
-            let d = b.vel * (DT / 2.0);
-            let solid = |p: V2| w.map.at(p) == Tile::Wall;
-            // Le ballon peut franchir la ligne de but, seule ouverture du bord.
-            let in_goal = |p: V2| (p.x - w.map.w as f32 / 2.0).abs() < GOAL_HALF && (p.y < 0.0 || p.y >= w.map.h as f32);
-            let nx = v2(b.pos.x + d.x, b.pos.y);
-            if solid(nx) && !in_goal(nx) { b.vel.x *= -0.6 } else { b.pos = nx }
-            let ny = v2(b.pos.x, b.pos.y + d.y);
-            if solid(ny) && !in_goal(ny) { b.vel.y *= -0.6 } else { b.pos = ny }
-        }
+        advance(&w.map, &mut b.pos, &mut b.vel);
         let take = (0..w.units.len())
             .filter(|i| w.units[*i].alive && w.units[*i].dash.is_none() && !(b.lock > 0.0 && b.last == Some(*i)))
             .map(|i| (w.units[i].pos.dist(b.pos), i))
@@ -79,8 +87,7 @@ pub fn update(w: &mut World) {
             }
         }
     }
-    let wide = (b.pos.x - w.map.w as f32 / 2.0).abs() < GOAL_HALF;
-    let scorer = if wide && b.pos.y < 0.6 { Some(0u8) } else if wide && b.pos.y > w.map.h as f32 - 0.6 { Some(1) } else { None };
+    let scorer = scored(&w.map, b.pos);
     if let Some(t) = scorer {
         b.score[t as usize] += 1;
         if let Some(l) = b.last.filter(|l| w.units[*l].team == t) {

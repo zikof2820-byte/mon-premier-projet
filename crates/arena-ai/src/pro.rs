@@ -9,10 +9,16 @@ use arena_sim::*;
 pub struct Toggles {
     pub dodge: bool,
     pub lead: bool,
+    /// Apprendre les habitudes de chaque adversaire pendant la partie.
+    pub adapt: bool,
+    /// Tir groupé, partage des rôles, entraide.
+    pub team: bool,
+    /// Super et gadgets.
+    pub power: bool,
 }
 impl Default for Toggles {
     fn default() -> Self {
-        Self { dodge: true, lead: true }
+        Self { dodge: true, lead: true, adapt: true, team: true, power: true }
     }
 }
 
@@ -35,7 +41,7 @@ const DIRS: usize = 16;
 impl ProAgent {
     pub fn new(know: Know, p: Params, on: Toggles, delay: usize, seed: u64) -> Self {
         Self {
-            know, p, on, seen: Perception::new(delay), rng: Rng(seed), prev: V2::default(), side: 1.0, flip: 0,
+            know, p, on, seen: Perception::new(delay, on.adapt), rng: Rng(seed), prev: V2::default(), side: 1.0, flip: 0,
             hurt: false, intent: Intent::Hold, why: vec![],
         }
     }
@@ -58,34 +64,76 @@ impl ProAgent {
         top * (1.0 - fy) + low * fy
     }
 
-    /// Dégâts attendus des tirs en vol si l'on part dans la direction `v` (cases/s).
-    fn incoming(&self, o: &Observation, walls: &[f32], v: V2) -> f32 {
+    /// Dégâts attendus des tirs en vol si l'on suit `v1` jusqu'à `turn` secondes, puis `v2`.
+    fn incoming(&self, o: &Observation, shots: &[(&ShotObs, f32)], v1: V2, v2: V2, turn: f32) -> f32 {
         let me = o.me.pos;
-        let m = self.p.margin;
+        let bend = me + v1 * turn;
+        let m = self.p.margin.max(0.02);
         let mut sum = 0.0;
-        for (s, reach) in o.shots.iter().zip(walls) {
-            let speed = s.vel.len();
-            let tmax = reach / speed;
+        for (s, reach) in shots {
+            let tmax = reach / s.vel.len();
             let rel = me - s.pos;
-            if rel.len() > reach + v.len() * tmax + 1.5 {
-                continue;
+            // Plus courte distance entre deux mobiles en ligne droite, sur chaque segment.
+            let near = |rel: V2, v: V2, span: f32| {
+                let dv = v - s.vel;
+                let t = (-rel.dot(dv) / dv.dot(dv).max(1e-4)).clamp(0.0, span);
+                (rel + dv * t).len()
+            };
+            let mut gap = near(rel, v1, tmax.min(turn));
+            if tmax > turn {
+                gap = gap.min(near(bend - (s.pos + s.vel * turn), v2, tmax - turn));
             }
-            // Plus courte distance entre deux mobiles en ligne droite.
-            let dv = v - s.vel;
-            let t = (-rel.dot(dv) / dv.dot(dv).max(1e-4)).clamp(0.0, tmax);
-            let miss = (rel + dv * t).len() - s.radius - UNIT_R;
-            sum += s.damage * (1.0 - miss / m.max(0.02)).clamp(0.0, 1.0).max(if miss < 0.0 { 1.0 } else { 0.0 });
+            let miss = gap - s.radius - UNIT_R;
+            sum += s.damage * if miss < 0.0 { 1.0 } else { (1.0 - miss / m).clamp(0.0, 1.0) };
         }
         for l in &o.lobs {
-            let miss = (me + v * l.t).dist(l.to) - l.radius - UNIT_R * 0.5;
+            let at = if l.t < turn { me + v1 * l.t } else { bend + v2 * (l.t - turn) };
+            let miss = at.dist(l.to) - l.radius - UNIT_R * 0.5;
             // Préférer sortir franchement : gradient à l'intérieur de l'impact.
-            sum += l.damage * if miss < 0.0 { 1.0 - miss * 0.15 } else { (1.0 - miss / m.max(0.02)).clamp(0.0, 1.0) * 0.5 };
+            sum += l.damage * if miss < 0.0 { 1.0 - miss * 0.15 } else { (1.0 - miss / m).clamp(0.0, 1.0) * 0.5 };
         }
         sum
     }
+    /// Tirs capables de m'atteindre, avec la distance qui leur reste avant un mur.
+    fn reaching<'a>(&self, o: &'a Observation, speed: f32) -> Vec<(&'a ShotObs, f32)> {
+        o.shots.iter().filter_map(|s| {
+            let (rel, v) = (o.me.pos - s.pos, s.vel.len());
+            // Écart minimal à la trajectoire, compte tenu de ce que je peux parcourir.
+            let near = |reach: f32| {
+                let t = (rel.dot(s.vel) / (v * v)).clamp(0.0, reach / v);
+                (rel - s.vel * t).len() < s.radius + UNIT_R + self.p.margin + speed * reach / v
+            };
+            if !near(s.left) {
+                return None;
+            }
+            let reach = self.know.map.ray(s.pos, s.vel.norm(), s.left);
+            near(reach).then_some((s, reach))
+        }).collect()
+    }
+    /// Meilleure suite possible après un premier mouvement `v` : continuer, s'arrêter ou bifurquer.
+    fn best_dodge(&self, o: &Observation, walls: &[(&ShotObs, f32)], v: V2, speed: f32) -> f32 {
+        let turn = 0.2;
+        let bend = o.me.pos + v * turn;
+        let mut best = self.incoming(o, walls, v, v, turn);
+        let d = v.norm();
+        for w in [V2::default(), d.perp(), d.perp() * -1.0, d * -1.0] {
+            if best <= 0.0 {
+                break;
+            }
+            let w = w * speed;
+            if self.know.map.fits(bend + w * 0.25, BODY) {
+                best = best.min(self.incoming(o, walls, v, w, turn));
+            }
+        }
+        best
+    }
 
     /// Chance de toucher et point visé pour un effet offensif.
-    fn shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32)> {
+    fn shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32, f32)> {
+        let trust = if self.on.adapt { t.trust() } else { 1.0 };
+        self.raw_shot(o, e, t).map(|(v, p, time)| (v, (p * trust).min(1.0), time))
+    }
+    fn raw_shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32, f32)> {
         let me = o.me.pos;
         let (aim, time) = intercept(&self.know.map, me, e, t, if self.on.lead { self.p.lead } else { 0.0 });
         let d = aim.dist(me);
@@ -93,9 +141,8 @@ impl ProAgent {
             return None;
         }
         let clear = self.know.map.los(me, aim);
-        // Dérive possible : la part du trajet que la constance de la cible n'explique pas.
-        let total = t.lag + time;
-        let drift = self.p.evade * self.know.fighters[t.fighter].speed * (total - t.keep(total) * 0.8);
+        // Écart probable, appris sur cet adversaire.
+        let drift = self.p.evade * self.know.fighters[t.fighter].speed * t.drift(t.lag + time);
         // Largeur utile de l'attaque à l'arrivée, contre dérive possible de la cible.
         let half = match *e {
             Effect::Shot { range, radius, count, spread_deg, .. } => {
@@ -107,7 +154,7 @@ impl ProAgent {
                 let share = if count > 1 { ((radius + UNIT_R) * 2.0 / (2.0 * fan + 0.01)).min(1.0) } else { 1.0 };
                 let half = radius + UNIT_R + fan * 0.5;
                 let p = (half / (drift + 0.25)).min(1.0) * share.max(0.3);
-                return Some((aim - me, p * if t.visible { 1.0 } else { 0.4 }));
+                return Some((aim - me, p * if t.visible { 1.0 } else { 0.4 }, time));
             }
             Effect::Lob { range, radius, .. } => {
                 if d > range + radius * 0.6 {
@@ -116,7 +163,7 @@ impl ProAgent {
                 radius + UNIT_R * 0.5
             }
             Effect::Melee { range, .. } => {
-                return (d < range + UNIT_R - 0.15 && clear).then_some((aim - me, 0.95));
+                return (d < range + UNIT_R - 0.15 && clear).then_some((aim - me, 0.95, 0.0));
             }
             Effect::Dash { range, radius, .. } => {
                 if d > range || !clear {
@@ -126,7 +173,7 @@ impl ProAgent {
             }
             _ => return None,
         };
-        Some((aim - me, (half / (drift + 0.3)).min(1.0) * if t.visible { 1.0 } else { 0.4 }))
+        Some((aim - me, (half / (drift + 0.3)).min(1.0) * if t.visible { 1.0 } else { 0.4 }, time))
     }
 
     fn decide(&mut self, o: &Observation) -> Action {
@@ -153,7 +200,7 @@ impl ProAgent {
         // Achever une cible plus faible vaut mieux que fuir.
         let hurt = self.hurt && threatened && adv < 1.8;
 
-        let ctx = Ctx { o, k: &k, p: &self.p, foes: &foes, adv, range, hurt };
+        let ctx = Ctx { o, k: &k, p: &self.p, foes: &foes, adv, range, hurt, team: self.on.team };
         let mut gs = goals(&ctx);
         for g in &mut gs {
             if g.intent == self.intent {
@@ -187,12 +234,12 @@ impl ProAgent {
         let me = o.me.pos;
         let p = &self.p;
         if o.tick >= self.flip {
-            self.flip = o.tick + 8 + self.rng.below(18) as u32;
-            if self.rng.f() < 0.6 {
+            self.flip = o.tick + p.juke_min as u32 + self.rng.below(p.juke_span as usize + 1) as u32;
+            if self.rng.f() < p.juke {
                 self.side = -self.side;
             }
         }
-        let walls: Vec<f32> = o.shots.iter().map(|s| map.ray(s.pos, s.vel.norm(), s.left)).collect();
+        let walls = self.reaching(o, speed);
         let near: Vec<(&Track, f32, f32)> = foes.iter().filter(|t| t.pos.dist(me) < 13.0).map(|t| {
             let f = &k.fighters[t.fighter];
             (t, f.attack.range(), f.attack.full_damage() * (1.0 + CUBE_DMG * t.cubes as f32))
@@ -206,7 +253,7 @@ impl ProAgent {
             Intent::Carry | Intent::Chase => self.p.fear_ball,
             Intent::Siege => self.p.fear_siege,
             _ => 1.0,
-        } / adv.sqrt();
+        } / adv.sqrt() * (1.0 + p.cover * (1.0 - o.me.ammo.min(1.0)));
         let horizon = 0.45;
         let mut best = (f32::NEG_INFINITY, V2::default());
         for i in 0..=DIRS {
@@ -220,16 +267,18 @@ impl ProAgent {
                 s -= 0.3 * next.dist(me);
             }
             if self.on.dodge {
-                s -= p.dodge * self.incoming(o, &walls, real) / o.me.hp.max(1.0);
+                s -= p.dodge * self.best_dodge(o, &walls, real, speed) / o.me.hp.max(1.0);
             }
             for (t, r, dmg) in &near {
                 let dist = t.pos.dist(next);
                 let lob = matches!(k.fighters[t.fighter].attack, Effect::Lob { .. });
-                if dist < r + 1.0 && (lob || map.los(t.pos, next)) {
+                let eng = goal.intent != Intent::Retreat && goal.intent != Intent::Carry && dist < range;
+                let sight = (eng || (dist < r + 1.0 && !lob)) && map.los(t.pos, next);
+                if dist < r + 1.0 && (lob || sight) {
                     let depth = ((r + 1.0 - dist) / 1.5).min(1.0) * (0.6 + 0.4 * (1.0 - dist / (r + 1.0)));
                     s -= p.threat * fear * depth * (0.3 + 0.7 * t.ammo.min(1.0)) * (dmg / o.me.hp.max(1.0)).min(1.0);
                 }
-                if goal.intent != Intent::Retreat && goal.intent != Intent::Carry && dist < range && (map.los(t.pos, next)) {
+                if eng && sight {
                     s += p.engage * adv.min(1.5) * (k.fighters[o.me.fighter].attack.full_damage() / t.hp.max(1.0)).min(1.0);
                 }
             }
@@ -240,6 +289,11 @@ impl ProAgent {
             }
             for a in &o.allies {
                 s -= p.spread * (1.0 - a.pos.dist(next) / 2.0).max(0.0);
+            }
+            if self.on.team && !near.is_empty() {
+                if let Some(d) = o.allies.iter().map(|a| a.pos.dist(next)).min_by(f32::total_cmp) {
+                    s -= p.group * ((d - 4.0) / 3.0).clamp(0.0, 1.5);
+                }
             }
             if matches!(o.mode, ModeKind::Showdown | ModeKind::Knockout) {
                 let c = next - map.center();
@@ -253,33 +307,35 @@ impl ProAgent {
         best.1
     }
 
-    fn shoot(&self, o: &Observation, foes: &[Track], goal: &Goal, f: &Fighter, adv: f32, a: &mut Action) {
+    fn shoot(&mut self, o: &Observation, foes: &[Track], goal: &Goal, f: &Fighter, adv: f32, a: &mut Action) {
         let me = &o.me;
-        let p = &self.p;
         let boost = 1.0 + CUBE_DMG * me.cubes as f32;
-        if me.charge >= 1.0 && !me.busy {
+        if me.charge >= 1.0 && !me.busy && self.on.power {
             a.sup = self.super_aim(o, foes, goal, &f.sup, adv, boost);
         }
         if !me.ready || me.ammo < 1.0 || me.busy {
             return;
         }
+        let p = self.p.clone();
         let need = if me.ammo >= 2.9 { p.fire3 } else if me.ammo >= 2.0 { p.fire2 } else { p.fire1 };
         let dmg = f.attack.full_damage() * boost;
-        let mut best = (0.0, None);
+        let mut best = (0.0, None, (0, 0.0, 0.0));
         for t in foes {
-            let Some((aim, hit)) = self.shot(o, &f.attack, t) else { continue };
+            let Some((aim, hit, time)) = self.shot(o, &f.attack, t) else { continue };
             let kill = if dmg * hit >= t.hp * 0.8 { p.finish } else { 0.0 };
             let press = if goal.intent == Intent::Retreat { 0.1 } else { 0.0 };
-            if hit + kill * 0.25 + press < need {
+            if hit + kill * 0.25 + press + (1.0 - t.ammo).max(0.0) * p.punish * 0.1 < need {
                 continue;
             }
             let v = hit * (dmg / t.hp.max(1.0)).min(1.0) + kill + t.gems as f32 * 0.03;
             if v > best.0 {
-                best = (v, Some(aim));
+                best = (v, Some(aim), (t.id, time, hit / if self.on.adapt { t.trust() } else { 1.0 }));
             }
         }
         a.fire = best.1;
         if a.fire.is_some() {
+            let (id, time, hope) = best.2;
+            self.seen.fired(id, o.tick, time, hope);
             return;
         }
         // Cibles fixes, seulement si l'on garde de quoi se défendre.
@@ -298,7 +354,7 @@ impl ProAgent {
                 let gain: f32 = o.allies.iter().filter(|a| a.pos.dist(me.pos) < radius - 0.3).map(|a| (a.max_hp - a.hp).min(amount)).sum::<f32>()
                     + (me.max_hp - me.hp).min(amount);
                 let urgent = me.hp < me.max_hp * 0.35 && !foes.is_empty();
-                (gain > amount * 1.1 || (urgent && gain > amount * 0.6)).then_some(v2(1.0, 0.0))
+                (gain > amount * self.p.heal_area || (urgent && gain > amount * 0.6)).then_some(v2(1.0, 0.0))
             }
             Effect::Dash { damage, .. } => {
                 // Ruée : achever, ou engager avec un net avantage. En repli, s'échapper.
@@ -308,15 +364,15 @@ impl ProAgent {
                     return (close && away.len() > 2.5 && self.know.map.los(me.pos, goal.pos)).then_some(away);
                 }
                 let burst = damage + self.know.fighters[me.fighter].attack.full_damage() * me.ammo.floor();
-                foes.iter().filter_map(|t| self.shot(o, e, t).map(|(v, h)| (t, v, h)))
-                    .filter(|(t, _, h)| *h >= self.p.super_min && (burst * boost * 0.75 >= t.hp || adv > 1.5))
+                foes.iter().filter_map(|t| self.shot(o, e, t).map(|(v, h, _)| (t, v, h)))
+                    .filter(|(t, _, h)| *h >= self.p.super_min && (burst * boost * self.p.dash_burst >= t.hp || adv > self.p.dash_adv))
                     .max_by(|a, b| (b.0.hp).total_cmp(&a.0.hp))
                     .map(|(_, v, _)| v + v.norm() * 0.4)
             }
             _ => {
                 let safe = (goal.intent == Intent::Siege).then(|| o.safes.iter().find(|s| !s.mine && s.pos.dist(me.pos) < e.range())).flatten();
                 foes.iter().filter_map(|t| {
-                    let (v, h) = self.shot(o, e, t)?;
+                    let (v, h, _) = self.shot(o, e, t)?;
                     let extra = foes.iter().filter(|u| u.id != t.id && u.pos.dist(t.pos) < 2.0).count() as f32 * 0.15;
                     Some((v, h + extra + if e.full_damage() * boost * h > t.hp { 0.15 } else { 0.0 }))
                 }).filter(|x| x.1 >= self.p.super_min).max_by(|a, b| a.1.total_cmp(&b.1)).map(|x| x.0)
@@ -327,17 +383,18 @@ impl ProAgent {
 
     fn gadget(&self, o: &Observation, foes: &[Track], f: &Fighter, hurt: bool) -> bool {
         let me = &o.me;
-        if me.gadget_uses == 0 || !me.gadget_ready {
+        if !self.on.power || me.gadget_uses == 0 || !me.gadget_ready {
             return false;
         }
         let near = foes.iter().map(|t| t.pos.dist(me.pos)).fold(99.0, f32::min);
         match f.gadget {
-            Effect::HealSelf { amount } => me.max_hp - me.hp > amount * 1.2 && (me.hp < me.max_hp * 0.55 || near < 8.0),
+            Effect::HealSelf { amount } => me.max_hp - me.hp > amount * 1.2 && (me.hp < me.max_hp * self.p.gad_heal),
             Effect::Shield { .. } => {
-                let walls: Vec<f32> = o.shots.iter().map(|s| s.left).collect();
-                self.incoming(o, &walls, self.prev * f.speed) > me.hp * 0.12 || (near < 3.5 && me.hp < me.max_hp * 0.6)
+                let walls = self.reaching(o, f.speed);
+                let v = self.prev * f.speed;
+                self.incoming(o, &walls, v, v, 0.2) > me.hp * self.p.gad_shield || (near < 3.5 && me.hp < me.max_hp * 0.6)
             }
-            Effect::Haste { .. } => (hurt && near < 6.0) || (self.intent == Intent::Fight && near < 6.0 && near > f.attack.range()),
+            Effect::Haste { .. } => (hurt && near < self.p.gad_flee) || (self.intent == Intent::Fight && near < 6.0 && near > f.attack.range()),
             _ => false,
         }
     }
@@ -350,8 +407,6 @@ impl ProAgent {
             return None;
         }
         let home = if o.me.team == 0 { 1.0 } else { -1.0 };
-        let g = modes::ball::own_goal(map, 1 - o.me.team);
-        let line = if home > 0.0 { 0.3 } else { map.h as f32 - 0.3 };
         let blocked = |to: V2| {
             let d = to - me;
             foes.iter().any(|t| {
@@ -360,11 +415,32 @@ impl ProAgent {
                 along > 0.0 && along < d.len() && (r - d.norm() * along).len() < 1.0 + along * 0.08
             })
         };
-        // Plusieurs points du but, en ligne directe.
-        for off in [0.0, -1.2, 1.2, -2.0, 2.0] {
-            let to = v2(g.x + off, line);
-            if to.dist(me) < modes::ball::KICK_RANGE - 0.6 && map.los(me, to) && !blocked(to) {
-                return Some(to - me);
+        // Tirs au but simulés dans 72 directions, rebonds compris. On garde le plus rapide non interceptable.
+        let line = if home > 0.0 { 0.0 } else { map.h as f32 };
+        if (me.y - line).abs() < modes::ball::KICK_RANGE + 1.0 {
+            let mut best: Option<(u32, V2)> = None;
+            for i in 0..72 {
+                let d = v2(1.0, 0.0).rot(i as f32 * std::f32::consts::TAU / 72.0);
+                let (mut p, mut v) = (me, d * modes::ball::KICK_SPEED);
+                for n in 0..45u32 {
+                    modes::ball::advance(map, &mut p, &mut v);
+                    if best.is_some_and(|b| b.0 <= n) || v.len() < 0.5 {
+                        break;
+                    }
+                    let t = n as f32 * DT;
+                    if foes.iter().any(|f| f.pos.dist(p) < 0.85 + (t - 0.2).max(0.0) * 1.2) {
+                        break;
+                    }
+                    if let Some(team) = modes::ball::scored(map, p) {
+                        if team == o.me.team {
+                            best = Some((n, d));
+                        }
+                        break;
+                    }
+                }
+            }
+            if let Some((_, d)) = best {
+                return Some(d);
             }
         }
         let pressed = foes.iter().any(|t| t.pos.dist(me) < 4.0);

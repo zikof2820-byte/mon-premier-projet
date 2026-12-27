@@ -77,6 +77,8 @@ export function personal(history, name, mode) {
 /** Classe les Brawlers possédés. Un Brawler déjà choisi ou non possédé n'est jamais proposé. */
 export function recommend({ brawlers, owned, mode, terrain, allies = [], enemies = [], history = [] }) {
   const m = MODES[mode];
+  const get = (n) => brawlers.find((b) => b.name === n);
+  const foes = enemies.map(get).filter((e) => e?.range);
   const cls = (n) => brawlers.find((b) => b.name === n)?.class;
   const ac = allies.map(cls).filter(Boolean), ec = enemies.map(cls).filter(Boolean);
   const have = {};
@@ -103,9 +105,42 @@ export function recommend({ brawlers, owned, mode, terrain, allies = [], enemies
     s += k;
     if (k >= 0.6) why.push("bon contre leur équipe");
     if (k <= -0.6) why.push("en difficulté contre leur équipe");
+    // Portée réelle : compte surtout sur une carte ouverte, et face à des adversaires connus.
+    if (b.range) {
+      const open = Math.min(1, Math.max(0, (terrain.open - 0.35) / 0.3));
+      s += (b.range - 6.5) * 0.12 * (open * 2 - 1);
+      if (foes.length) {
+        const edge = b.range - foes.reduce((a, e) => a + e.range, 0) / foes.length;
+        s += Math.max(-0.6, Math.min(0.6, edge * 0.15 * (0.4 + 0.6 * open)));
+        if (open > 0.4 && edge > 2) why.push("tire de plus loin qu'eux");
+        if (open > 0.4 && edge < -3) why.push("portée courte face à eux");
+      }
+    }
     const p = personal(history, b.name, mode);
     s += p.adjust;
     if (p.games >= 5) why.push(`tes résultats : ${p.wins} victoires sur ${p.games}`);
     return { name: b.name, class: b.class, score: s, why };
   }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+}
+
+/** Distances à tenir, d'après les portées réelles. Rien n'est dit quand une portée est inconnue. */
+export function spacing(me, enemies) {
+  if (!me?.range) return [];
+  const n = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+  return enemies.filter((e) => e?.range).map((e) => {
+    const d = me.range - e.range;
+    if (d > 0.7) return `${e.name} : reste entre ${n(e.range)} et ${n(me.range)} cases, tu le touches et pas lui.`;
+    if (d < -0.7) return `${e.name} touche à ${n(e.range)} cases, toi à ${n(me.range)} : approche derrière un mur ou un buisson.`;
+    return `${e.name} : même portée que toi (${n(e.range)} cases), l'avantage va à celui qui a ses munitions.`;
+  });
+}
+const flat = (s) => s.toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g, "");
+/** Traduit un compte importé vers les noms de l'app. Les Brawlers non reconnus sont signalés. */
+export function importAccount(account, brawlers, results = []) {
+  const by = new Map(brawlers.map((b) => [flat(b.name), b.name]));
+  const owned = [], unknown = [];
+  for (const b of account.brawlers) (by.has(flat(b.name)) ? owned : unknown).push(by.get(flat(b.name)) ?? b.name);
+  const seen = new Set(results.map((r) => r.date));
+  const added = account.results.filter((r) => by.has(flat(r.brawler)) && !seen.has(r.date)).map((r) => ({ ...r, brawler: by.get(flat(r.brawler)), auto: true }));
+  return { owned, unknown, added, results: [...results, ...added].sort((a, b) => a.date - b.date).slice(-500) };
 }

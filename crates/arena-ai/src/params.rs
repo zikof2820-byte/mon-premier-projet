@@ -18,7 +18,7 @@ params! {
     /// Attrait de l'objectif courant.
     goal = 1.0,
     /// Poids des dégâts évités.
-    dodge = 6.0,
+    dodge = 10.0,
     /// Marge autour des tirs, en cases.
     margin = 0.25,
     /// Peur de la portée ennemie.
@@ -34,7 +34,7 @@ params! {
     /// Part de la vitesse adverse prise en compte dans l'anticipation.
     lead = 1.0,
     /// Incertitude sur la position future de la cible.
-    evade = 0.9,
+    evade = 1.0,
     /// Chance minimale de toucher avec 3, 2 et 1 munitions.
     fire3 = 0.30,
     fire2 = 0.42,
@@ -60,6 +60,30 @@ params! {
     w_gems = 1.0,
     w_ball = 1.7,
     w_heist = 1.4,
+    /// Changements d'appui : délai minimal, part aléatoire (images), probabilité.
+    juke_min = 8.0,
+    juke_span = 18.0,
+    juke = 0.6,
+    /// Rester à couvert tant que les munitions manquent.
+    cover = 0.15,
+    /// Concentrer les tirs de l'équipe sur une même cible.
+    focus = 0.15,
+    /// Rester à portée d'aide des alliés.
+    group = 0.05,
+    /// Profiter d'un adversaire à court de munitions.
+    punish = 0.2,
+    /// Part de vie sous laquelle un soin personnel est utilisé.
+    gad_heal = 0.55,
+    /// Dégâts imminents, en part de vie, qui justifient un bouclier.
+    gad_shield = 0.12,
+    /// Distance sous laquelle un blessé accélère pour fuir.
+    gad_flee = 6.0,
+    /// Part de vie de la cible qu'une ruée doit pouvoir retirer.
+    dash_burst = 0.75,
+    /// Avantage qui autorise une ruée d'engagement.
+    dash_adv = 1.5,
+    /// Gain de soin de zone attendu, en part du soin maximal.
+    heal_area = 1.1,
 }
 impl Params {
     pub fn from_json(s: &str) -> Result<Self, String> {

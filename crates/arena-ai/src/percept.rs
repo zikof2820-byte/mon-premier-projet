@@ -21,34 +21,110 @@ pub struct Track {
     pub last: u32,
     /// Munitions estimées en comptant ses tirs.
     pub ammo: f32,
-    /// Constance : corrélation (0 à 1) entre sa vitesse et celle d'il y a une demi-seconde.
-    pub steady: f32,
+    /// Part du mouvement prévu réellement parcourue après 0,4 s et 0,8 s, apprise sur cet adversaire.
+    pub gain: [f32; 2],
+    /// Écart moyen à la prévision aux mêmes horizons, en part de sa vitesse.
+    pub noise: [f32; 2],
+    /// Tirs réussis et espérés contre lui : corrige la confiance dans la visée.
+    pub landed: f32,
+    pub hoped: f32,
     /// Âge de l'information au dernier calcul, en secondes.
     pub lag: f32,
-    past: VecDeque<V2>,
+    past: VecDeque<(u32, V2, V2)>,
     /// Distance moyenne à laquelle il nous tire dessus, rapportée à sa portée.
     pub aggression: f32,
     last_atk: u32,
 }
 
 impl Track {
+    /// Compare la position présente à celle prévue 0,4 s et 0,8 s plus tôt.
+    fn learn(&mut self, tick: u32, pos: V2, speed: f32) {
+        self.past.push_back((tick, pos, self.vel));
+        while self.past.front().is_some_and(|p| tick - p.0 > 24) {
+            self.past.pop_front();
+        }
+        for (k, ago) in [12u32, 24].into_iter().enumerate() {
+            let Some((_, p, v)) = self.past.iter().find(|p| tick - p.0 == ago) else { continue };
+            let h = ago as f32 * DT;
+            let moved = pos - *p;
+            if v.len() > speed * 0.4 {
+                let g = (moved.dot(*v) / (v.dot(*v) * h)).clamp(-0.5, 1.2);
+                self.gain[k] += (g - self.gain[k]) * 0.02;
+            }
+            let miss = (moved - *v * (h * self.gain[k])).len() / (speed * h);
+            self.noise[k] += (miss.min(1.5) - self.noise[k]) * 0.02;
+        }
+    }
     /// Déplacement moyen attendu au bout de `t` secondes, en secondes de vitesse actuelle.
-    /// La direction est supposée se perdre à un rythme exponentiel, appris sur cet adversaire.
     pub fn keep(&self, t: f32) -> f32 {
-        let tau = -0.5 / self.steady.clamp(0.05, 0.97).ln();
-        tau * (1.0 - (-t / tau).exp())
+        let (a, b) = (0.4 * self.gain[0], 0.8 * self.gain[1]);
+        if t < 0.4 {
+            t * (1.0 + (self.gain[0] - 1.0) * t / 0.4)
+        } else if t < 0.8 {
+            a + (b - a) * (t - 0.4) / 0.4
+        } else {
+            b + (b - a) * 0.5 * ((t - 0.8) / 0.4).min(1.5)
+        }
+    }
+    /// Écart probable à cette prévision, en secondes de vitesse.
+    pub fn drift(&self, t: f32) -> f32 {
+        let (a, b) = (0.4 * self.noise[0], 0.8 * self.noise[1]);
+        if t < 0.4 { a * (t / 0.4).powf(1.5) } else { a + (b - a).max(0.0) * (t - 0.4) / 0.4 }
+    }
+    /// Correction de la chance de toucher, d'après nos tirs précédents sur lui.
+    pub fn trust(&self) -> f32 {
+        ((self.landed + 3.0) / (self.hoped + 3.0)).clamp(0.5, 1.4)
     }
 }
+const PRIOR_GAIN: [f32; 2] = [0.8, 0.6];
+const PRIOR_NOISE: [f32; 2] = [0.4, 0.55];
 
 pub struct Perception {
     delay: usize,
+    adapt: bool,
     buf: VecDeque<Observation>,
     pub tracks: Vec<Track>,
+    /// Ce qu'on a appris d'un adversaire, gardé même quand il disparaît.
+    memory: Vec<Track>,
+    /// Nos tirs en attente de résultat : cible, instant d'arrivée, chance estimée.
+    pending: VecDeque<(usize, u32, f32)>,
+    charge: f32,
 }
 
 impl Perception {
-    pub fn new(delay: usize) -> Self {
-        Self { delay, buf: VecDeque::new(), tracks: vec![] }
+    pub fn new(delay: usize, adapt: bool) -> Self {
+        Self { delay, adapt, buf: VecDeque::new(), tracks: vec![], memory: vec![], pending: VecDeque::new(), charge: 0.0 }
+    }
+
+    /// Note un tir contre `target`, qui doit arriver dans `time` secondes.
+    pub fn fired(&mut self, target: usize, tick: u32, time: f32, hope: f32) {
+        self.pending.push_back((target, tick + (time / DT) as u32, hope));
+    }
+
+    /// La jauge de Super monte quand un tir touche : seul indice dont dispose un joueur.
+    fn results(&mut self, tick: u32, charge: f32) {
+        let hit = charge > self.charge + 1e-4;
+        let full = self.charge >= 1.0;
+        self.charge = charge;
+        if hit {
+            if let Some(i) = self.pending.iter().position(|p| tick.abs_diff(p.1) <= 7) {
+                let (id, _, hope) = self.pending.remove(i).unwrap();
+                self.note(id, hope, 1.0);
+            }
+        }
+        while self.pending.front().is_some_and(|p| tick > p.1 + 7) {
+            let (id, _, hope) = self.pending.pop_front().unwrap();
+            if !full {
+                self.note(id, hope, 0.0);
+            }
+        }
+    }
+    fn note(&mut self, id: usize, hope: f32, hit: f32) {
+        if let Some(t) = self.tracks.iter_mut().chain(&mut self.memory).find(|t| t.id == id) {
+            // Oubli lent, pour suivre un adversaire qui change de style.
+            t.landed = t.landed * 0.93 + hit;
+            t.hoped = t.hoped * 0.93 + hope;
+        }
     }
 
     /// Rend l'observation vieille de `delay` pas, tirs et alliés ramenés au présent par extrapolation.
@@ -63,6 +139,9 @@ impl Perception {
         let mut o = self.buf[0].clone();
         let lag = (tick - o.tick) as f32 * DT;
         o.me = me;
+        if self.adapt {
+            self.results(tick, o.me.charge);
+        }
         self.track(&o, tick, lag, know);
         for s in &mut o.shots {
             s.pos = s.pos + s.vel * lag;
@@ -87,10 +166,16 @@ impl Perception {
             let i = match self.tracks.iter().position(|t| t.id == e.id) {
                 Some(i) => i,
                 None => {
-                    self.tracks.push(Track {
+                    let old = self.memory.iter().position(|t| t.id == e.id).map(|i| self.memory.swap_remove(i));
+                    let mut fresh = Track {
                         id: e.id, fighter: e.fighter, seen: e.pos, pos: e.pos, vel: V2::default(), hp: e.hp, max_hp: e.max_hp,
-                        gems: 0, cubes: 0, shielded: false, visible: true, last: o.tick, ammo: MAX_AMMO, steady: 0.6, lag: 0.0, past: VecDeque::new(), aggression: 0.8, last_atk: 0,
-                    });
+                        gems: 0, cubes: 0, shielded: false, visible: true, last: o.tick, ammo: MAX_AMMO, gain: PRIOR_GAIN, noise: PRIOR_NOISE, landed: 0.0, hoped: 0.0, lag: 0.0, past: VecDeque::new(), aggression: 0.8, last_atk: 0,
+                    };
+                    if let Some(m) = old {
+                        (fresh.gain, fresh.noise, fresh.landed, fresh.hoped) = (m.gain, m.noise, m.landed, m.hoped);
+                        (fresh.aggression, fresh.last_atk) = (m.aggression, m.last_atk);
+                    }
+                    self.tracks.push(fresh);
                     self.tracks.len() - 1
                 }
             };
@@ -104,13 +189,8 @@ impl Perception {
                     t.past.clear();
                 } else {
                     t.vel = t.vel + (raw - t.vel) * 0.6;
-                    t.past.push_back(t.vel);
-                    if t.past.len() > 15 {
-                        let old = t.past.pop_front().unwrap();
-                        let top = old.dot(old).max(t.vel.dot(t.vel));
-                        if top > 0.5 {
-                            t.steady += ((t.vel.dot(old) / top).clamp(0.0, 1.0) - t.steady) * 0.025;
-                        }
+                    if self.adapt {
+                        t.learn(o.tick, e.pos, know.fighters[e.fighter].speed);
                     }
                 }
             }
@@ -142,10 +222,15 @@ impl Perception {
             t.pos = predict(&know.map, t.seen, ahead);
         }
         // Oubli : 6 s sans le voir, ou case visible et vide.
-        self.tracks.retain(|t| {
+        let me = o.me.pos;
+        for i in (0..self.tracks.len()).rev() {
+            let t = &self.tracks[i];
             let age = (now - t.last) as f32 * DT;
-            age < 6.0 && (t.visible || age < 0.4 || o.me.pos.dist(t.pos) > BUSH_SIGHT)
-        });
+            if !(age < 6.0 && (t.visible || age < 0.4 || me.dist(t.pos) > BUSH_SIGHT)) {
+                let t = self.tracks.swap_remove(i);
+                self.memory.push(t);
+            }
+        }
     }
 }
 

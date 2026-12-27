@@ -12,10 +12,11 @@ pub struct Bot {
     dir: V2,
     next: u32,
     stroll: Option<V2>,
+    last: Vec<(usize, V2)>,
 }
 impl Bot {
     pub fn new(kind: Kind, know: Know, delay: usize, seed: u64) -> Self {
-        Self { kind, know, delay, buf: VecDeque::new(), rng: Rng(seed), dir: V2::default(), next: 0, stroll: None }
+        Self { kind, know, delay, buf: VecDeque::new(), rng: Rng(seed), dir: V2::default(), next: 0, stroll: None, last: vec![] }
     }
     fn walk(&self, from: V2, to: V2) -> V2 {
         follow(&self.know.map, self.know.map.dist_field(to), from, to)
@@ -102,6 +103,15 @@ impl Agent for Bot {
         if let Some(e) = foe {
             let d = e.pos - me.pos;
             let clear = matches!(f.attack, Effect::Lob { .. }) || self.know.map.los(me.pos, e.pos);
+            // Vitesse lue entre deux images, pour le tacticien seulement.
+            let vel = self.last.iter().find(|l| l.0 == e.id).map_or(V2::default(), |l| (e.pos - l.1) * (1.0 / DT));
+            let vel = if self.kind == Kind::Tactic && vel.len() < 6.0 { vel } else { V2::default() };
+            let flight = match f.attack {
+                Effect::Shot { speed, .. } => d.len() / speed,
+                Effect::Lob { flight, .. } => flight,
+                _ => 0.0,
+            } + if self.kind == Kind::Tactic { self.delay as f32 * DT } else { 0.0 };
+            let d = d + vel * (flight * 0.8);
             if clear && d.len() < range {
                 a.fire = Some(d);
             }
@@ -113,8 +123,24 @@ impl Agent for Bot {
                 Kind::Rusher if d.len() < 9.0 => a.mv = self.walk(me.pos, e.pos),
                 Kind::Ranged if d.len() < range * 0.75 => a.mv = d.norm() * -1.0,
                 Kind::Ranged if d.len() < range => a.mv = self.dir,
+                Kind::Tactic if me.hp < me.max_hp * 0.35 && d.len() < 10.0 => a.mv = d.norm() * -1.0,
+                Kind::Tactic if d.len() < range * 0.7 => a.mv = (d.norm() * -1.0 + self.dir * 0.8).norm(),
+                Kind::Tactic if d.len() < range => a.mv = (d.norm().perp() * self.dir.x.signum() + self.dir * 0.3).norm(),
                 _ => {}
             }
+        }
+        if self.kind == Kind::Tactic {
+            // Pas de côté devant le tir le plus proche qui vient vers nous.
+            let threat = o.shots.iter().filter(|s| {
+                let r = me.pos - s.pos;
+                let along = r.dot(s.vel.norm());
+                along > 0.0 && along < s.left && (r - s.vel.norm() * along).len() < s.radius + UNIT_R + 0.3
+            }).min_by(|a, b| a.pos.dist(me.pos).total_cmp(&b.pos.dist(me.pos)));
+            if let Some(s) = threat {
+                let side = s.vel.norm().perp();
+                a.mv = side * if side.dot(me.pos - s.pos) >= 0.0 { 1.0 } else { -1.0 };
+            }
+            self.last = o.enemies.iter().map(|e| (e.id, e.pos)).collect();
         }
         if a.fire.is_none() {
             let near = |p: V2, r: f32| (p.dist(me.pos) < range + r - 0.3 && self.know.map.los(me.pos, p)).then_some(p - me.pos);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { recommend, analyseMap, TERRAINS, personal, MODES } from "../app/brawl.js";
+import { recommend, analyseMap, TERRAINS, personal, MODES, spacing, importAccount } from "../app/brawl.js";
 const { brawlers } = JSON.parse(readFileSync(new URL("../data/brawlstars/brawlers.json", import.meta.url)));
 const all = brawlers.map((b) => b.name);
 const base = { brawlers, owned: all, terrain: TERRAINS.mixte };
@@ -38,4 +38,23 @@ test("les résultats personnels pèsent peu au début", () => {
   const h = (n) => Array(n).fill({ brawler: "Colt", mode: "gemmes", win: true });
   assert.ok(personal(h(1), "Colt", "gemmes").adjust < 0.2);
   assert.ok(personal(h(30), "Colt", "gemmes").adjust > 1);
+});
+test("statistiques : une portée incohérente reste inconnue", () => {
+  const known = brawlers.filter((b) => b.range);
+  assert.equal(brawlers.filter((b) => b.hp > 2000 && b.hp < 8000 && b.stats_source).length, 111);
+  assert.ok(known.length >= 95);
+  for (const b of known) assert.ok(b.range > 1 && b.range <= 12, b.name);
+});
+test("distances à tenir selon les portées réelles", () => {
+  const g = (n) => brawlers.find((b) => b.name === n);
+  assert.match(spacing(g("Piper"), [g("Shelly")])[0], /entre 7,7 et 10 cases/);
+  assert.match(spacing(g("Shelly"), [g("Piper")])[0], /approche/);
+  assert.deepEqual(spacing(g("Piper"), [g("Finx")]), []);
+});
+test("import du compte : noms traduits, résultats sans doublon", () => {
+  const acc = { brawlers: [{ name: "EL PRIMO" }, { name: "LARRY & LAWRIE" }, { name: "R-T" }, { name: "FUTUR" }], results: [{ brawler: "EL PRIMO", mode: "gemmes", win: true, date: 5 }] };
+  const a = importAccount(acc, brawlers);
+  assert.deepEqual(a.owned, ["El Primo", "Larry & Lawrie", "R-T"]);
+  assert.deepEqual(a.unknown, ["FUTUR"]);
+  assert.equal(importAccount(acc, brawlers, a.results).added.length, 0);
 });

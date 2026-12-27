@@ -1,6 +1,6 @@
 import { loadEngine } from "./engine.js";
 import { playArena } from "./arena.js";
-import { CLASSES, MODES, TERRAINS, analyseMap, recommend } from "./brawl.js";
+import { CLASSES, MODES, TERRAINS, analyseMap, recommend, spacing, importAccount } from "./brawl.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -14,7 +14,7 @@ const store = {
 };
 const view = $("#view");
 const SIM = { survie: "Survie solo", gemmes: "Gemmes", ballon: "Ballon", coffre: "Coffre", elimination: "Élimination" };
-const FOES = { arena: "IA ARENA", fonceur: "Bot fonceur", distance: "Bot à distance", aleatoire: "Bot aléatoire" };
+const FOES = { arena: "IA ARENA", "arena-v1": "IA ARENA, ancienne version", tacticien: "Bot tacticien", distance: "Bot à distance", fonceur: "Bot fonceur", aleatoire: "Bot aléatoire" };
 let call, info, bench, draftRep, bs;
 
 const icon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -160,6 +160,7 @@ function brawl() {
     terrain = TERRAINS.mixte;
     try { const a = analyseMap(s.grid); terrain = a; read = `Carte ${a.kind}, ${pct(a.bush)} de buissons, ${a.chokes.length} case${a.chokes.length > 1 ? "s" : ""} de passage étroit.`; } catch (e) { bad = e.message + " En attendant, terrain mixte."; }
   }
+  const saved = store.get("maps", {});
   const f = (a) => (team ? a.filter(Boolean) : []);
   const top = recommend({ brawlers: bs.brawlers, owned, mode: s.mode, terrain, allies: f(s.allies), enemies: f(s.enemies), history: results }).slice(0, 5);
   const names = opts({ "": "Pas encore choisi", ...Object.fromEntries(bs.brawlers.map((b) => [b.name, b.name])) });
@@ -167,14 +168,16 @@ function brawl() {
   view.innerHTML = `<h1>Brawl Stars</h1><p class="dim">Tu indiques la carte et les choix, l'app conseille parmi tes Brawlers. Elle ne voit pas ta partie.</p>
     <h2>Mes Brawlers : ${owned.length} sur ${bs.total}</h2><button class="btn" id="own">${showOwned ? "Fermer la liste" : "Modifier la liste"}</button>
     <div ${showOwned ? "" : "hidden"}><label class="f" style="margin-top:12px">Chercher<input type="search" id="q" value="${esc(query)}"></label><div class="row" style="margin-bottom:8px"><button class="btn" id="all">Tout cocher</button><button class="btn" id="none">Tout décocher</button></div><div class="chips owned"></div></div>
-    <h2>Situation</h2><div class="two"><label class="f">Mode<select data-k="mode">${opts(Object.fromEntries(Object.entries(MODES).map(([k, v]) => [k, v.name])), s.mode)}</select></label>
+    <div id="link"></div>
+    <h2>Situation</h2>${Object.keys(saved).length ? `<label class="f">Mes cartes<select id="load">${opts({ "": "Choisir une carte enregistrée", ...Object.fromEntries(Object.keys(saved).map((k) => [k, k])) }, "")}</select></label>` : ""}<div class="two"><label class="f">Mode<select data-k="mode">${opts(Object.fromEntries(Object.entries(MODES).map(([k, v]) => [k, v.name])), s.mode)}</select></label>
     <label class="f">Terrain<select data-k="terrain">${opts({ ouverte: "Ouvert", mixte: "Mixte", fermee: "Beaucoup de murs", buissons: "Beaucoup de buissons", grille: "Dessiner la carte" }, s.terrain)}</select></label></div>
     ${s.terrain === "grille" ? `<label class="f">Carte : # mur, b buisson, w eau, . sol<textarea id="grid" spellcheck="false" autocapitalize="off">${esc(s.grid)}</textarea></label><p class="small ${bad ? "ko" : ""}">${esc(bad || read)}</p>` : ""}
+    <div class="row" style="margin-bottom:12px"><input id="mapname" aria-label="Nom de la carte" placeholder="Nom de la carte" maxlength="40" value="${esc(s.name || "")}"><button class="btn" id="keep">Enregistrer la carte</button></div>
     ${team ? `<label class="f">Alliés</label><div class="two">${s.allies.map((v, i) => `<select aria-label="Allié ${i + 1}" data-a="${i}">${pick(v)}</select>`).join("")}</div>
     <label class="f" style="margin-top:12px">Adversaires</label><div class="two">${s.enemies.map((v, i) => `<select aria-label="Adversaire ${i + 1}" data-e="${i}">${pick(v)}</select>`).join("")}</div>` : ""}
-    <h2>Conseils</h2>${owned.length ? top.map((p, i) => `<div class="pick"><span class="rank">${i + 1}</span><div style="flex:1"><b>${esc(p.name)}</b> <span class="dim">${CLASSES[p.class]}</span><br><span class="small">${esc(p.why.join(" · ") || "choix neutre ici")}</span>${stat(p.name)}
+    <h2>Conseils</h2>${owned.length ? top.map((p, i) => `<div class="pick"><span class="rank">${i + 1}</span><div style="flex:1"><b>${esc(p.name)}</b> <span class="dim">${CLASSES[p.class]}</span><br><span class="small">${esc(p.why.join(" · ") || "choix neutre ici")}</span>${stat(p.name)}${i === 0 ? spacing(bs.brawlers.find((b) => b.name === p.name), f(s.enemies).map((n) => bs.brawlers.find((b) => b.name === n))).map((x) => `<br><span class="small">${esc(x)}</span>`).join("") : ""}
       <div class="row" style="margin-top:8px"><button class="chip" data-r="1" data-b="${esc(p.name)}">Gagné avec</button><button class="chip" data-r="0" data-b="${esc(p.name)}">Perdu avec</button></div></div></div>`).join("") : '<p class="dim">Commence par cocher les Brawlers que tu possèdes.</p>'}
-    <p class="small dim" style="margin-top:12px">Conseils fondés sur les classes et sur des règles écrites à la main, pas sur des statistiques de victoire. ${results.length ? `Tes ${results.length} résultats enregistrés les ajustent peu à peu.` : "Note tes résultats pour les ajuster."}</p>
+    <p class="small dim" style="margin-top:12px">Conseils fondés sur les classes, les portées et des règles écrites à la main, pas sur des statistiques de victoire. ${results.length ? `Tes ${results.length} résultats enregistrés les ajustent peu à peu.` : "Note tes résultats pour les ajuster."}</p>
     ${results.length ? `<button class="btn" id="undo">Annuler le dernier résultat</button>` : ""}
     <h2>Plan de jeu : ${esc(m.name)}</h2><ul style="padding-left:20px;margin:0">${m.plan.map((x) => `<li style="margin-bottom:8px">${esc(x)}</li>`).join("")}</ul>`;
   const save = () => { const y = scrollY; store.set("brawl", s); brawl(); scrollTo(0, y); };
@@ -188,14 +191,39 @@ function brawl() {
   view.querySelectorAll("[data-k]").forEach((e) => (e.onchange = () => { s[e.dataset.k] = e.value; save(); }));
   view.querySelectorAll("[data-a]").forEach((e) => (e.onchange = () => { s.allies[e.dataset.a] = e.value; save(); }));
   view.querySelectorAll("[data-e]").forEach((e) => (e.onchange = () => { s.enemies[e.dataset.e] = e.value; save(); }));
+  linkAccount(s);
+  $("#keep").onclick = () => { const n = $("#mapname").value.trim(); if (!n) return $("#mapname").focus(); s.name = n; store.set("maps", { ...saved, [n]: { mode: s.mode, terrain: s.terrain, grid: s.grid } }); save(); };
+  if ($("#load")) $("#load").onchange = (e) => { const m = saved[e.target.value]; if (m) { Object.assign(s, m, { name: e.target.value }); save(); } };
   if ($("#grid")) $("#grid").onchange = (e) => { s.grid = e.target.value; save(); };
   view.querySelectorAll("[data-r]").forEach((e) => (e.onclick = () => { store.set("results", [...results, { brawler: e.dataset.b, mode: s.mode, win: e.dataset.r === "1", date: Date.now() }]); save(); }));
   if ($("#undo")) $("#undo").onclick = () => { store.set("results", results.slice(0, -1)); save(); };
 }
 function stat(name) {
-  const x = bs.brawlers.find((b) => b.name === name)?.stats;
-  return `<br><span class="small dim">${x ? `Portée ${num(x.range)} · vitesse ${x.speed} · vie ${x.hp1} au niveau 1 · recharge ${num(x.reload, 1)} s<br>${esc(x.attack)}` : "Portée, vie et capacités : inconnues, pas encore vérifiées"}</span>`;
+  const x = bs.brawlers.find((b) => b.name === name);
+  if (!x?.hp) return "";
+  return `<br><span class="small dim">Portée ${x.range ? num(x.range, 1) + " cases" : "inconnue"} · vie ${x.hp} au niveau 1 · vitesse ${x.speed}</span>`;
 }
+let relay;
+async function linkAccount(s) {
+  const box = $("#link");
+  if (!box) return;
+  relay ??= await fetch("api/status").then((r) => (r.ok ? r.json() : null)).catch(() => null) ?? {};
+  if (!$("#link")) return;
+  if (!relay.key) { box.innerHTML = `<p class="small dim">Import automatique : ${relay.relay ? "ajoute ta clé d'API sur le PC (voir INSTALLER.md)." : "disponible quand l'app est ouverte depuis ton PC (voir INSTALLER.md)."}</p>`; return; }
+  box.innerHTML = `<label class="f">Ton tag de joueur<input id="tag" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="#..." value="${esc(store.get("tag", ""))}"></label><button class="btn" id="imp">Importer mon compte</button><p class="small" id="impmsg" aria-live="polite">${esc(linkMsg)}</p>`;
+  $("#imp").onclick = async (e) => {
+    e.target.disabled = true; $("#impmsg").textContent = "Lecture du compte…";
+    try {
+      const r = await fetch("api/player/" + encodeURIComponent($("#tag").value.trim())), v = await r.json();
+      if (!r.ok) throw new Error(v.error);
+      const out = importAccount(v, bs.brawlers, store.get("results", []));
+      store.set("tag", $("#tag").value.trim()); store.set("owned", out.owned); store.set("results", out.results);
+      linkMsg = `${v.name} : ${out.owned.length} Brawlers et ${out.added.length} résultat${out.added.length > 1 ? "s" : ""} importés.${out.unknown.length ? " Non reconnus : " + out.unknown.join(", ") + "." : ""}`;
+      brawl();
+    } catch (err) { $("#impmsg").textContent = err.message || "Import impossible."; e.target.disabled = false; }
+  };
+}
+let linkMsg = "";
 
 function measures() {
   const value = (r) => (r.name.includes("µs") ? `${Math.round(r.value)} µs` : r.name.includes("classement") ? num(r.value) : pct(r.value, 1));

@@ -1,18 +1,19 @@
 // Parcours de l'application au format iPhone. Usage : node tests/app.e2e.mjs [dossier de captures]
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
-import { join, extname, normalize } from "node:path";
+import { join } from "node:path";
 import assert from "node:assert/strict";
+import { makeServer } from "../server/serve.mjs";
 const { chromium, devices } = createRequire(import.meta.url)("playwright");
-const root = fileURLToPath(new URL("../app/", import.meta.url)), shots = process.argv[2];
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".wasm": "application/wasm", ".png": "image/png", ".webmanifest": "application/manifest+json" };
-const server = createServer(async (q, r) => {
-  const p = normalize(decodeURIComponent(q.url.split("?")[0]));
-  try { const b = await readFile(join(root, p.endsWith("/") ? p + "index.html" : p)); r.writeHead(200, { "content-type": types[extname(p) || ".html"] || "" }); r.end(b); }
-  catch { r.writeHead(404); r.end(); }
-}).listen(0);
+const shots = process.argv[2];
+// Le vrai serveur du PC, devant une fausse API Brawl Stars.
+const reply = {
+  "/players/%232PP0": { name: "Joueur test", brawlers: ["COLT", "SHELLY", "ROSA", "PIPER", "POCO", "EL PRIMO"].map((name) => ({ name, power: 9 })) },
+  "/players/%232PP0/battlelog": { items: [{ battleTime: "20261227T101500.000Z", event: { mode: "gemGrab" }, battle: { mode: "gemGrab", result: "victory", teams: [[{ tag: "#2PP0", brawler: { name: "COLT" } }]] } }] },
+};
+const api = createServer((q, r) => r.writeHead(reply[q.url] ? 200 : 404).end(JSON.stringify(reply[q.url] ?? {}))).listen(0);
+await new Promise((r) => api.on("listening", r));
+const server = makeServer({ token: "test", api: `http://localhost:${api.address().port}` }).listen(0);
 await new Promise((r) => server.on("listening", r));
 const url = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch();
@@ -68,12 +69,20 @@ try {
   assert.equal(await page.locator(".pick").count(), 5);
   await page.selectOption("[data-a='0']", "Rosa");
   assert.equal(await page.locator(".pick b", { hasText: "Rosa" }).count(), 0);
+  await page.selectOption("[data-e='0']", "Shelly");
+  await page.waitForSelector("text=/Shelly.*cases/");
   await page.locator("[data-r='1']").first().click();
   assert.ok(await page.isVisible("#undo"));
   await page.selectOption("[data-k=terrain]", "grille");
   await page.fill("#grid", Array(10).fill("..b.....b..").join("\n")); await page.locator("#grid").blur();
   await page.waitForSelector("text=/Carte (ouverte|mixte)/");
-  await noOverflow("brawl"); await snap("brawl");
+  await page.fill("#mapname", "Ma carte"); await page.click("#keep");
+  await page.selectOption("[data-k=terrain]", "ouverte"); await page.selectOption("#load", "Ma carte");
+  assert.match(await page.inputValue("#grid"), /b/);
+  await page.fill("#tag", "nope"); await page.click("#imp"); await page.waitForSelector("text=/tag n'est pas valide/");
+  await page.fill("#tag", "#2pp0"); await page.click("#imp");
+  await page.waitForSelector("text=/Joueur test : 6 Brawlers et 1 résultat importés/");
+  await noOverflow("brawl"); await snap("brawl"); await page.screenshot({ path: shots ? join(shots, "brawl-long.png") : undefined, fullPage: true });
   await tab("mesures"); await noOverflow("mesures"); await snap("mesures");
 
   // Hors ligne : recharger sans réseau après installation du service worker.
@@ -87,4 +96,4 @@ try {
   assert.deepEqual(real, []);
   console.log("parcours complet réussi, hors ligne compris");
 } catch (e) { await snap("echec"); console.error(e, errors); process.exitCode = 1; }
-await browser.close(); server.close();
+await browser.close(); server.close(); api.close();

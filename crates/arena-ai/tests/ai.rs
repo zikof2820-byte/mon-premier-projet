@@ -20,7 +20,7 @@ fn dodges_a_long_shot_despite_reaction_time() {
     let survive = |dodge: bool| {
         (0..20).filter(|s| {
             let (mut w, k) = setup(SNIPERS);
-            let mut a = make(Kind::Pro, &k, &Params::default(), Toggles { dodge, lead: true }, 6, *s);
+            let mut a = make(Kind::Pro, &k, &Params::default(), Toggles { dodge, ..Default::default() }, 6, *s);
             let hp = w.units[0].hp;
             for t in 0..30 {
                 let mut acts = [Action::default(); 6];

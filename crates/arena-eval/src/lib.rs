@@ -1,6 +1,7 @@
 //! Parties en série, mesures et intervalles de confiance.
 pub mod bench;
 pub mod draft;
+pub mod ladder;
 pub mod tune;
 
 use arena_ai::*;

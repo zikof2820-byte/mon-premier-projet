@@ -54,6 +54,8 @@ pub struct Ctx<'a> {
     pub adv: f32,
     pub range: f32,
     pub hurt: bool,
+    /// Jeu d'équipe actif (coupe-circuit de mesure).
+    pub team: bool,
 }
 
 pub fn dps(f: &Fighter, cubes: u32) -> f32 {
@@ -73,7 +75,7 @@ impl Ctx<'_> {
     /// Suis-je l'allié valide le plus proche de ce point ?
     fn closest(&self, p: V2) -> bool {
         let d = self.me().dist(p);
-        !self.o.allies.iter().any(|a| a.hp > a.max_hp * 0.3 && a.pos.dist(p) + 0.3 < d)
+        !self.team || !self.o.allies.iter().any(|a| a.hp > a.max_hp * 0.3 && a.pos.dist(p) + 0.3 < d)
     }
     fn zone_margin(&self, p: V2) -> f32 {
         let d = p - self.k.map.center();
@@ -128,8 +130,12 @@ impl Ctx<'_> {
     fn prey(&self) -> Option<(&Track, f32)> {
         self.foes.iter().map(|t| {
             let mut s = 1.0 - t.pos.dist(self.me()) * 0.06 + (1.0 - t.hp / t.max_hp) * self.p.finish + t.gems as f32 * 0.12;
-            // Tir groupé : un allié est déjà sur cette cible.
-            s += self.o.allies.iter().filter(|a| a.pos.dist(t.pos) < 7.0).count() as f32 * 0.15;
+            // Tir groupé : toute l'équipe applique la même règle, donc converge sur la même cible.
+            if self.team {
+                s += self.o.allies.iter().filter(|a| a.pos.dist(t.pos) < self.k.fighters[a.fighter].attack.range() + 1.0).count() as f32 * self.p.focus;
+            }
+            // Sans munitions, il ne peut pas répondre.
+            s += (1.0 - t.ammo).max(0.0) * self.p.punish;
             if !t.visible {
                 s -= 0.4;
             }

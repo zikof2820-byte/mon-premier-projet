@@ -12,6 +12,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
             }
         }
+        // ladder <parties par mode> <arena|arena-v1> [rapport.json]
+        Some("ladder") => {
+            let who = args.get(3).and_then(|k| arena_ai::Kind::parse(k)).unwrap_or(arena_ai::Kind::Pro);
+            let r = ladder::run(&lib, &Player::new(who), n.unwrap_or(100));
+            if let Some(path) = args.get(4) {
+                std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
+            }
+        }
+        // duel <parties par mode> [paramètres.json] : contre la v1, graines de réglage.
+        Some("duel") => {
+            let mut me = Player::new(arena_ai::Kind::Pro);
+            for a in args.iter().skip(3) {
+                match a.as_str() {
+                    "-esquive" => me.on.dodge = false,
+                    "-anticipation" => me.on.lead = false,
+                    "-adaptation" => me.on.adapt = false,
+                    "-equipe" => me.on.team = false,
+                    "-pouvoirs" => me.on.power = false,
+                    f => me.params = arena_ai::Params::from_json(&std::fs::read_to_string(f).unwrap_or(f.into()))?,
+                }
+            }
+            let (mut pts, k) = (0.0, n.unwrap_or(150));
+            for m in ladder::TEAM {
+                let (s, st) = versus(&lib, m, &me, &Player::new(arena_ai::Kind::V1), k, 800_000);
+                let p = (s.wins as f32 + 0.5 * s.draws as f32) / k as f32;
+                pts += p / 4.0;
+                print!("{} {:.0} (préc {:.2}/{:.2})  ", m.id(), p * 100.0, accuracy(&st[0]), accuracy(&st[1]));
+            }
+            println!(" => {:.1} % ± {:.1}", pts * 100.0, 98.0 / (4.0 * k as f32).sqrt());
+        }
         // mode <parties> <mode> [paramètres.json] : un seul mode contre les deux bots, graines hors validation.
         Some("mode") => {
             let mode = args.get(3).and_then(|m| arena_sim::ModeKind::parse(m)).ok_or("mode inconnu")?;
@@ -56,8 +86,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         // train <générations> <candidat.json> [population] [parties par mode] [graine]
         Some("train") => {
             let num = |i: usize, d: usize| args.get(i).and_then(|s| s.parse().ok()).unwrap_or(d);
-            let (p, _) = tune::train(&lib, n.unwrap_or(15), num(4, 16), num(5, 30), num(6, 1) as u64);
-            std::fs::write(args.get(3).ok_or("chemin du candidat manquant")?, serde_json::to_string_pretty(&p)?)?;
+            let path = args.get(3).ok_or("chemin du candidat manquant")?;
+            // Enregistré à chaque génération : une interruption ne perd rien.
+            let start = match args.get(7) {
+                Some(f) => arena_ai::Params::from_json(&std::fs::read_to_string(f)?)?,
+                None => arena_ai::Params::trained(),
+            };
+            tune::train(&lib, &start, n.unwrap_or(40), num(4, 8), num(5, 16), num(6, 1) as u64, |p, log| {
+                let _ = std::fs::write(path, serde_json::to_string_pretty(p).unwrap());
+                let _ = std::fs::write(format!("{path}.log"), serde_json::to_string(log).unwrap());
+            });
         }
         // promote <parties> <candidat.json> <actuel.json>
         Some("promote") => {
@@ -76,7 +114,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             std::fs::write(args.get(3).ok_or("chemin du modèle manquant")?, serde_json::to_string(&m)?)?;
             std::fs::write(args.get(4).ok_or("chemin du rapport manquant")?, serde_json::to_string_pretty(&serde_json::json!({"train_games_per_mode": n, "holdout": a, "picks": c}))?)?;
         }
-        _ => eprintln!("usage : arena-eval bench [parties] [rapport.json] | train | promote | mode | aim | draft"),
+        _ => eprintln!("usage : arena-eval bench [parties] [rapport.json] | train | promote | ladder | mode | aim | draft"),
     }
     Ok(())
 }
