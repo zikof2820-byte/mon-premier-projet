@@ -1,6 +1,8 @@
 # ARENA AI : document de conception
 
-Date : 2026-12-27. Statut : **à valider**. Aucun code n'existe encore.
+Date : 2026-12-27. Révision 2. Statut : **à valider**. Aucun code n'existe encore.
+
+Déjà validés par l'utilisateur : combattants originaux dans le simulateur, app web installable sur iPhone.
 
 ## 1. But
 
@@ -40,7 +42,7 @@ Date : 2026-12-27. Statut : **à valider**. Aucun code n'existe encore.
 
 Pour l'IA : règles et planification d'abord, apprentissage ensuite, gardé uniquement s'il bat la version précédente. Le tout-apprentissage demande trop de calcul ; des règles seules ne progressent pas.
 
-L'app web découle de l'absence de Mac. Le choix de Rust et de l'IA hybride a été proposé à l'utilisateur et reste à valider avec ce document.
+L'app web découle de l'absence de Mac. L'utilisateur l'a validée. Le choix de Rust et de l'IA hybride reste à valider avec ce document.
 
 ## 4. Architecture
 
@@ -62,6 +64,8 @@ STATUS.md            état de chaque fonctionnalité
 
 **Contrat central :** à chaque pas, le simulateur donne une `Observation` à chaque agent et reçoit une `Action` (direction, tir éventuel, Super, gadget). L'IA n'a jamais accès à l'état complet : pas d'ennemi caché dans un buisson, ni de munitions adverses. Elle ne peut les estimer que par ce qu'elle a vu.
 
+**Contrat d'un mode :** chaque mode est un module séparé qui définit ses objets (gemme, ballon, coffre), ses règles de score et de fin, sa réapparition, et ses objectifs notés pour l'IA. Déplacement, esquive, visée et gestion des ressources sont communs. Test de l'architecture : ajouter Brawl Ball au lot 3 ne doit pas obliger à réécrire l'esquive, la visée ou la physique.
+
 ## 5. Lot 1 : simulateur
 
 - 30 pas par seconde. Même graine et mêmes actions = même partie, vérifié par empreinte de l'état.
@@ -82,6 +86,8 @@ STATUS.md            état de chaque fonctionnalité
 4. **Intention :** attaquer, harceler, se replier, ramasser, tenir une zone, protéger. Notée selon la vie, les munitions, le rapport de force et l'objectif du mode.
 5. **Exécution :** chemin, esquive, visée anticipée, tir seulement si la chance de toucher le justifie.
 
+Une fois la partie lancée, aucune intervention humaine : l'IA contrôle seule un, plusieurs ou tous les combattants.
+
 Chaque combattant a son profil (distance préférée, prudence, usage du Super). Chaque décision peut être expliquée : intention choisie et scores des autres.
 
 ## 7. Mesures et validation
@@ -93,8 +99,11 @@ Adversaires de référence : bot aléatoire, bot fonceur (avance et tire), bot �
 | Razzia, équipes de même composition, côtés inversés, contre le fonceur et le bot à distance | au moins 75 % de victoires sur 1 000 parties chacun |
 | Survivant solo contre 9 bots mélangés | classement moyen de 3 ou mieux sur 1 000 parties (5,5 = hasard) |
 | Tirs reçus, avec ou sans module d'esquive | au moins 25 % de moins avec |
+| Tirs touchant une cible mobile, visée anticipée contre visée directe | au moins 20 % de plus avec anticipation |
 | Temps de décision, 99e centile, ici en natif | moins de 1 ms |
 | Reproductibilité | 100 % des parties rejouées identiques |
+
+Le rapport donne aussi, sans seuil au départ : précision par combattant, temps passé en zone dangereuse, munitions gaspillées, dégâts infligés et subis, usage du Super.
 
 Résultats à 200 ms de réaction, avec intervalle de confiance à 95 %. Les graines de réglage et de validation sont distinctes. Un seuil manqué est rapporté comme manqué, jamais abaissé en silence. Le temps de décision sur iPhone sera mesuré à part, au lot 6.
 
@@ -105,15 +114,74 @@ Résultats à 200 ms de réaction, avec intervalle de confiance à 95 %. Les gra
 Chaque lot aura son propre document avant d'être codé.
 
 - **3. Modes et équipe :** Brawl Ball, Braquage, Hors-jeu, rôles, passes, profil des adversaires. Interface commune pour ajouter d'autres modes ; chaque nouveau mode doit être décrit, l'IA ne devine pas ses règles seule.
-- **4. Sélection et données :** Brawlers réels avec source, date et version pour chaque valeur ; fiches périmées signalées ; Brawlers du compte par tag joueur via un petit serveur relais, ou saisis à la main.
-- **5. Apprentissage :** entraînement contre des versions passées ; un modèle remplace l'ancien seulement s'il gagne sur les graines de validation.
+- **4. Module Brawl Stars :** voir section 9.
+- **5. Apprentissage :** voir section 10.
 - **6. App web iPhone :** tableau de bord, simulateur visible et jouable, sélection, statistiques, rapports.
 - **7. Vision :** vidéos importées après la partie, traitées sur le PC. Demande des images annotées ; précision mesurée sur des vidéos jamais vues.
 
-## 9. Suivi
+## 9. Module Brawl Stars (lot 4)
+
+Module de conseil, séparé du simulateur. Toutes les fonctions du cahier des charges sont conservées :
+
+- **Brawlers :** attaque, Super, gadgets, pouvoirs star, équipements, portée, rôle, forces, faiblesses. Chaque valeur a une source, une date et une version du jeu. Une valeur inconnue s'affiche « inconnue », jamais inventée. Couverture ajoutée par étapes et affichée (« X Brawlers sur Y »).
+- **Cartes :** chaque carte est décrite dans notre propre grille (murs, buissons, eau, objectifs). Le module en déduit zones ouvertes, passages, positions fortes et portées favorisées. Une carte absente peut être saisie à la main.
+- **Brawlers possédés :** saisie manuelle, ou tag joueur via le relais. Un Brawler non possédé n'est jamais conseillé.
+- **Sélection :** note chaque Brawler possédé selon carte, mode, rôles manquants, synergies et contres. Donne trois choix avec leurs raisons, mis à jour à chaque sélection saisie.
+- **Stratégie :** plan par mode (rôle, position, quand attaquer, défendre ou se replier), adapté à la carte et aux équipes.
+
+Limite : l'app ne voit pas la partie. Pendant la sélection, l'utilisateur saisit les choix lui-même.
+
+**Mesure :** scénarios écrits à l'avance (dont les exemples Brawl Ball et Braquage du cahier des charges), puis comparaison des conseils aux résultats réels enregistrés. Avec peu de parties, l'app affiche que les données sont insuffisantes.
+
+## 10. Apprentissage et progrès (lot 5)
+
+Deux progrès distincts, à ne pas confondre :
+
+1. **L'IA du simulateur** s'entraîne contre elle-même, ses versions passées et les bots de référence. D'abord réglage automatique des paramètres, puis apprentissage par renforcement sur des parties précises de la décision.
+2. **Le module Brawl Stars** s'affine avec des données réelles : mises à jour du jeu et résultats de l'utilisateur. L'entraînement du simulateur ne l'améliore pas directement, car les combattants sont différents.
+
+**Règle de promotion :** une nouvelle version remplace l'actuelle si elle la bat sur 2 000 parties de validation, si la borne basse de l'intervalle de confiance à 95 % dépasse 50 %, et si aucun seuil de la section 7 ne régresse. Sinon elle est rejetée et l'échec est noté. Un historique des versions conserve score, date et graines. L'IA ne s'entraîne pas en continu sur l'iPhone ; elle reçoit les versions promues.
+
+## 11. Où chaque fonction s'exécute
+
+| Fonction | iPhone seul, hors ligne | Internet ou serveur | Ordinateur |
+|---|---|---|---|
+| Première installation et mises à jour | non | hébergement web HTTPS | non |
+| Simulateur et IA autonome | oui | non | non |
+| Jouer contre l'IA | oui | non | non |
+| Sélection, cartes, compositions, stratégies | oui, données déjà téléchargées | seulement pour actualiser | non |
+| Brawlers possédés, saisie manuelle | oui | non | non |
+| Brawlers possédés et parties récentes par tag | non | petit relais avec clé d'API | non |
+| Statistiques, historique, rapports | oui, stockés sur l'iPhone, avec export | non | non |
+| Petite série de simulations | oui | non | non |
+| Validation sur des milliers de parties | non prévu | non | oui |
+| Entraînement | non | non | oui (PC ou machine de développement) |
+| Analyse de vidéos | affichage du rapport seulement | non | oui |
+
+À vérifier sur l'iPhone réel au lot 6 : fluidité, temps de décision, batterie et conservation des données. Tant que ce n'est pas mesuré, ces lignes décrivent l'objectif de conception.
+
+Impossible ou exclu : lire l'écran de Brawl Stars en direct et jouer à la place de l'utilisateur.
+
+## 12. Couverture du cahier des charges
+
+| Sections d'origine | Lot |
+|---|---|
+| 1, 2, 15 : jeu autonome, vitesse, ressources | 2, puis 5 |
+| 3, 4, 5 : Brawlers, sélection, cartes | 4 pour le vrai jeu ; 1 et 2 pour le simulateur |
+| 6, 7, 8 : compétences communes, Survivant, Razzia | 1 et 2 |
+| 9, 10, 11, 12 : Brawl Ball, Hors-jeu, Braquage, autres modes | 3 |
+| 13, 14 : coordination, mémoire des adversaires | bases au 2, complet au 3 |
+| 16 : vision | 7 |
+| 17 : apprentissage | 5 |
+| 18 : simulateur | 1, étendu au 3 |
+| 19 : app iPhone | 6 |
+| 20, 22, 23 : performance, évaluation, limites | tous |
+| 21 : mises à jour | 4 |
+
+## 13. Suivi
 
 `STATUS.md` donne pour chaque fonctionnalité : non commencée, en développement, testée (tests automatiques verts) ou validée (seuil chiffré atteint, commande de mesure indiquée).
 
-## 10. Choix laissés à la réalisation
+## 14. Choix laissés à la réalisation
 
 Valeurs exactes des combattants, dessin des cartes, formules de score, bibliothèques, format des rapports.
