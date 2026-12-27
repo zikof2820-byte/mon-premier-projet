@@ -12,6 +12,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
             }
         }
+        // mode <parties> <mode> [paramètres.json] : un seul mode contre les deux bots, graines hors validation.
+        Some("mode") => {
+            let mode = args.get(3).and_then(|m| arena_sim::ModeKind::parse(m)).ok_or("mode inconnu")?;
+            let mut me = Player::new(arena_ai::Kind::Pro);
+            if let Some(f) = args.get(4) {
+                me.params = arena_ai::Params::from_json(&std::fs::read_to_string(f).unwrap_or(f.clone()))?;
+            }
+            if mode == arena_sim::ModeKind::Showdown {
+                let bots = [Player::new(arena_ai::Kind::Rusher), Player::new(arena_ai::Kind::Ranged)];
+                let k = n.unwrap_or(200);
+                let r = parallel(k, |i| play(&lib, &solo(&lib, &me, &bots, 700_000 + i as u64), None).outcome.rank[0] as f32);
+                println!("classement moyen {:.3}, premier {:.3}", r.iter().sum::<f32>() / k as f32, r.iter().filter(|x| **x == 1.0).count() as f32 / k as f32);
+                return Ok(());
+            }
+            for k in [arena_ai::Kind::Rusher, arena_ai::Kind::Ranged] {
+                let (s, st) = versus(&lib, mode, &me, &Player::new(k), n.unwrap_or(200), 700_000);
+                println!("{:9} {:.3} [{:.3};{:.3}] nuls {} buts {}-{} k/d {}-{}", k.id(), s.rate, s.low, s.high, s.draws, st[0].goals, st[1].goals, st[0].kills, st[0].deaths);
+            }
+        }
         // Précision par combattant, avec et sans anticipation.
         Some("aim") => {
             let mut off = Player::new(arena_ai::Kind::Pro);
@@ -57,7 +76,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             std::fs::write(args.get(3).ok_or("chemin du modèle manquant")?, serde_json::to_string(&m)?)?;
             std::fs::write(args.get(4).ok_or("chemin du rapport manquant")?, serde_json::to_string_pretty(&serde_json::json!({"train_games_per_mode": n, "holdout": a, "picks": c}))?)?;
         }
-        _ => eprintln!("usage : arena-eval bench [parties] [rapport.json] | train | promote | aim | draft"),
+        _ => eprintln!("usage : arena-eval bench [parties] [rapport.json] | train | promote | mode | aim | draft"),
     }
     Ok(())
 }

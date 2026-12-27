@@ -385,6 +385,6 @@ impl Agent for ProAgent {
         self.decide(&o)
     }
     fn explain(&self) -> String {
-        self.why.iter().take(3).map(|(i, s)| format!("{} {s:.1}", i.label())).collect::<Vec<_>>().join(" · ")
+        self.why.iter().filter(|w| w.1 > 0.0).take(3).map(|(i, s)| format!("{} {s:.1}", i.label()).replace('.', ",")).collect::<Vec<_>>().join(" · ")
     }
 }

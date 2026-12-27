@@ -32,6 +32,12 @@ dependencies = [
 [[package]]
 name = "arena-wasm"
 version = "0.1.0"
+dependencies = [
+ "arena-ai",
+ "arena-sim",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "itoa"

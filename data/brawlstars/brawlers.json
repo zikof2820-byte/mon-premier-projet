@@ -1,0 +1,596 @@
+{
+ "checked": "2026-12-27",
+ "total": 111,
+ "note": "Contenu non officiel, ni approuvé ni sponsorisé par Supercell.",
+ "brawlers": [
+  {
+   "name": "8-Bit",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Alli",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Amber",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Angelo",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Ash",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Barley",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Bea",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Belle",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Berry",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Bibi",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Bo",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Bolt",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Bonnie",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Brock",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Bull",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Buster",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Buzz",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Byron",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Carl",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Charlie",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Chester",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Chuck",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Clancy",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Colette",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Colt",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Cordelius",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Cosmo",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Crow",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Damian",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Darryl",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Doug",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Draco",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Dynamike",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Edgar",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "El Primo",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Emz",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Eve",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Fang",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Finx",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Frank",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Gale",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Gene",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Gigi",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Glowy",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Gray",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Griff",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Grom",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Gus",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Hank",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Jacky",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Jae-yong",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Janet",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Jessie",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Juju",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Kaze",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Kenji",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Kit",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Larry & Lawrie",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Leon",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Lily",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Lola",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Lou",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Lumi",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Maisie",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Mandy",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Max",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Meeple",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Meg",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Melodie",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Mico",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Mina",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Moe",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Mortis",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Mr. P",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Najia",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Nani",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Nita",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Nori",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Ollie",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Otis",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Pam",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Pearl",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Penny",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Pierce",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Piper",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "stats": {
+    "range": 10,
+    "speed": 750,
+    "hp1": 2800,
+    "reload": 2.3,
+    "attack": "Balle de très longue portée, plus forte de loin",
+    "super": "Lâche des grenades et s'éloigne d'un bond",
+    "gadgets": [
+     "Auto Aimer",
+     "Homemade Recipe"
+    ],
+    "star": [
+     "Ambush",
+     "Snappy Sniping"
+    ],
+    "source": "https://brawlstars.fandom.com/wiki/Piper"
+   }
+  },
+  {
+   "name": "Poco",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "R-T",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Rey",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes"
+  },
+  {
+   "name": "Rico",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Rosa",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Ruby",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Ruffs",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Sam",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Sandy",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Shade",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Shelly",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "stats": {
+    "range": 7.67,
+    "speed": 800,
+    "hp1": 3900,
+    "reload": 1.5,
+    "attack": "Rafale de 5 plombs, très forte de près",
+    "super": "Tir large qui perce, repousse et détruit les obstacles",
+    "gadgets": [
+     "Fast Forward",
+     "Clay Pigeons"
+    ],
+    "star": [
+     "Shell Shock",
+     "Band-Aid"
+    ],
+    "source": "https://brawlstars.fandom.com/wiki/Shelly"
+   }
+  },
+  {
+   "name": "Sirius",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Spike",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Sprout",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Squeak",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Starr Nova",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Stu",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers"
+  },
+  {
+   "name": "Surge",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Tara",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Thunder Frogs",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Tick",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers"
+  },
+  {
+   "name": "Trunk",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers"
+  },
+  {
+   "name": "Vince",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers"
+  },
+  {
+   "name": "Wendy",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers"
+  },
+  {
+   "name": "Willow",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  },
+  {
+   "name": "Ziggy",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers"
+  }
+ ]
+}

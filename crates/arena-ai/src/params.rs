@@ -22,7 +22,7 @@ params! {
     /// Marge autour des tirs, en cases.
     margin = 0.25,
     /// Peur de la portée ennemie.
-    threat = 1.6,
+    threat = 2.0,
     /// Envie d'être à portée de tir.
     engage = 1.2,
     /// Mouvement latéral pour tromper la visée adverse.
@@ -42,7 +42,7 @@ params! {
     /// Chance minimale de toucher pour un Super.
     super_min = 0.55,
     /// Part de vie sous laquelle l'IA se replie, puis reprend le combat.
-    retreat = 0.33,
+    retreat = 0.42,
     resume = 0.70,
     /// Rapport de force minimal pour chercher un combat.
     advantage = 1.0,
@@ -51,15 +51,15 @@ params! {
     /// Distance de combat préférée, en part de la portée.
     prefer = 0.82,
     /// Prudence en survie solo.
-    solo_caution = 1.4,
+    solo_caution = 2.0,
     /// Prudence en repli, avec ou vers le ballon, à l'assaut du coffre.
     fear_retreat = 2.0,
-    fear_ball = 0.8,
-    fear_siege = 0.8,
+    fear_ball = 1.2,
+    fear_siege = 1.1,
     /// Priorité donnée aux objectifs de chaque mode face au combat.
     w_gems = 1.0,
-    w_ball = 1.0,
-    w_heist = 1.0,
+    w_ball = 1.7,
+    w_heist = 1.4,
 }
 impl Params {
     pub fn from_json(s: &str) -> Result<Self, String> {

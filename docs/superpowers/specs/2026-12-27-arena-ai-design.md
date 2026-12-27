@@ -1,6 +1,6 @@
 # ARENA AI : document de conception
 
-Date : 2026-12-27. Révision 2. Statut : **à valider**. Aucun code n'existe encore.
+Date : 2026-12-27. Révision 3. Développement lancé à la demande de l'utilisateur ; état réel dans `STATUS.md`.
 
 Déjà validés par l'utilisateur : combattants originaux dans le simulateur, app web installable sur iPhone.
 
@@ -104,6 +104,8 @@ Adversaires de référence : bot aléatoire, bot fonceur (avance et tire), bot �
 | Reproductibilité | 100 % des parties rejouées identiques |
 
 Le rapport donne aussi, sans seuil au départ : précision par combattant, temps passé en zone dangereuse, munitions gaspillées, dégâts infligés et subis, usage du Super.
+
+**Précision apportée pendant le développement :** le seuil de visée est mesuré sur des cibles qui se déplacent sans attaquer. En match, les bots reculent souvent en ligne droite et l'anticipation y apporte peu (environ 7 %). Les deux chiffres sont publiés.
 
 Résultats à 200 ms de réaction, avec intervalle de confiance à 95 %. Les graines de réglage et de validation sont distinctes. Un seuil manqué est rapporté comme manqué, jamais abaissé en silence. Le temps de décision sur iPhone sera mesuré à part, au lot 6.
 
