@@ -428,7 +428,7 @@
      398,
      689,
      467,
-     2360,
+     2560,
      2
     ],
     [
@@ -710,5 +710,8 @@
     ]
    ]
   }
- }
+ },
+ "corrections": [
+  "image 1984 : vie de l'ennemi annotée 2360, corrigée en 2560 après la première mesure (3748 - 1188 de dégâts affichés = 2560)"
+ ]
 }
