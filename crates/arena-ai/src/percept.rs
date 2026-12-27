@@ -38,7 +38,7 @@ pub struct Track {
 
 impl Track {
     /// Compare la position présente à celle prévue 0,4 s et 0,8 s plus tôt.
-    fn learn(&mut self, tick: u32, pos: V2, speed: f32) {
+    fn learn(&mut self, tick: u32, pos: V2, speed: f32, rate: f32) {
         self.past.push_back((tick, pos, self.vel));
         while self.past.front().is_some_and(|p| tick - p.0 > 24) {
             self.past.pop_front();
@@ -49,10 +49,10 @@ impl Track {
             let moved = pos - *p;
             if v.len() > speed * 0.4 {
                 let g = (moved.dot(*v) / (v.dot(*v) * h)).clamp(-0.5, 1.2);
-                self.gain[k] += (g - self.gain[k]) * 0.02;
+                self.gain[k] += (g - self.gain[k]) * rate;
             }
             let miss = (moved - *v * (h * self.gain[k])).len() / (speed * h);
-            self.noise[k] += (miss.min(1.5) - self.noise[k]) * 0.02;
+            self.noise[k] += (miss.min(1.5) - self.noise[k]) * rate;
         }
     }
     /// Déplacement moyen attendu au bout de `t` secondes, en secondes de vitesse actuelle.
@@ -82,6 +82,8 @@ const PRIOR_NOISE: [f32; 2] = [0.4, 0.55];
 pub struct Perception {
     delay: usize,
     adapt: bool,
+    /// Vitesse d'apprentissage des habitudes.
+    pub rate: f32,
     buf: VecDeque<Observation>,
     pub tracks: Vec<Track>,
     /// Ce qu'on a appris d'un adversaire, gardé même quand il disparaît.
@@ -93,7 +95,7 @@ pub struct Perception {
 
 impl Perception {
     pub fn new(delay: usize, adapt: bool) -> Self {
-        Self { delay, adapt, buf: VecDeque::new(), tracks: vec![], memory: vec![], pending: VecDeque::new(), charge: 0.0 }
+        Self { delay, adapt, rate: 0.02, buf: VecDeque::new(), tracks: vec![], memory: vec![], pending: VecDeque::new(), charge: 0.0 }
     }
 
     /// Note un tir contre `target`, qui doit arriver dans `time` secondes.
@@ -190,7 +192,7 @@ impl Perception {
                 } else {
                     t.vel = t.vel + (raw - t.vel) * 0.6;
                     if self.adapt {
-                        t.learn(o.tick, e.pos, know.fighters[e.fighter].speed);
+                        t.learn(o.tick, e.pos, know.fighters[e.fighter].speed, self.rate);
                     }
                 }
             }

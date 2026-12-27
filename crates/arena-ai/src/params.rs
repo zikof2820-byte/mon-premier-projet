@@ -72,6 +72,9 @@ params! {
     group = 0.05,
     /// Profiter d'un adversaire à court de munitions.
     punish = 0.2,
+    /// Vitesse d'apprentissage des habitudes adverses, et poids donné à la réussite de nos tirs précédents.
+    learn = 0.006,
+    trust = 0.4,
     /// Part de vie sous laquelle un soin personnel est utilisé.
     gad_heal = 0.55,
     /// Dégâts imminents, en part de vie, qui justifient un bouclier.

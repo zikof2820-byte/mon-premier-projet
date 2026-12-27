@@ -40,8 +40,10 @@ const DIRS: usize = 16;
 
 impl ProAgent {
     pub fn new(know: Know, p: Params, on: Toggles, delay: usize, seed: u64) -> Self {
+        let mut seen = Perception::new(delay, on.adapt);
+        seen.rate = p.learn;
         Self {
-            know, p, on, seen: Perception::new(delay, on.adapt), rng: Rng(seed), prev: V2::default(), side: 1.0, flip: 0,
+            know, p, on, seen, rng: Rng(seed), prev: V2::default(), side: 1.0, flip: 0,
             hurt: false, intent: Intent::Hold, why: vec![],
         }
     }
@@ -130,7 +132,7 @@ impl ProAgent {
 
     /// Chance de toucher et point visé pour un effet offensif.
     fn shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32, f32)> {
-        let trust = if self.on.adapt { t.trust() } else { 1.0 };
+        let trust = if self.on.adapt { t.trust().powf(self.p.trust) } else { 1.0 };
         self.raw_shot(o, e, t).map(|(v, p, time)| (v, (p * trust).min(1.0), time))
     }
     fn raw_shot(&self, o: &Observation, e: &Effect, t: &Track) -> Option<(V2, f32, f32)> {
@@ -329,7 +331,7 @@ impl ProAgent {
             }
             let v = hit * (dmg / t.hp.max(1.0)).min(1.0) + kill + t.gems as f32 * 0.03;
             if v > best.0 {
-                best = (v, Some(aim), (t.id, time, hit / if self.on.adapt { t.trust() } else { 1.0 }));
+                best = (v, Some(aim), (t.id, time, hit / if self.on.adapt { t.trust().powf(self.p.trust) } else { 1.0 }));
             }
         }
         a.fire = best.1;

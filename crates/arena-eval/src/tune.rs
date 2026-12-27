@@ -32,7 +32,8 @@ pub fn fitness(lib: &Library, p: &Params, rivals: &[Player], per_mode: usize, se
 pub fn train(lib: &Library, start: &Params, gens: usize, pairs: usize, per_mode: usize, seed: u64, save: impl Fn(&Params, &[Value])) {
     // Surtout des adversaires de niveau proche : contre des bots simples, tout le monde gagne et rien ne s'apprend.
     let v1 = Player::new(Kind::V1);
-    let rivals = [v1.clone(), Player::with(start), v1.clone(), Player { delay: 3, ..v1 }];
+    let (fast, faster) = (Player { delay: 3, ..v1.clone() }, Player { delay: 1, ..v1 });
+    let rivals = [Player::with(start), fast, Player::with(start), faster];
     let scale: Vec<f32> = Params::default().to_vec().iter().map(|s| s.abs().max(0.05)).collect();
     let mut x: Vec<f32> = start.to_vec().iter().zip(&scale).map(|(v, s)| v / s).collect();
     let (mut m, mut avg) = (vec![0.0f32; x.len()], x.clone());
