@@ -29,49 +29,60 @@ def largeur_barre(y, moi=False):
     return (56.5 if moi else 49.5) + 0.0145 * y
 
 
-def _somme(m, l, h):
-    """Moyenne du masque dans la fenêtre de l x h dont (x, y) est le coin haut gauche."""
-    return cv2.boxFilter(m, -1, (l, h), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)
+def _aires(m):
+    """Table des sommes : la moyenne de n'importe quel rectangle coûte ensuite quatre lectures."""
+    return cv2.integral(m)
+
+
+def _moyenne(aire, x, y, l, h):
+    """Moyenne dans les rectangles l x h dont (x, y) sont les coins hauts gauches, coupés au bord."""
+    b, d = aire.shape
+    x0, x1, y0, y1 = np.clip(x, 0, d - 1), np.clip(x + l, 0, d - 1), np.clip(y, 0, b - 1), np.clip(y + h, 0, b - 1)
+    return (aire[y1, x1] - aire[y0, x1] - aire[y1, x0] + aire[y0, x0]) / (l * h)
 
 
 def masques(image):
     t, s, v = cv2.split(cv2.cvtColor(image, cv2.COLOR_BGR2HSV))
-    f = np.float32
-    return dict(
+    f = np.uint8
+    m = dict(
         # rouge plein, ou rose pâle à blanc pendant l'éclair qui suit un coup reçu
         rouge=((((t >= 164) | (t <= 4)) & (s >= 70) & (v >= 160))
                | (((t >= 140) | (t <= 6)) & (s >= 22) & (v >= 205))).astype(f),
+        # ma barre : verte, puis elle clignote en jaune quand je suis blessé
+        mienne=(((t >= 14) & (t <= 66) & (s >= 105) & (v >= 165))
+                | ((t >= 25) & (t <= 66) & (s >= 60) & (v >= 210))).astype(f),
         vert=((t >= 44) & (t <= 66) & (s >= 105) & (v >= 165)).astype(f),
         blanc=((s <= 55) & (v >= 185)).astype(f),
         sombre=(v <= 105).astype(f),
-        rose=(((t <= 10) | (t >= 174)) & (s >= 45) & (s <= 150) & (v >= 165)).astype(f),
+        rose=(((t <= 10) | (t >= 145)) & (s >= 35) & (s <= 150) & (v >= 150)).astype(f),
     )
+    m["aires"] = {c: _aires(m[c]) for c in ("mienne", "rouge", "blanc", "sombre")}
+    return m
 
 
 def candidats(m, couleur, moi, zone, seuil=2.1):
     """Coin gauche plein, chiffres blancs cernés de noir au-dessus, bord net à gauche."""
-    c = m[couleur]
-    h, l = c.shape
-    plein = _somme(c, 6, 4)
-    dehors = np.roll(_somme(c, 3, 4), 4, axis=1)
-    blanc, sombre = _somme(m["blanc"], 26, 8), _somme(m["sombre"], 30, 10)
+    aire = m["aires"]
+    moy = lambda c, x, y, l, h: _moyenne(aire[c], x, y, l, h)
+    a = aire[couleur]
+    # d'abord les endroits assez pleins, puis tout le reste seulement là
+    y, x = np.nonzero(a[4:, 6:] - a[:-4, 6:] - a[4:, :-6] + a[:-4, :-6] >= 18)
+    dedans = (x >= zone[0]) & (x < zone[1] - 12) & (y >= 10)
+    x, y = x[dedans], y[dedans]
     dx, dy = (17 if moi else 13), 9
-    decale = lambda a, x, y: cv2.warpAffine(a, np.float32([[1, 0, -x], [0, 1, y]]), (l, h))
-    chiffres = np.minimum(decale(blanc, dx, dy) / .33, 1) * np.minimum(decale(sombre, dx - 2, dy + 1) / .25, 1)
-    cadre = np.minimum(np.roll(_somme(m["sombre"], 6, 2), -5, axis=0) / .5, 1)
-    note = plein + chiffres + .5 * (1 - dehors) + .3 * cadre
-    note[:, :zone[0]] = 0
-    note[:, zone[1] - 12:] = 0
-    note[:10] = 0
-    note[plein < .75] = 0
-    note[chiffres < .45] = 0
+    chiffres = np.minimum(moy("blanc", x + dx, y - dy, 26, 8) / .33, 1) * np.minimum(moy("sombre", x + dx - 2, y - dy - 1, 30, 10) / .25, 1)
+    garde = chiffres >= .45
+    x, y, chiffres = x[garde], y[garde], chiffres[garde]
+    points = (moy(couleur, x, y, 6, 4) + chiffres + .5 * (1 - moy(couleur, x - 4, y, 3, 4))
+              + .3 * np.minimum(moy("sombre", x, y + 5, 6, 2) / .5, 1))
     trouves = []
     while len(trouves) < 14:
-        _, meilleur, _, (x, y) = cv2.minMaxLoc(note)
-        if meilleur < seuil:
+        if not len(points) or points.max() < seuil:
             break
-        trouves.append((x, y, float(meilleur)))
-        note[max(0, y - 14):y + 15, max(0, x - 45):x + 46] = 0
+        k = np.lexsort((x, y, -points))[0]
+        trouves.append((int(x[k]), int(y[k]), float(points[k])))
+        loin = (abs(y - y[k]) > 14) | (abs(x - x[k]) > 45)
+        x, y, points = x[loin], y[loin], points[loin]
     return trouves
 
 
@@ -86,20 +97,28 @@ def remplissage(m, couleur, x, y, l):
 def detecter(image, zone, lire=True):
     m = masques(image)
     unites = []
-    for couleur, moi in (("vert", True), ("rouge", False)):
-        for x, y, note in candidats(m, couleur, moi, zone):
-            l = largeur_barre(y, moi)
-            cx = x + l / 2
-            if moi:
-                genre = "moi"
-            else:
-                nom = m["rose"][max(0, y - 21):max(0, y - 9), max(0, int(cx) - 26):int(cx) + 26]
-                genre = "ennemi" if nom.size and nom.mean() > .10 else "caisse"
-            haut = 66 if genre != "caisse" else 45
-            u = Unite(genre, cx, y + 2, cx, y + haut, part=remplissage(m, couleur, x, y, l), note=note)
-            u.extra["nom"] = 0 if moi else round(float(nom.mean()) if nom.size else 0, 2)
-            if lire:
-                u.vie, u.extra["sur"] = lire_vie(image, cx, y)
-            unites.append(u)
-    miens = sorted((u for u in unites if u.type == "moi"), key=lambda u: -u.note)
+    nom_vert = lambda x, y: y > 23 and m["vert"][y - 23:y - 11, max(0, x):x + 56].mean() > .10
+    pistes = [("mienne", True, c) for c in candidats(m, "mienne", True, zone)]
+    pistes += [("rouge", False, c) for c in candidats(m, "rouge", False, zone)]
+    if not any(moi and nom_vert(c[0], c[1]) for _, moi, c in pistes):
+        # presque mort, elle clignote en rouge comme celle d'un ennemi : seul le nom reste vert
+        rouges = [c for c in candidats(m, "rouge", True, zone) if nom_vert(c[0], c[1])][:1]
+        pistes = [p for p in pistes if not any(abs(p[2][0] - c[0]) < 12 and abs(p[2][1] - c[1]) < 6 for c in rouges)]
+        pistes += [("rouge", True, c) for c in rouges]
+    for couleur, moi, (x, y, note) in pistes:
+        l = largeur_barre(y, moi)
+        cx = x + l / 2
+        if moi:
+            genre = "moi"
+        else:
+            nom = m["rose"][max(0, y - 24):max(0, y - 10), max(0, int(cx) - 28):int(cx) + 28]
+            genre = "ennemi" if nom.size and nom.mean() > .055 else "caisse"
+        haut = 66 if genre != "caisse" else 45
+        u = Unite(genre, cx, y + 2, cx, y + haut, part=remplissage(m, couleur, x, y, l), note=note)
+        u.extra["nom"] = 2. * nom_vert(x, y) if moi else round(float(nom.mean()) if nom.size else 0, 2)
+        if lire:
+            u.vie, u.extra["sur"] = lire_vie(image, cx, y)
+        unites.append(u)
+    # la caméra me suit : à note égale, je suis près du milieu, pas sur un bouton vert du bord
+    miens = sorted((u for u in unites if u.type == "moi"), key=lambda u: abs(u.x - 640) / 150 - u.note - u.extra["nom"])
     return miens[:1] + [u for u in unites if u.type != "moi"]

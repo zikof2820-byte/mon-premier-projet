@@ -43,19 +43,60 @@ def decoupe(image, x0, y0, x1, y1, fois=4):
 
 # --- Au-dessus de chaque unité -------------------------------------------------
 
-def lire_vie(image, cx, y):
-    """Le nombre écrit au-dessus de la barre dont le haut est à `y`. Rend (nombre, certitude)."""
-    bouts = [b for b in (decoupe(image, cx - 22, y - 11, cx + 22, y + 2),
-                         decoupe(image, cx - 18, y - 11, cx + 19, y + 2)) if b is not None]
-    votes = {}
-    for texte, sur in lire(bouts):
+_vie = None
+
+
+def _lecteur_vie():
+    """Petit réseau entraîné sur des nombres dessinés : voir apprentissage/lecteur_vie.py."""
+    global _vie
+    if _vie is None:
+        import onnxruntime as ort
+        reglages = ort.SessionOptions()
+        reglages.intra_op_num_threads = 1       # trop petit pour gagner à être partagé
+        _vie = ort.InferenceSession(str(Path(__file__).parent / "lecteur_vie.onnx"), reglages, providers=["CPUExecutionProvider"])
+    return _vie
+
+
+def lire_vie_reseau(image, cx, y):
+    """Rend (nombre, certitude) : la certitude est celle du chiffre le moins sûr."""
+    vue = vignette(image, cx, y)
+    if vue is None:
+        return None, 0.0
+    p = _lecteur_vie().run(None, {"x": vue[None, None].astype(np.float32) / 255})[0][0]
+    places, sur = p.argmax(axis=1), float(p.max(axis=1).min())
+    n = int((places < 10).sum())
+    if n < 2 or (places[:n] == 10).any() or places[0] == 0:
+        # rien d'écrit ici, ou bien un nombre à moitié caché
+        return None, 0.0 if n < 2 else .1
+    return int("".join(map(str, places[:n]))), sur
+
+
+def lire_vie_generale(image, cx, y):
+    """Avec le lecteur de texte général : environ cent fois plus lent."""
+    votes, lus = {}, 0
+    for demi in (22, 18):
+        bout = decoupe(image, cx - demi, y - 11, cx + demi + (demi == 18), y + 2)
+        if bout is None:
+            continue
+        texte, sur = lire([bout])[0]
+        lus += 1
         n = nombre(texte)
         if n is not None and n >= 10:
             votes[n] = votes.get(n, 0) + sur
     if not votes:
         return None, 0.0
     n = max(votes, key=votes.get)
-    return n, votes[n] / len(bouts)
+    return n, votes[n] / lus
+
+
+def lire_vie(image, cx, y):
+    """Le nombre au-dessus de la barre dont le haut est à `y`. Rend (nombre, certitude).
+    Le petit réseau d'abord ; le lecteur général seulement s'il hésite entre deux chiffres."""
+    n, sur = lire_vie_reseau(image, cx, y)
+    if sur >= .9 or sur == 0:
+        return n, sur
+    autre, autre_sur = lire_vie_generale(image, cx, y)
+    return (autre, autre_sur) if autre is not None and autre_sur >= .5 else (n, sur / 2)
 
 
 _dessins = {}
@@ -195,23 +236,29 @@ def super_pret(image, centre=(905, 430), rayon=30):
 def restants(image, x0=115):
     """« Brawlers restants : N ». Le nombre change de place avec la largeur du texte : on prend
     ce qui suit les deux-points, après avoir vérifié que la phrase est bien là."""
-    bout = image[4:46, x0 + 15:x0 + 300]
+    bout = image[4:46, max(0, x0 + 8):x0 + 345]
     grand = cv2.resize(bout[:32], None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
-    if ressemble(lire([grand])[0][0], "Brawlers restants") < .6:
+    texte = lire([grand])[0][0]
+    if max(ressemble(texte, "Brawlers restants"), ressemble(texte, "Brawlers left")) < .6:
         return None
     gris = bout.min(axis=2)
     n, _, s, _ = cv2.connectedComponentsWithStats((gris > 150).astype(np.uint8))
     lettres = sorted((s[k] for k in range(1, n) if s[k][4] >= 25), key=lambda b: b[0])
+    for k in range(1, len(lettres)):        # le décor clair, loin après la fin du texte
+        if k >= 8 and lettres[k][0] - lettres[k - 1][0] - lettres[k - 1][2] > 16:
+            lettres = lettres[:k]
+            break
     if len(lettres) < 8:
         return None
     # les chiffres sont plus hauts que les minuscules et que les deux-points qui les précèdent
-    debut = len(lettres)
-    while debut and lettres[debut - 1][3] >= .85 * lettres[0][3]:
+    debut, majuscule = len(lettres), max(b[3] for b in lettres[:12] if b[3] < 26)
+    while debut and lettres[debut - 1][3] >= .85 * majuscule:
         debut -= 1
     if debut == len(lettres):
         return None
-    x = lettres[debut][0] - 2
-    n, note = chiffres_isoles(np.where(gris[:, x:] > 90, gris[:, x:], 0).astype(np.float32), 13, 24)
+    x, fin = lettres[debut][0] - 2, lettres[-1][0] + lettres[-1][2] + 3
+    gris = gris[:, x:fin]
+    n, note = chiffres_isoles(np.where(gris > 90, gris, 0).astype(np.float32), 13, 24)
     if n is None or note < .5:
         return None
     return 10 if n >= 10 and n // 10 == 1 else n if 1 <= n <= 9 else None   # jamais plus de 10 joueurs
@@ -223,7 +270,7 @@ FRANCAIS = {"BARTABA": "Barley", "EL COSTO": "El Primo"}   # vus dans la premiè
 
 
 def noms_brawlers():
-    d = json.loads((Path(__file__).parent.parent / "data/brawlstars/brawlers.json").read_text())
+    d = json.loads((Path(__file__).parent.parent / "data/brawlstars/brawlers.json").read_text(encoding="utf-8"))
     liste = d["brawlers"] if isinstance(d, dict) else d
     return {b["name"].upper(): b["name"] for b in liste} | FRANCAIS
 
@@ -239,8 +286,13 @@ def joueurs(vues, zone=(115, 1167)):
     Les cartes montrent tour à tour le pseudo et le nom du Brawler au même endroit.
     """
     connus = noms_brawlers()
-    cartes = []
-    for vue in vues:
+    cartes, sans_nouveau = [], 0
+    complete = lambda c: sum(c["brawler"].values()) >= 2 and sum(c["pseudo"].values()) >= 2
+    # une image sur quatre d'abord, puis les autres : on s'arrête dès que tout est lu deux fois
+    for vue in [v for k in (0, 2, 1, 3) for v in vues[k::4]]:
+        finies = sum(map(complete, cartes))
+        if finies >= 10 or sans_nouveau >= 7:
+            break
         grand = cv2.resize(vue, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
         for boite, texte, _ in (_ocr()(grand)[0] or []):
             x, y = boite[0][0] / 2, boite[0][1] / 2
@@ -255,6 +307,7 @@ def joueurs(vues, zone=(115, 1167)):
                 c["brawler"][connus[proche]] += 1
             else:
                 c["pseudo"][texte] += 1
+        sans_nouveau = 0 if sum(map(complete, cartes)) > finies else sans_nouveau + 1
     cartes = [c for c in cartes if c["brawler"] and c["pseudo"]]
     if not cartes:
         return []

@@ -43,22 +43,30 @@ class Camera:
             m[y0:y1, x0:x1] = 0
         return m
 
-    def suivre(self, image):
-        gris = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-        if self.avant is not None:
-            p = cv2.goodFeaturesToTrack(self.avant, 250, .01, 12, mask=self.decor(gris.shape))
-            self.points = 0
-            if p is not None and len(p) >= 12:
-                q, ok, _ = cv2.calcOpticalFlowPyrLK(self.avant, gris, p, None, winSize=(21, 21))
-                bon = ok.ravel() == 1
-                a, b = p.reshape(-1, 2)[bon], q.reshape(-1, 2)[bon]
-                d = np.stack(vers_sol(*a.T), 1) - np.stack(vers_sol(*b.T), 1)
-                med = np.median(d, axis=0)
-                proche = np.abs(d - med).max(axis=1) < .06
-                self.points = int(proche.sum())
-                if self.points >= 8:
-                    self.pos = self.pos + d[proche].mean(axis=0)
-        self.avant = gris
+    def deplacement(self, avant, gris):
+        """De combien de cases la caméra a bougé entre deux images grises, et avec combien de repères."""
+        p = cv2.goodFeaturesToTrack(avant, 250, .01, 12, mask=self.decor(gris.shape))
+        if p is None or len(p) < 12:
+            return None, 0
+        q, ok, _ = cv2.calcOpticalFlowPyrLK(avant, gris, p, None, winSize=(21, 21))
+        bon = ok.ravel() == 1
+        a, b = p.reshape(-1, 2)[bon], q.reshape(-1, 2)[bon]
+        if not len(a):
+            return None, 0
+        d = np.stack(vers_sol(*a.T), 1) - np.stack(vers_sol(*b.T), 1)
+        proche = np.abs(d - np.median(d, axis=0)).max(axis=1) < .06
+        n = int(proche.sum())
+        return (d[proche].mean(axis=0) if n >= 8 else None), n
+
+    def suivre(self, image, mesure=None):
+        """`mesure` : le résultat de `deplacement`, quand un autre processus l'a déjà calculé."""
+        if mesure is None:
+            gris = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+            mesure = (None, 0) if self.avant is None else self.deplacement(self.avant, gris)
+            self.avant = gris
+        d, self.points = mesure
+        if d is not None:
+            self.pos = self.pos + d
         return self.pos
 
     def carte(self, x, y):
@@ -79,6 +87,7 @@ class Piste:
     vus: dict = field(default_factory=dict)     # numéro d'image -> mesure
     noms: list = field(default_factory=list)    # pseudos lus : en mémoire seulement
     plaque: np.ndarray = None
+    barre_vue: int = 0                          # dernière image où la barre elle-même a été reconnue
 
     @property
     def type(self):
@@ -128,9 +137,9 @@ class Suivi:
         piste.vus[self.n] = dict(pos=p, barre=barre, pieds=u["pieds"], vie=u["vie"], sur=u["sur"], part=u["part"], mode=mode,
                                    vue=interface.vignette(image, *barre))
 
-    def image(self, image, trouves=None):
+    def image(self, image, trouves=None, mesure=None):
         self.n += 1
-        self.camera.suivre(image)
+        self.camera.suivre(image, mesure)
         trouves = detecter(image, self.zone) if trouves is None else trouves
         trouves = [u for u in trouves if u.vie is not None or u.note > 2.65]
         paires = []
@@ -141,6 +150,8 @@ class Suivi:
                 if (u.type == "moi") != (p.type == "moi"):
                     continue
                 d = float(np.hypot(*(self.camera.carte(u.pieds_x, u.pieds_y) - prevu)))
+                if p.type == "moi" and attente > 6 and abs(u.x - 640) < 170 and u.extra["nom"]:
+                    d = min(d, 1.)      # je suis seul de mon camp et la caméra me suit : c'est forcément moi
                 if d < (.5 if p.type == "caisse" else .7 + .12 * min(attente, 12)):   # une caisse ne bouge pas
                     paires.append((d + .3 * (u.type != p.type), i, j))
         pris_p, pris_u = set(), set()
@@ -151,6 +162,8 @@ class Suivi:
             self._voir(self.pistes[i], trouves[j], image)
         for i, p in enumerate(self.pistes):
             if i in pris_p or p.type == "caisse" or self.n - p.dernier > 20:
+                continue
+            if p.type != "moi" and self.n - p.barre_vue > .8 / self.dt:     # on ne suit plus qu'un bout de décor
                 continue
             haut = 68 if p.type == "moi" else 66
             x, y = self.camera.ecran(p.pos + p.vit * min(self.n - p.dernier, 8))
@@ -177,6 +190,7 @@ class Suivi:
         p.types[u.type] += 1
         haut = 68 if u.type == "moi" else u.pieds_y - barre[1]
         self._mesure(p, dict(pieds=(u.x, barre[1] + haut), vie=u.vie, sur=u.extra["sur"], part=u.part), barre, "barre", image)
+        p.barre_vue = self.n
         m = p.vus[self.n]
         if u.type == "caisse":
             return
@@ -187,13 +201,14 @@ class Suivi:
             m["cubes"] = interface.lire_cubes(image, *barre, moi=u.type == "moi")
             if u.type == "ennemi" and len(p.noms) < 12:
                 p.noms.append(interface.lire_nom(image, *barre))
-        if u.type == "moi":
+        if u.type == "moi" and u.note > 2.5:    # cachée par une explosion, la barre semblerait vide
             m["munitions"] = interface.munitions(image, *barre)
 
     def pistes_sures(self, minimum=4):
         """Les pistes assez vues. Une « caisse » qui se déplace n'en est pas une."""
         sures = [p for p in self.finies + self.pistes if len(p.vus) >= minimum]
         sures = [p for p in sures if any((m["vie"] or 0) >= 100 for m in p.vus.values())]
+        sures = [p for p in sures if sum(m["mode"] == "barre" for m in p.vus.values()) >= .25 * len(p.vus)]
         return [p for p in sures if p.type != "caisse" or _immobile(p)]
 
 

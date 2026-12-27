@@ -8,12 +8,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import interface
+import machine
+import rapport
 from detecter import detecter, largeur_barre
-from extraire import redresser, zone_de_jeu
-from mesurer import comparer, comparer_tirs, intervalle
+from extraire import normaliser, redresser, zone_de_jeu
+from partie import bilan
+from mesurer import comparer, comparer_coups, comparer_tirs, intervalle
 from rapport import masquer_pseudos
 from suivre import Camera, combler, lisser_cubes, lisser_vie, vers_ecran, vers_sol
-from tirs import attaques_du_joueur, droit, relier
+from tirs import attaques_du_joueur, coups_recus, droit, relier, taches
 
 VISION = Path(__file__).parent.parent
 HERBE, VERT, ROUGE, ORANGE, NOIR = (24, 78, 62), (60, 225, 70), (60, 40, 235), (40, 120, 250), (45, 25, 25)     # bleu, vert, rouge
@@ -181,3 +184,100 @@ def test_aucun_texte_libre_dans_la_verite_terrain():
         d = json.loads(f.read_text())
         assert set(mots([d.get("images"), d.get("attaques")])) <= permis, f.name
     assert not [f for f in VISION.rglob("*") if re.search(r"\.(png|jpe?g|mp4|mov)$", f.name, re.I) and "sorties" not in f.parts]
+
+
+# --- Lot 2 : tirs ennemis, coups reçus, autres formats, petit PC -----------------
+
+def test_ma_barre_est_reconnue_verte_jaune_ou_rouge():
+    """Blessé, ma barre jaunit puis clignote en rouge : seul mon nom reste vert."""
+    for couleur in (VERT, (40, 215, 250), ROUGE):
+        image = scene([(True, 640, 240, 4300, .3, 2)])
+        l = largeur_barre(240, True)
+        image[240:247, int(640 - l / 2):int(640 - l / 2 + l * .3)] = couleur
+        image[219:228, 612:668] = VERT
+        assert [u.type for u in detecter(image, (114, 1167)) if u.type == "moi"] == ["moi"], couleur
+
+
+def test_lit_des_nombres_de_deux_a_cinq_chiffres():
+    for vie in (87, 640, 3900, 4282, 6473, 12800):
+        image = scene([(False, 700, 300, vie, .7, 0)])
+        assert interface.lire_vie(image, 700, 300)[0] == vie
+
+
+def projectile(x, coeur, halo):
+    image = np.full((592, 1280, 3), HERBE, np.uint8)
+    cv2.circle(image, (x, 420), 15, halo, -1)
+    if coeur:
+        cv2.circle(image, (x, 420), 9, (255, 255, 255), -1)
+    return image
+
+
+def voir(vues):
+    return taches(*vues, [np.zeros(2)] * 3, (114, 1167), [])
+
+
+def test_projectile_ennemi_a_coeur_blanc_et_halo_rose():
+    trouves = voir([projectile(x, True, (140, 90, 250)) for x in (540, 580, 620)])
+    assert [t[3] for t in trouves] == ["ennemi"] and abs(trouves[0][0] - 580) < 6
+
+
+def test_un_objet_blanc_seul_n_est_pas_un_tir():
+    assert voir([projectile(x, True, (250, 250, 250)) for x in (540, 580, 620)]) == []
+
+
+def test_un_bouton_immobile_a_l_ecran_n_est_pas_un_tir():
+    vues = [projectile(580, True, (140, 90, 250)) for _ in range(3)]
+    # la caméra avance d'une demi-case par image, mais le bouton reste au même endroit de l'écran
+    assert taches(*vues, [np.array([k / 2, 0.]) for k in range(3)], (114, 1167), []) == []
+
+
+def partie_fictive(vies):
+    vus = [dict(image=n, x=0, y=0, vie=v, cubes=0, munitions=3, part=v / 4500) for n, v in enumerate(vies)]
+    return dict(cadence=30, pas=1, unites=[dict(id=1, type="moi", brawler="Shelly", vus=vus)], attaques=[], coups=[],
+                etat=[dict(image=n, t=n / 30, restants=5) for n in range(len(vies))])
+
+
+def test_une_baisse_de_vie_est_un_coup_une_erreur_de_lecture_non():
+    vies = [4300] * 40 + [4100] * 40 + [700] * 3 + [4100] * 40 + [4500] * 40
+    tir = dict(camp="ennemi", debut=30, fin=38)
+    assert coups_recus(partie_fictive(vies), [tir]) == [dict(image=40, perte=200, tir=0)]
+
+
+def test_le_bilan_dit_quand_il_ne_sait_pas():
+    p = partie_fictive([4300] * 30)
+    assert "Shelly" in bilan(p) and "Coups reçus : 0" in bilan(p)
+    p["unites"] = []
+    assert "pas trouvé" in bilan(p)
+
+
+def test_le_nombre_de_lecteurs_suit_la_memoire_libre():
+    assert machine.equipiers(4, 8000) == 4
+    assert machine.equipiers(4, 1200) == 2
+    assert machine.equipiers(4, 100) == 1
+    assert machine.memoire_libre() > 0
+
+
+def test_une_video_rognee_retrouve_la_meme_echelle():
+    vue = scene([(True, 640, 240, 4300, .8, 3)])
+    petite = cv2.resize(vue, None, fx=.8, fy=.8, interpolation=cv2.INTER_AREA)
+    grande = normaliser(petite, (False, 0, petite.shape[0], petite.shape[1] / 2))
+    assert grande.shape == vue.shape and abs(detecter(grande, (0, 1280))[0].x - 640) < 4
+
+
+def test_la_video_annotee_s_ecrit_aussi_sans_ffmpeg(tmp_path):
+    v = rapport._Simple(tmp_path / "x.mp4", 320, 240, 30)
+    for _ in range(5):
+        v.ajouter(np.zeros((240, 320, 3), np.uint8))
+    v.finir()
+    assert int(cv2.VideoCapture(str(tmp_path / "x.mp4")).get(cv2.CAP_PROP_FRAME_COUNT)) == 5
+
+
+def test_un_nombre_mal_lu_mais_une_barre_pleine_n_est_pas_un_coup():
+    p = partie_fictive([4300] * 40 + [1300] * 60)
+    for m in p["unites"][0]["vus"]:
+        m["part"] = .95
+    assert coups_recus(p) == []
+
+
+def test_la_mesure_des_coups_compte_les_rates_et_les_inventions():
+    assert comparer_coups([dict(image=105), dict(image=300)], [100, 200]) == (1, 2, [300])

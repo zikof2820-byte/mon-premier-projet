@@ -5,17 +5,23 @@ qui change avec chaque Brawler, mais leur mouvement et leur camp : dans la premi
 tirs du joueur sont bleu vif et ceux des ennemis rouge vif. À revérifier sur d'autres vidéos.
 """
 import multiprocessing
-import os
+from collections import deque
 
 import cv2
 import numpy as np
 
+import machine
 from extraire import images
 from suivre import vers_ecran, vers_sol
 
-VITESSE = (4, 17)        # cases par seconde, d'une image à la suivante
-MOYENNE = (6.5, 14)      # sur tout le trajet : les tirs mesurés vont de 8 à 11
-INTERFACE = ((0, 0, 420, 45), (0, 45, 300, 142), (845, 365, 965, 495), (1080, 195, 1167, 265))
+VITESSE = (4, 22)        # cases par seconde, d'une image à la suivante
+MOYENNE = (6.5, 17)      # sur tout le trajet : les tirs mesurés vont de 8 à 16
+INTERFACE = ((0, 0, 420, 45), (0, 45, 345, 142), (1080, 195, 1167, 265))
+SUPER = (845, 365, 965, 495)
+
+PLAQUE = (30, 12, 42)       # au-dessus, au-dessous et de chaque côté du haut de la barre
+TAILLE = {("moi", "moi"): (52, 42), ("moi", "ennemi"): (40, 36), ("ennemi", "ennemi"): (36, 34),     # corps cachés, en pixels
+          ("mort", "moi"): (0, 0), ("mort", "ennemi"): (85, 75)}
 
 
 def _decalage(cam_de, cam_vers):
@@ -26,63 +32,105 @@ def _decalage(cam_de, cam_vers):
     return cv2.getPerspectiveTransform(p, np.float32(np.stack([x, y], 1)))
 
 
-def _cacher(m, zone, barres):
+def _cacher(m, zone, barres, camp):
     """Interface, boutons, plaques et corps des unités : ils bougent mais ne sont pas des tirs."""
     m[:, :zone[0] + 14] = 0
     m[:, zone[1] - 14:] = 0
-    for x0, y0, x1, y1 in INTERFACE:
+    for x0, y0, x1, y1 in INTERFACE + ((SUPER,) if camp == "moi" else ()):
         m[y0:y1, x0:x1] = 0
     for x, y, type_ in barres:
         x, y = int(x), int(y)
-        m[max(0, y - 46):y + 20, max(0, x - 62):x + 62] = 0
-        cv2.ellipse(m, (x, y + (50 if type_ != "caisse" else 38)), (52, 42) if type_ == "moi" else (40, 38), 0, 0, 360, 0, -1)
+        if type_ != "mort":
+            a, b, l = (46, 20, 62) if camp == "moi" else PLAQUE
+            m[max(0, y - a):y + b, max(0, x - l):x + l] = 0
+        cv2.ellipse(m, (x, y + (50 if type_ != "caisse" else 38)), TAILLE.get((type_, camp), (40, 38)), 0, 0, 360, 0, -1)
     return m
+
+
+def _ecart(image, autre, cam_de, cam_vers, y0, y1):
+    """Différence avec une autre image une fois la caméra compensée, sur les lignes utiles seulement."""
+    m = np.float64([[1, 0, 0], [0, 1, -y0], [0, 0, 1]]) @ _decalage(cam_de, cam_vers)
+    vue = cv2.warpPerspective(autre, m, (image.shape[1], y1 - y0), borderMode=cv2.BORDER_REPLICATE)
+    return _plus_grand(cv2.absdiff(image[y0:y1], cv2.blur(vue, (3, 3))))
+
+
+def _plus_grand(d):
+    """Le plus grand écart des trois couleurs : bien plus rapide que d.max(axis=2)."""
+    a, b, c = cv2.split(d)
+    return cv2.max(cv2.max(a, b), c)
 
 
 def taches(avant, image, apres, cams, zone, barres):
     """Zones différentes à la fois de l'image d'avant et de celle d'après."""
-    h, l = image.shape[:2]
-    d = []
-    for autre, cam in ((avant, cams[0]), (apres, cams[2])):
-        vue = cv2.warpPerspective(autre, _decalage(cam, cams[1]), (l, h), borderMode=cv2.BORDER_REPLICATE)
-        d.append(cv2.absdiff(cv2.blur(image, (3, 3)), cv2.blur(vue, (3, 3))).max(axis=2))
-    bouge = np.minimum(*d) > 30
-    t, s, v = cv2.split(cv2.cvtColor(image, cv2.COLOR_BGR2HSV))
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+    entre = lambda bas, haut: cv2.inRange(hsv, bas, haut)
     # les boutons rouges et bleus suivent les pouces : grands disques de couleur unie
-    pouce = (((t >= 106) & (t <= 116) & (s > 215)) | (((t >= 174) | (t <= 4)) & (s > 190) & (v < 225))).astype(np.uint8)
+    pouce = entre((106, 216, 0), (116, 255, 255)) | entre((174, 191, 0), (180, 255, 224)) | entre((0, 191, 0), (4, 255, 224))
     pouce = cv2.dilate(cv2.morphologyEx(pouce, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)), np.ones((41, 41), np.uint8))
+    # tir ennemi : halo rose à rouge, et souvent un coeur blanc qui ne compte que s'il touche ce halo
+    halo = entre((150, 75, 175), (180, 255, 255)) | entre((0, 75, 175), (8, 255, 255))
+    coeur = entre((0, 0, 225), (180, 74, 255)) & cv2.dilate(halo, np.ones((9, 9), np.uint8))
+    teintes = {"moi": entre((97, 131, 171), (126, 255, 255)), "ennemi": halo | coeur}
+    # ce qui reste à la même place sur l'écran, sans compenser la caméra, est un bouton ou un texte
+    fixe = cv2.min(_plus_grand(cv2.absdiff(image, avant)), _plus_grand(cv2.absdiff(image, apres)))
+    garde = (fixe >= 12).astype(np.uint8) * 255 & ~pouce
+    for camp, m in teintes.items():
+        m &= garde
+        m[380:, :260] = 0
+        _cacher(m, zone, barres, camp)
+    lignes = np.nonzero((teintes["moi"] | teintes["ennemi"]).any(axis=1))[0]
+    if not len(lignes):
+        return []
+    y0, y1 = int(lignes[0]), int(lignes[-1]) + 1
+    lisse = cv2.blur(image, (3, 3))
+    d = cv2.min(_ecart(lisse, avant, cams[0], cams[1], y0, y1), _ecart(lisse, apres, cams[2], cams[1], y0, y1))
+    bouge = (d > 30).astype(np.uint8) * 255
     rond = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
     out = []
-    for camp, teinte in (("moi", (t >= 97) & (t <= 126) & (s > 130) & (v > 170)),
-                         ("ennemi", ((t >= 165) | (t <= 9)) & (s > 135) & (v > 185))):
-        m = ((bouge & teinte) * 255).astype(np.uint8)
-        m[pouce > 0] = 0
-        m[380:, :260] = 0
-        m = _cacher(m, zone, barres)
-        brut = m.copy()
-        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, rond)
-        n, _, st, _ = cv2.connectedComponentsWithStats(m)
+    for camp, m in teintes.items():
+        brut = m[y0:y1] & bouge
+        plein = cv2.morphologyEx(brut, cv2.MORPH_CLOSE, rond)
+        n, _, st, _ = cv2.connectedComponentsWithStats(plein)
         for k in range(1, n):
-            x, y, w, g, _ = st[k]
+            x, y, w, g, aire = st[k]
+            if aire < 25 or w > 260 or g > 260:
+                continue
             ys, xs = np.nonzero(brut[y:y + g, x:x + w])
-            if len(xs) >= 25 and w <= 260 and g <= 260:
-                out.append((float(x + xs.mean()), float(y + ys.mean()), int(len(xs)), camp))
+            if len(xs) >= 25:
+                out.append((float(x + xs.mean()), float(y0 + y + ys.mean()), int(len(xs)), camp))
     return out
 
 
-def _troncon(args):
-    chemin, numeros, cams, barres, zone = args
+def _taches_du_lot(lot):
+    """`lot` : images qui se suivent, avec caméra et barres de chacune."""
     cv2.setNumThreads(1)
-    vues, out = {}, {}
-    ordre = sorted(numeros)
-    for n, _, i in images(chemin, voulues=set(ordre)):
-        vues[n] = i
-        k = ordre.index(n)
-        if k >= 2:
-            a, b, c = ordre[k - 2:k + 1]
-            out[b] = taches(vues[a], vues[b], vues[c], (cams[a], cams[b], cams[c]), zone, barres.get(b, []))
-            vues.pop(a)
-    return out
+    zone, vues = lot
+    return {b[0]: taches(a[1], b[1], c[1], (a[2], b[2], c[2]), zone, b[3]) for a, b, c in zip(vues, vues[1:], vues[2:])}
+
+
+def _lots(vues, zone, taille=12):
+    """Découpe avec deux images communes entre lots voisins : chaque image a son avant et son après."""
+    lot = []
+    for v in vues:
+        lot.append(v)
+        if len(lot) == taille:
+            yield zone, lot
+            lot = lot[-2:]
+    if len(lot) > 2:
+        yield zone, lot
+
+
+def en_avance(equipe, travail, lots, reserve):
+    """Donne du travail d'avance à l'équipe, mais pas trop : chaque image attend en mémoire."""
+    attente = deque()
+    for lot in lots:
+        attente.append((lot, equipe.apply_async(travail, (lot,))))
+        if len(attente) >= reserve:
+            lot, r = attente.popleft()
+            yield lot, r.get()
+    while attente:
+        lot, r = attente.popleft()
+        yield lot, r.get()
 
 
 def relier(par_image, cams, cadence):
@@ -144,18 +192,22 @@ def trouver(chemin, analyse):
             if u["type"] != "caisse":
                 sols.setdefault(m["image"], []).append((u["id"], u["type"] == "moi", np.array([m["x"], m["y"]])))
     ns = sorted(cams)
-    q = os.cpu_count()
-    part = len(ns) // q + 1
-    lots = [ns[max(0, k * part - 1):(k + 1) * part + 1] for k in range(q)]
-    lots = [(str(chemin), l, {n: cams[n] for n in l}, {n: barres.get(n, []) for n in l}, analyse["zone"]) for l in lots if len(l) > 2]
+    for u in analyse["unites"]:     # quand un ennemi est éliminé, un grand halo rose se referme sur place
+        d = u["vus"][-1]
+        for n in ns if u["type"] == "ennemi" else ():
+            if 0 < n - d["image"] <= .75 * analyse["cadence"]:
+                x, y = vers_ecran(d["x"] - cams[n][0], d["y"] - cams[n][1])
+                barres.setdefault(n, []).append((float(x), float(y) - 66, "mort"))
+    q = machine.equipiers()
+    vues = ((n, i, cams[n], barres.get(n, [])) for n, _, i in images(chemin, voulues=set(ns)))
+    par_image = {}
     with multiprocessing.get_context("spawn").Pool(q) as equipe:
-        par_image = {}
-        for r in equipe.map(_troncon, lots):
+        for _, r in en_avance(equipe, _taches_du_lot, _lots(vues, analyse["zone"]), q + 1):
             par_image.update(r)
     tirs = []
     for t in relier(par_image, cams, analyse["cadence"]):
-        if not droit(t):
-            continue
+        if not droit(t) or (len(t["n"]) == 4 and (t["n"][-1] - t["n"][0]) / analyse["pas"] > 4):
+            continue        # courbe, ou quatre points seulement et en pointillé : pas un projectile
         a, b = t["pts"][0]["p"], t["pts"][-1]["p"]
         duree = (t["n"][-1] - t["n"][0]) / analyse["cadence"]
         if not MOYENNE[0] <= np.hypot(*(b - a)) / duree <= MOYENNE[1]:
@@ -216,3 +268,50 @@ def attaques_du_joueur(analyse):
     pret = stable([p for _, p in etats], 8)
     out += [dict(image=n, sorte="super", exact=True) for a, b, (n, _) in zip(pret, pret[1:], etats[1:]) if a and not b]
     return sorted(out, key=lambda e: e["image"])
+
+
+def barre_d_accord(vus, a, b):
+    """Une grosse perte doit aussi raccourcir la barre ; sinon c'est le nombre qui est mal lu."""
+    avant = [m["part"] for m in vus if m["part"] is not None and a[2] - 40 <= m["image"] <= a[2]][-7:]
+    apres = [m["part"] for m in vus if m["part"] is not None and b[1] <= m["image"] <= b[1] + 60][:15]
+    if len(avant) < 3 or len(apres) < 3 or np.median(avant) < .05:
+        return True
+    perte = (a[0] - b[0]) / a[0] * np.median(avant)     # en part de barre
+    return perte < .12 or np.median(avant) - np.min(apres) > .4 * perte
+
+
+def coups_recus(analyse, tirs=()):
+    """Quand ma vie baisse : l'instant, la perte et, si on l'a vu arriver, le tir qui m'a touché.
+    Sert aussi pour les tirs à bout portant, qui n'ont pas le temps d'être vus en vol."""
+    moi = next((u for u in analyse["unites"] if u["type"] == "moi"), None)
+    if moi is None:
+        return []
+    seconde, paliers = analyse["cadence"], []           # [vie, première image, dernière image]
+    for m in moi["vus"]:
+        if m["vie"] is None:
+            continue
+        if paliers and paliers[-1][0] == m["vie"]:
+            paliers[-1][2] = m["image"]
+        else:
+            paliers.append([m["vie"], m["image"], m["image"]])
+    # un creux bref qui revient exactement à la valeur d'avant est une erreur de lecture
+    k = 1
+    while k < len(paliers) - 1:
+        a, b, c = paliers[k - 1:k + 2]
+        if a[0] == c[0] and c[1] - b[1] < 1.2 * seconde:
+            paliers[k - 1:k + 2] = [[a[0], a[1], c[2]]]
+            k = max(1, k - 1)
+        else:
+            k += 1
+    out = []
+    for a, b in zip(paliers, paliers[1:]):
+        if b[0] >= a[0] or b[1] - a[2] > seconde:       # vie qui remonte, ou coupure de la vidéo
+            continue
+        if not barre_d_accord(moi["vus"], a, b):
+            continue
+        tir = None
+        for j, t in enumerate(tirs):
+            if t["camp"] == "ennemi" and -.1 * seconde <= b[1] - t["fin"] <= .35 * seconde:
+                tir = j
+        out.append(dict(image=b[1], perte=a[0] - b[0], tir=tir))
+    return out

@@ -1,0 +1,71 @@
+{
+ "video": "video-c, vue recadrée d'une partie publiée par quelqu'un d'autre : ni conservée ni diffusée",
+ "note": "Tirs ennemis relevés à l'oeil. Passages utilisés pour régler : ce n'est pas une mesure à l'aveugle.",
+ "camps": [
+  "ennemi"
+ ],
+ "passages": [
+  [
+   354,
+   384
+  ],
+  [
+   470,
+   600
+  ]
+ ],
+ "attaques": [
+  [
+   "ennemi",
+   "tir",
+   363,
+   [
+    364,
+    374
+   ],
+   [
+    578,
+    169
+   ]
+  ],
+  [
+   "ennemi",
+   "tir",
+   483,
+   [
+    484,
+    491
+   ],
+   [
+    605,
+    334
+   ]
+  ],
+  [
+   "ennemi",
+   "tir",
+   504,
+   [
+    506,
+    519
+   ],
+   [
+    579,
+    323
+   ]
+  ],
+  [
+   "ennemi",
+   "tir",
+   573,
+   [
+    576,
+    588
+   ],
+   [
+    645,
+    393
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+# Vérifie que la vision s'installe et marche sous Windows, comme sur l'ordinateur visé.
+# Aucune vidéo de partie n'est utilisée : les tests fabriquent leurs propres images.
+name: vision
+on:
+  push:
+    paths: ["vision/**", ".github/workflows/vision.yml"]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r vision/requirements.txt
+      - run: python -m pytest -q vision/tests
+      - name: Une vidéo fabriquée, par le même lanceur que l'utilisateur
+        shell: cmd
+        run: |
+          python vision\tests\video_fabriquee.py "partie d'essai é.mp4"
+          echo.| call vision\analyser-ma-partie.bat "%CD%\partie d'essai é.mp4"
+          type "vision\sorties\partie-d-essai-é\bilan.txt" || exit 1

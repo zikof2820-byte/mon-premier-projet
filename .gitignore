@@ -8,3 +8,4 @@ server/cle-api.txt
 *.MP4
 *.MOV
 vision/sorties/
+vision/.venv/

@@ -5,6 +5,7 @@ une unité que le système a manquée peut garder le sien : à relire avant tout
 """
 import argparse
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -101,6 +102,37 @@ def dessiner(image, analyse, n, e, vus, tirs, attaques):
     return np.hstack([jeu, panneau(analyse, n, e, vus, tirs, attaques, jeu.shape[0])])
 
 
+class _Ffmpeg:
+    def __init__(self, sortie, l, h, cadence):
+        self.p = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{l}x{h}", "-r", f"{cadence:.3f}",
+             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+             str(sortie)], stdin=subprocess.PIPE)
+
+    def ajouter(self, vue):
+        self.p.stdin.write(vue.tobytes())
+
+    def finir(self):
+        self.p.stdin.close()
+        if self.p.wait():
+            raise RuntimeError("ffmpeg n'a pas pu écrire la vidéo")
+
+
+class _Simple:
+    """Sans ffmpeg : OpenCV écrit la vidéo lui-même, le fichier est seulement plus gros."""
+
+    def __init__(self, sortie, l, h, cadence):
+        self.v = cv2.VideoWriter(str(sortie), cv2.VideoWriter_fourcc(*"mp4v"), cadence, (l, h))
+        if not self.v.isOpened():
+            raise RuntimeError("Impossible d'écrire la vidéo annotée")
+
+    def ajouter(self, vue):
+        self.v.write(vue)
+
+    def finir(self):
+        self.v.release()
+
+
 def rapport(chemin, analyse, sortie, seulement=None):
     etat = {e["image"]: e for e in analyse["etat"]}
     par_image = {}
@@ -116,15 +148,11 @@ def rapport(chemin, analyse, sortie, seulement=None):
             continue
         if encodeur is None:
             h, l = vue.shape[0] // 2 * 2, vue.shape[1] // 2 * 2
-            encodeur = subprocess.Popen(
-                ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{l}x{h}", "-r",
-                 f"{analyse['cadence'] / analyse['pas']:.3f}", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(sortie)], stdin=subprocess.PIPE)
-        encodeur.stdin.write(vue[:h, :l].tobytes())
+            cadence = analyse["cadence"] / analyse["pas"]
+            encodeur = _Ffmpeg(sortie, l, h, cadence) if shutil.which("ffmpeg") else _Simple(sortie, l, h, cadence)
+        encodeur.ajouter(vue[:h, :l])
     if encodeur:
-        encodeur.stdin.close()
-        if encodeur.wait():
-            raise RuntimeError("ffmpeg n'a pas pu écrire la vidéo")
+        encodeur.finir()
 
 
 if __name__ == "__main__":
@@ -132,5 +160,5 @@ if __name__ == "__main__":
     a.add_argument("video"); a.add_argument("--nom", default="partie-1"); a.add_argument("--images", type=int, nargs="*")
     o = a.parse_args()
     dossier = ICI / "sorties" / o.nom
-    rapport(o.video, json.loads((dossier / "analyse.json").read_text()), dossier / "rapport.mp4", o.images)
+    rapport(o.video, json.loads((dossier / "analyse.json").read_text(encoding="utf-8")), dossier / "rapport.mp4", o.images)
     print(dossier / "rapport.mp4")

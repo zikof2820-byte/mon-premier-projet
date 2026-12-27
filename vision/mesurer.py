@@ -78,7 +78,7 @@ def comparer_tirs(tirs, attaques, verite):
     """Tirs en vol : même camp, même endroit (110 px) et au moins 4 images en commun. Attaques : à 20 images près."""
     dans = lambda n: any(a <= n <= b for a, b in verite["passages"])
     vols = [v for v in verite["attaques"] if v[3]]
-    libres = [t for t in tirs if dans(t["debut"])]
+    libres = [t for t in tirs if dans(t["debut"]) and t["camp"] in verite.get("camps", ("moi", "ennemi"))]
     trouves, rates = 0, []
     for camp, sorte, n, (a, b), ou in vols:
         bons = [t for t in libres if t["camp"] == camp and min(b, t["fin"]) - max(a, t["debut"]) >= 4
@@ -98,6 +98,13 @@ def comparer_tirs(tirs, attaques, verite):
             reste.remove(x)
     return dict(vols=(trouves, len(vols)), faux=[(t["debut"], t["camp"]) for t in libres], rates=rates,
                 attaques=(justes, len(miennes)), attaques_en_trop=[x["image"] for x in reste])
+
+
+def comparer_coups(coups, verite, tolerance=20):
+    """Coups reçus : (trouvés, attendus, images des coups en trop)."""
+    proche = lambda n, l: any(abs(n - x) <= tolerance for x in l)
+    images = [c["image"] for c in coups]
+    return sum(proche(n, images) for n in verite), len(verite), [n for n in images if not proche(n, verite)]
 
 
 def intervalle(k, n):
@@ -129,10 +136,10 @@ def afficher_tirs(r):
 
 
 if __name__ == "__main__":
-    analyse = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ICI / "sorties/partie-1/analyse.json").read_text())
+    analyse = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ICI / "sorties/partie-1/analyse.json").read_text(encoding="utf-8"))
     for nom in ("partie-1", "partie-1-bis"):
         print(f"\n== {nom}")
-        afficher(comparer(analyse, json.loads((ICI / f"verite/{nom}.json").read_text())))
+        afficher(comparer(analyse, json.loads((ICI / f"verite/{nom}.json").read_text(encoding="utf-8"))))
     if "tirs" in analyse:
         print("\n== tirs")
-        afficher_tirs(comparer_tirs(analyse["tirs"], analyse["attaques"], json.loads((ICI / "verite/partie-1-tirs.json").read_text())))
+        afficher_tirs(comparer_tirs(analyse["tirs"], analyse["attaques"], json.loads((ICI / "verite/partie-1-tirs.json").read_text(encoding="utf-8"))))
