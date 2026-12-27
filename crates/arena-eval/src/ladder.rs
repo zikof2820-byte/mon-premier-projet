@@ -40,3 +40,38 @@ pub fn run(lib: &Library, who: &Player, n: usize) -> Value {
     }
     json!(out)
 }
+
+/// Apport de chaque compétence : l'IA complète contre la v1, puis la même avec une compétence coupée.
+/// Mêmes graines pour toutes les lignes, distinctes de l'entraînement et du réglage.
+pub fn ablate(lib: &Library, n: usize) -> Value {
+    let full = Player::new(Kind::Pro);
+    let cut = |f: fn(&mut arena_ai::Toggles)| { let mut p = full.clone(); f(&mut p.on); p };
+    let rows = [
+        ("IA complète", full.clone()),
+        ("sans esquive", cut(|t| t.dodge = false)),
+        ("sans visée anticipée", cut(|t| t.lead = false)),
+        ("sans Super ni gadgets", cut(|t| t.power = false)),
+        ("sans adaptation à l'adversaire", cut(|t| t.adapt = false)),
+        ("sans jeu d'équipe", cut(|t| t.team = false)),
+    ];
+    let v1 = Player::new(Kind::V1);
+    let mut base: Vec<f32> = vec![];
+    json!(rows.iter().map(|(name, p)| {
+        let mut pts: Vec<f32> = vec![];
+        for m in TEAM {
+            pts.extend(parallel(n, |i| {
+                let (g, side) = mirror(lib, m, p, &v1, 60_000 + i as u64);
+                play(lib, &g, None).outcome.winner.map_or(0.5, |w| (w as usize == side) as u8 as f32)
+            }));
+        }
+        let k = pts.len() as f32;
+        let rate = pts.iter().sum::<f32>() / k;
+        if base.is_empty() { base = pts.clone(); }
+        // Écart apparié : chaque partie est comparée à la même partie de l'IA complète.
+        let d: Vec<f32> = base.iter().zip(&pts).map(|(a, b)| a - b).collect();
+        let mean = d.iter().sum::<f32>() / k;
+        let err = 1.96 * (d.iter().map(|x| (x - mean).powi(2)).sum::<f32>() / k / k).sqrt();
+        println!("{name:32} {:.1} %   apport {:+.1} ± {:.1} points", rate * 100.0, mean * 100.0, err * 100.0);
+        json!({"name": name, "points": rate, "gain": mean, "gain_ic95": err, "games": k})
+    }).collect::<Vec<_>>())
+}

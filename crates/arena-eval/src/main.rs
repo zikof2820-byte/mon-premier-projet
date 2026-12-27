@@ -20,6 +20,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
             }
         }
+        // ablate <parties par mode> [rapport.json]
+        Some("ablate") => {
+            let r = ladder::ablate(&lib, n.unwrap_or(150));
+            if let Some(path) = args.get(3) {
+                std::fs::write(path, serde_json::to_string_pretty(&r)?)?;
+            }
+        }
         // duel <parties par mode> [paramètres.json] : contre la v1, graines de réglage.
         Some("duel") => {
             let mut me = Player::new(arena_ai::Kind::Pro);

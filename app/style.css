@@ -37,3 +37,5 @@ canvas{display:block;touch-action:none}
 .pad i{position:absolute;width:44%;height:44%;border-radius:50%;background:#ffffff66;pointer-events:none}
 .pad.off{opacity:.35}.pad.ready{border-color:var(--gold);background:#f6c44544}
 [hidden]{display:none!important}
+
+.bar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}

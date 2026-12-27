@@ -98,3 +98,44 @@ fn draft_only_offers_owned_fighters() {
     let r = m.rank("gemmes", "plaine", &[1, 2, 3], &[0, 0], &[4]);
     assert_eq!(r.iter().map(|p| p.fighter).collect::<Vec<_>>(), [3, 2, 1]);
 }
+#[test]
+fn learns_that_a_target_zigzags() {
+    // Même combattant, deux habitudes : tout droit, ou demi-tour toutes les 0,3 s.
+    let habit = |turn: u32| {
+        let (mut w, k) = setup(SNIPERS);
+        w.units[3].pos = v2(11.0, 5.0);
+        let mut p = percept::Perception::new(6, true);
+        for t in 0..150u32 {
+            p.update(observe(&w, 0), &k);
+            let mut acts = [Action::default(); 6];
+            acts[3].mv = v2(0.0, if (t / turn) % 2 == 0 { 1.0 } else { -1.0 });
+            w.step(&acts);
+        }
+        p.tracks.iter().find(|t| t.id == 3).expect("cible suivie").keep(0.8)
+    };
+    let (straight, zigzag) = (habit(140), habit(9));
+    assert!(straight > zigzag + 0.15, "{straight} {zigzag}");
+}
+#[test]
+fn scores_with_the_ball_when_the_lane_is_open() {
+    let l = Library::load().unwrap();
+    for map in ["plaine", "carrefour", "dedale"] {
+        let m = l.map(map).unwrap();
+        let mut w = World::new(l.fighters.clone(), m.clone(), ModeKind::Ball, &[0, 1, 2, 3, 4, 5], 3).unwrap();
+        let k = Know { fighters: l.fighters.clone(), map: m.clone() };
+        for i in 3..6 {
+            w.hurt(i, 1e6, None, 0);
+        }
+        let mut team: Vec<_> = (0..3).map(|i| make(Kind::Pro, &k, &Params::default(), Toggles::default(), 6, i)).collect();
+        let mut goal = false;
+        for _ in 0..450 {
+            let mut acts = [Action::default(); 6];
+            for i in 0..3 {
+                acts[i] = team[i].act(observe(&w, i));
+            }
+            w.step(&acts);
+            goal |= w.units.iter().any(|u| u.stats.goals > 0);
+        }
+        assert!(goal, "aucun but sur {map}");
+    }
+}

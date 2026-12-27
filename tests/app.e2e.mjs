@@ -83,11 +83,13 @@ try {
   await page.fill("#tag", "#2pp0"); await page.click("#imp");
   await page.waitForSelector("text=/Joueur test : 6 Brawlers et 1 résultat importés/");
   await noOverflow("brawl"); await snap("brawl"); await page.screenshot({ path: shots ? join(shots, "brawl-long.png") : undefined, fullPage: true });
-  await tab("mesures"); await noOverflow("mesures"); await snap("mesures");
+  await tab("mesures"); await page.click("#self");
+  await page.waitForSelector("#selfout b", { timeout: 60000 }); console.log("appareil :", await page.textContent("#selfout"));
+  await noOverflow("mesures"); await snap("mesures");
 
   // Hors ligne : recharger sans réseau après installation du service worker.
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(async () => (await (await caches.open("arena-1")).keys()).length >= 14);
+  await page.waitForFunction(async () => (await (await caches.open("arena-2")).keys()).length >= 15);
   await page.reload(); await page.waitForSelector("text=Mesures");
   await ctx.setOffline(true); server.closeAllConnections(); server.close();
   await page.reload();

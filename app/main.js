@@ -15,7 +15,7 @@ const store = {
 const view = $("#view");
 const SIM = { survie: "Survie solo", gemmes: "Gemmes", ballon: "Ballon", coffre: "Coffre", elimination: "Élimination" };
 const FOES = { arena: "IA ARENA", "arena-v1": "IA ARENA, ancienne version", tacticien: "Bot tacticien", distance: "Bot à distance", fonceur: "Bot fonceur", aleatoire: "Bot aléatoire" };
-let call, info, bench, draftRep, bs;
+let call, info, bench, draftRep, bs, progress;
 
 const icon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const TABS = {
@@ -228,18 +228,41 @@ let linkMsg = "";
 function measures() {
   const value = (r) => (r.name.includes("µs") ? `${Math.round(r.value)} µs` : r.name.includes("classement") ? num(r.value) : pct(r.value, 1));
   const target = (r) => (r.at_least ? "au moins " : "au plus ") + (r.name.includes("µs") ? r.target + " µs" : r.name.includes("classement") ? r.target : pct(r.target));
-  view.innerHTML = `<h1>Mesures</h1><p class="dim">${bench.games} parties par critère, sur ordinateur, avec ${bench.reaction_ms} ms de réaction. Les bots sont simples : ces chiffres ne prouvent pas un niveau professionnel.</p>
+  const bar = (v) => `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>`;
+  view.innerHTML = `<h1>Mesures</h1>
+    ${progress.after.length ? `<h2>Avant et après l'entraînement</h2><p class="dim">Points obtenus en équipe contre des adversaires de plus en plus forts : une victoire vaut 1, une égalité 0,5. ${progress.after[0].games} parties par niveau, les mêmes pour les deux versions.</p>
+    <table><tr><th>Adversaire</th><th class="n">Avant</th><th class="n">Après</th></tr>${progress.after.map((r, i) => `<tr><td>${esc(r.name)}${bar(r.points)}</td><td class="n dim">${pct(progress.before[i].points, 1)}</td><td class="n"><b>${pct(r.points, 1)}</b><br><small class="dim">${pct(r.ic95[0])} à ${pct(r.ic95[1])}</small></td></tr>`).join("")}</table>
+    <h2>Ce que chaque compétence apporte</h2><p class="dim">Points perdus contre l'ancienne version quand on coupe une compétence, sur ${progress.ablation[0].games} parties identiques.</p>
+    <table>${progress.ablation.slice(1).map((r) => `<tr><td>${esc(r.name[0].toUpperCase() + r.name.slice(1))}</td><td class="n ${r.gain - r.gain_ic95 > 0 ? "ok" : ""}">${num(r.gain * 100, 1)} ± ${num(r.gain_ic95 * 100, 1)}<br><small>${r.gain - r.gain_ic95 > 0 ? "utile, prouvé" : r.gain + r.gain_ic95 < 0 ? "nuisible" : "non prouvé"}</small></td></tr>`).join("")}</table>` : ""}
+    <h2>Test de cet appareil</h2><p class="dim">Joue 20 secondes de survie à 10 IA et mesure si ton téléphone suit : il faut moins de 33 ms par image.</p>
+    <button class="btn" id="self">Tester cet appareil</button><p id="selfout" aria-live="polite"></p>
+    <h2>Critères de validation</h2><p class="dim">${bench.games} parties par critère, sur ordinateur, avec ${bench.reaction_ms} ms de réaction. Les bots sont simples : ces chiffres ne prouvent pas un niveau professionnel.</p>
     <table><tr><th>Critère</th><th class="n">Résultat</th></tr>${bench.rows.map((r) => `<tr><td>${esc(r.name[0].toUpperCase() + r.name.slice(1))}<br><small class="dim">${target(r)}</small></td><td class="n ${r.ok ? "ok" : "ko"}">${value(r)}<br><small>${r.ok ? "atteint" : "manqué"}</small></td></tr>`).join("")}</table>
     <h2>Par mode, contre les bots</h2><div class="scroll"><table><tr><th>Mode</th><th class="n">Victoires</th><th class="n">Élim. / morts</th><th class="n">Précision</th></tr>
     ${bench.modes.map((m) => `<tr><td>${esc(SIM[m.mode])}<br><small class="dim">${esc(FOES[m.opponent])}</small></td><td class="n">${pct(m.score.rate, 1)}</td><td class="n">${num(m.arena.kills / m.arena.deaths, 1)}</td><td class="n">${pct(m.arena.hits / m.arena.attacks)}</td></tr>`).join("")}</table></div>
     <h2>Sélection apprise</h2><p>Avec le dernier choix fait par le modèle, l'équipe gagne <b>${pct(draftRep.picks.model, 1)}</b> des parties, contre <b>${pct(draftRep.picks.random, 1)}</b> avec un choix au hasard.</p>
-    <table><tr><th>Mode</th><th class="n">Modèle</th><th class="n">Hasard</th></tr>${draftRep.picks.rows.map((r) => `<tr><td>${esc(SIM[r.mode])}</td><td class="n">${pct(r.model, 1)}</td><td class="n">${pct(r.random, 1)}</td></tr>`).join("")}</table>
-    <h2>Entraînement</h2><p class="dim">Les paramètres actuels de combat sont réglés à la main. L'entraînement évolutif est écrit, mais n'a encore produit aucune version promue. Il se lance sur ordinateur.</p>`;
+    <table><tr><th>Mode</th><th class="n">Modèle</th><th class="n">Hasard</th></tr>${draftRep.picks.rows.map((r) => `<tr><td>${esc(SIM[r.mode])}</td><td class="n">${pct(r.model, 1)}</td><td class="n">${pct(r.random, 1)}</td></tr>`).join("")}</table>`;
+  $("#self").onclick = async (e) => {
+    e.target.disabled = true; const out = $("#selfout");
+    try {
+      call({ op: "new", mode: "survie", map: Object.keys(maps("survie"))[0], picks: Array.from({ length: 10 }, (_, i) => i % info.fighters.length), players: Array(10).fill("arena"), delay_ms: 200, seed: 7 });
+      let sum = 0, worst = 0;
+      const total = 600;
+      for (let k = 0; k < total; k++) {
+        const t = performance.now(); call({ op: "step", n: 1 }); const d = performance.now() - t;
+        sum += d; worst = Math.max(worst, d);
+        if (k % 30 === 29) { out.textContent = `Test en cours… ${Math.round(((k + 1) / total) * 100)} %`; await new Promise((r) => setTimeout(r)); if (!$("#selfout")) return; }
+      }
+      const fine = worst < 33;
+      out.innerHTML = `<b class="${fine ? "ok" : "ko"}">${fine ? "Ton appareil suit sans ralentir." : "Des ralentissements sont possibles."}</b><br>Moyenne ${num(sum / total, 1)} ms par image, pire image ${num(worst, 1)} ms.`;
+    } catch (err) { out.textContent = "Test impossible : " + err.message; }
+    e.target.disabled = false;
+  };
 }
 
 const json = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p + " manquant"); return r.json(); });
 try {
-  [call, bench, draftRep, bs] = await Promise.all([loadEngine(), json("data/bench.json"), json("data/draft.json"), json("data/brawlers.json")]);
+  [call, bench, draftRep, bs, progress] = await Promise.all([loadEngine(), json("data/bench.json"), json("data/draft.json"), json("data/brawlers.json"), json("data/progress.json")]);
   info = call({ op: "info" });
   go(location.hash.slice(1));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
