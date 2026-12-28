@@ -349,6 +349,8 @@ def scenes_brutes(chemin, analyse, par_seconde=6):
             unites.setdefault(m["image"], []).append((*m["barre"], *m["pieds"]))
     parts = [[e["image"] for e in etat[a:b]] for a, b in scenes(etat)]
     parts = [ns for ns in parts if len(ns) >= 5 * pas]
+    if not parts:                             # décor sans repère, ou plans trop courts
+        return
     ou = {n: k for k, ns in enumerate(parts) for n in ns[1::pas]}
     plan = Plan(analyse["zone"], CASE)
     suite = ((ou[n], n, i, camera[n], unites.get(n, [])) for n, _, i in images(chemin, voulues=set(ou)))

@@ -383,3 +383,13 @@ def test_le_lecteur_de_terrain_reconnait_un_decor_dessine():
     p[int(4.72 * n):int(8.72 * n), 12 * n:17 * n] = EAU
     lu = terrain.reconnaitre(p, np.ones(p.shape[:2], bool)).argmax(axis=0)
     assert (lu[8:10, 4:9] == 1).mean() > .8 and (lu[14:19] == 0).mean() > .9 and (lu[5:8, 13:16] == 2).mean() > .8
+
+
+def test_une_video_sans_decor_reperable_ne_fait_pas_planter(tmp_path):
+    f = tmp_path / "v.mp4"
+    v = cv2.VideoWriter(str(f), cv2.VideoWriter_fourcc(*"mp4v"), 30, (1280, 592))
+    for _ in range(12):
+        v.write(np.full((592, 1280, 3), HERBE, np.uint8))
+    v.release()
+    etat = [dict(image=n, points=0, camera=[0, 0]) for n in range(12)]
+    assert terrain.lire(str(f), dict(etat=etat, cadence=30, pas=1, zone=(114, 1167), unites=[])) == []
