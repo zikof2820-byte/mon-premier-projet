@@ -9,3 +9,4 @@ server/cle-api.txt
 *.MOV
 vision/sorties/
 vision/.venv/
+savoir/sources/

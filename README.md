@@ -5,6 +5,7 @@ Une IA qui joue seule dans un simulateur d'arène original, et une application i
 Projet non officiel, ni approuvé ni sponsorisé par Supercell. Il ne lit pas, ne modifie pas et ne contrôle pas Brawl Stars. Le simulateur utilise des combattants et des cartes originaux.
 
 - État de chaque fonctionnalité : [STATUS.md](STATUS.md)
+- Ce qu'il reste à faire : [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md)
 - Conception : [docs/superpowers/specs](docs/superpowers/specs)
 
 ## Utiliser
@@ -48,4 +49,5 @@ Copier `candidat.json` dans `data/sim/params.json` seulement si le résultat est
 | `crates/arena-wasm` | Pont vers le navigateur |
 | `data/sim` | Combattants, cartes, paramètres et modèle de sélection |
 | `data/brawlstars` | Brawlers réels, avec sources et date |
+| `savoir` | Fiches de jeu des vrais Brawlers et niveau de maîtrise |
 | `app` | Application web |

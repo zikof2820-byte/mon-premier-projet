@@ -1,6 +1,6 @@
 # État des fonctionnalités
 
-Au 27 décembre 2026.
+Au 28 décembre 2026. Suite prévue : [FEUILLE-DE-ROUTE.md](FEUILLE-DE-ROUTE.md).
 
 - **Validée** : seuil chiffré atteint, mesuré par `arena-eval bench 1000`, `compare 500`, `ablate 250`, `ladder 250` ou `draft 2000`.
 - **Testée** : tests automatiques réussis, sans seuil de performance.
@@ -33,6 +33,9 @@ Au 27 décembre 2026.
 | Brawl Stars : sélection et plans de jeu | Testée | Règles de classe écrites à la main ; pas de preuve sur de vraies parties |
 | Brawl Stars : cartes réelles | En développement | Cartes dessinées à la main et enregistrées ; aucune carte officielle fournie |
 | Brawl Stars : import par tag joueur | En développement | Testé avec une fausse API ; jamais essayé avec une vraie clé |
+| Savoir : chiffres et capacités des Brawlers | En développement | 108 sur 111. Deux sources d'accord : vie 92, vitesse 101, portée 77 sur 95, dégâts 70 sur 102 ; 56 Brawlers ont au moins un écart à trancher. Voir `savoir/README.md` |
+| Savoir : plans de jeu par Brawler | En développement | 12 écrits sur 111, aucun vérifié sur de vraies parties. **Aucun Brawler n'est maîtrisé** : `savoir/MAITRISE.md` |
+| Juger les décisions d'une vraie partie | Non commencée | Demande de voir les objectifs (ballon, gemmes, zone) et des avis de bons joueurs |
 | Vision : Brawlers, vie, positions, compteur | En développement | Première partie, 23 images : joueur 22/23, ennemis 16/17, vie 45/47, compteur 23/23. Autres vidéos : joueur 152/160 et 139/153. Voir `vision/README.md` |
 | Vision : attaques du joueur | En développement | 14 sur 16, 1 en trop, sur les passages de réglage |
 | Vision : tirs ennemis en vol | En développement | 4 sur 6, aucun faux, sur les passages de réglage ; 0 sur 1 à l'aveugle : encore insuffisant pour esquiver |

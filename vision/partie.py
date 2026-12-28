@@ -39,6 +39,22 @@ def deroule(analyse, tenue=.7):
     return out
 
 
+def conseils(nom):
+    """Le plan de jeu du Brawler reconnu, s'il a déjà été écrit."""
+    dossier = str(ICI.parent / "savoir")
+    if dossier not in sys.path:
+        sys.path.append(dossier)
+    try:
+        import fiches
+        b = fiches.trouver(nom) if nom else None
+        plan = fiches.tout()[1].get(b["nom"]) if b else None
+    except (ImportError, OSError):          # le dossier vision copié seul
+        return []
+    if plan is None:
+        return [f"Conseils pour {b['nom']} : son plan de jeu n'est pas encore écrit"] if b else []
+    return [f"Conseils pour {b['nom']} (écrits à la main, pas tirés de cette partie) :\n  - Placement : {plan['placement']}\n  - Super : {plan['super']}\n  - À éviter : {plan['eviter']}"]
+
+
 def bilan(analyse):
     """Ce que le système a vu, sans rien affirmer de ce qu'il ne lit pas."""
     temps = {e["image"]: e["t"] for e in analyse["etat"]}
@@ -49,6 +65,7 @@ def bilan(analyse):
     dernier = lambda champ: next((m[champ] for m in reversed(moi["vus"]) if m.get(champ) is not None), None)
     restants = [e["restants"] for e in analyse["etat"] if e["restants"]]
     ennemis = [u for u in analyse["unites"] if u["type"] == "ennemi" and len(u["vus"]) >= analyse["cadence"] / analyse["pas"] / 2]
+    anonymes = sum(not u["brawler"] for u in ennemis)
     equipe = analyse.get("mode") == "3 contre 3"
     lignes = [f"Ton Brawler : {moi['brawler'] or 'inconnu (écran de chargement absent de la vidéo)'}",
               f"Tu es suivi de {minute(temps[moi['vus'][0]['image']])} à {minute(temps[moi['vus'][-1]['image']])}"
@@ -56,7 +73,8 @@ def bilan(analyse):
     if restants:
         lignes.append(f"Brawlers restants : {restants[0]} au début, {restants[-1]} à la fin")
     lignes.append(f"Ennemis vus plus d'une demi-seconde : {len(ennemis)}" + (" (un même ennemi compte à chaque apparition)" if equipe else "")
-                  + "".join(f"\n  - {minute(temps[u['vus'][0]['image']])} : {u['brawler'] or 'Brawler inconnu'}" for u in ennemis))
+                  + "".join(f"\n  - {minute(temps[u['vus'][0]['image']])} : {u['brawler']}" for u in ennemis if u["brawler"])
+                  + (f"\n  - {anonymes} sans Brawler reconnu" if anonymes else ""))
     if equipe and not any(e.get("equipes") for e in analyse["etat"]):
         lignes.insert(1, score.raconter(analyse, minute))
     elif equipe:
@@ -71,7 +89,7 @@ def bilan(analyse):
     coups = analyse["coups"]
     lignes.append(f"Coups reçus : {len(coups)}, soit {sum(c['perte'] for c in coups)} points de vie"
                   + "".join(f"\n  - {minute(temps[c['image']])} : -{c['perte']}" + (" (tir vu arriver)" if c["tir"] is not None else "") for c in coups))
-    lignes += decor(analyse, moi)
+    lignes += decor(analyse, moi) + conseils(moi["brawler"])
     return "\n".join(lignes)
 
 
