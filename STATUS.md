@@ -39,9 +39,10 @@ Au 27 décembre 2026.
 | Vision : coups reçus | Testée | 8 sur 8 à l'aveugle, aucun inventé, sur une seule vidéo |
 | Vision : adaptation au PC Windows modeste | En développement | Marche sous Windows chez GitHub, 2 fois plus rapide ; pas encore essayée sur le PC visé |
 | Vision : sol et buissons | Testée | À l'aveugle sur deux décors nouveaux : sol 1739 sur 1743, buissons 347 sur 351 |
-| Vision : reconnaissance de la carte | Testée | 5 cartes sur 5 sur de vraies vidéos, dont une à l'aveugle ; 1038 plans sur 1155 en simulation. Autres modes pas encore essayés en vrai. Voir `vision/CARTES.md` |
+| Vision : reconnaissance de la carte | Testée | 8 cartes sur 8 sur de vraies vidéos, dont 3 à l'aveugle ; une (vidéo verticale) seulement après correction du cadrage. 5 modes essayés en vrai. 1038 plans sur 1155 en simulation. Voir `vision/CARTES.md` |
 | Vision : murs et eau | Testée si la carte est reconnue | Murs et obstacles 250 sur 252, eau 125 sur 125 ; sans carte reconnue, murs 142 sur 252 |
 | Vision : 3 contre 3 | En développement | À l'aveugle : manches et éliminations justes, alliés 47/48, ennemis 11/13, joueur 12/17. Tirs non mesurés |
+| Vision : Brawl Ball, Razzia, Braquage | En développement | Après réglage : Braquage, alliés 13/13 et ennemis 12/12 ; Brawl Ball, 16/17 et 10/18. Vidéo verticale : peu lisible. Score, gemmes et coffres non lus |
 | Vision : murs détruits pendant la partie | Non commencée | Un essai retiré : 11 alertes, toutes fausses |
 | Cerveau branché sur la vision | Non commencée | La V2 perd son avantage avec une vue imparfaite ; une V3 devra apprendre avec ces défauts |
 | Niveau professionnel | Non démontré | Il faudrait affronter de bons joueurs humains |

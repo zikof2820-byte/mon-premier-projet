@@ -17,11 +17,11 @@ Essai simulé : bonne carte en tête 1155 fois sur 1155, avec assez d'écart 103
 |---|---|---|---|---|---|---|---|
 | Survivant solo | 114 | 28 | 0 | 86 | 9 | 103 | 2 |
 | Survivant duo | 113 | 29 | 0 | 84 | 8 | 105 | 0 |
-| Razzia de gemmes | 105 | 28 | 0 | 77 | 0 | 103 | 2 |
-| Brawl Ball | 99 | 28 | 0 | 71 | 0 | 92 | 7 |
+| Razzia de gemmes | 105 | 28 | 0 | 77 | 2 | 101 | 2 |
+| Brawl Ball | 99 | 28 | 0 | 71 | 2 | 90 | 7 |
 | Hors-jeu | 69 | 29 | 0 | 40 | 0 | 69 | 0 |
 | Zone réservée | 68 | 20 | 0 | 48 | 0 | 65 | 3 |
-| Braquage | 67 | 19 | 0 | 48 | 0 | 65 | 2 |
+| Braquage | 67 | 19 | 0 | 48 | 1 | 64 | 2 |
 | Prime | 58 | 16 | 0 | 42 | 0 | 56 | 2 |
 | Survivant trio | 47 | 30 | 0 | 17 | 6 | 41 | 0 |
 | Duels | 45 | 12 | 0 | 33 | 0 | 43 | 2 |

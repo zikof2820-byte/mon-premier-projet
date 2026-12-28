@@ -38,10 +38,21 @@ def cadrage(chemin):
 
 
 def _bandes_noires(vues, axe):
-    """Début et fin de la partie éclairée, en lignes (axe 1) ou en colonnes (axe 0)."""
+    """Début et fin de la plus grande partie éclairée, en lignes (axe 1) ou en colonnes (axe 0).
+
+    Une légende ou un logo posé sur la bande noire est séparé du jeu par du noir : il est laissé de côté."""
     clair = np.median([v.max(axis=2).mean(axis=axe) for v in vues], axis=0) > 25
-    x = clair.nonzero()[0]
-    return (int(x[0]), int(x[-1]) + 1) if len(x) else (0, len(clair))
+    bords = np.flatnonzero(np.diff(np.r_[0, clair.astype(int), 0])).reshape(-1, 2)
+    if not len(bords):
+        return 0, len(clair)
+    bouts = [list(bords[0])]
+    for a, b in bords[1:]:
+        if a - bouts[-1][1] <= len(clair) // 100:        # un trait sombre dans le jeu
+            bouts[-1][1] = b
+        else:
+            bouts.append([a, b])
+    a, b = max(bouts, key=lambda x: x[1] - x[0])
+    return int(a), int(b)
 
 
 def _traits(vues, axe):

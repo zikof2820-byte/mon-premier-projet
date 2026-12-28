@@ -404,7 +404,7 @@
 496;équipes, 21 x 33;6,6;0;0;0;5,5;10,5;0;7;5,99;0;favorable aux tireurs de loin;Concealed Damage;Payload;ancienne (désactivée);réussie en simulation
 497;équipes, 21 x 33;10,2;0;0;0;5,2;5,2;0;7;5,38;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
 498;équipes, 21 x 33;5,9;0;0;0;0,0;2,9;1;7;5,53;0;favorable aux tireurs de loin;Special Delivery;Payload;ancienne (désactivée);incertaine en simulation
-499;équipes, 21 x 33;7,5;0;0;0;7,2;11,7;0;7;6,0;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;en service;réussie en simulation
+499;équipes, 21 x 33;7,5;0;0;0;7,2;11,7;0;7;6,0;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;en service;vérifiée sur une vraie vidéo
 500;équipes, 21 x 33;7,4;0;0;0;0,0;11,5;0;5;5,57;0;mixte;Off The Line;Brawl Ball;ancienne (désactivée);réussie en simulation
 501;équipes, 21 x 33;13,6;0;0;0;12,7;24,2;0;5;6,49;0;favorable aux tireurs de loin;Riverside;Hors-jeu;ancienne (désactivée);réussie en simulation
 502;équipes, 21 x 33;12,7;0;0;0;11,5;13,6;2;7;5,69;0;mixte;Flowing Springs;Hors-jeu;en service;réussie en simulation
@@ -582,8 +582,8 @@
 704;équipes, 21 x 33;8,9;0;0;0;0,0;18,2;0;9;5,82;0;mixte;Goalkeepers Dream;Brawl Ball;ancienne (désactivée);réussie en simulation
 705 706;Survivant, 60 x 60;11,5;0;0;8;7,9;5,9;0;7;6,41;0;mixte;Desert Tendrils;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
 707;équipes, 21 x 33;6,9;0;0;0;5,2;22,8;3;7;6,03;0;mixte;Flooded Mine;Razzia de gemmes;ancienne (désactivée);réussie en simulation
-709;équipes, 21 x 33;7,6;0;0;0;5,6;11,5;4;7;5,95;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;ancienne (désactivée);réussie en simulation
-712 739;équipes, 21 x 33;9,5;0;0;0;0,0;18,2;0;9;5,75;0;mixte;Goalkeepers Dream;Brawl Ball;ancienne (désactivée);réussie en simulation
+709;équipes, 21 x 33;7,6;0;0;0;5,6;11,5;4;7;5,95;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;ancienne (désactivée);vérifiée sur une vraie vidéo
+712 739;équipes, 21 x 33;9,5;0;0;0;0,0;18,2;0;9;5,75;0;mixte;Goalkeepers Dream;Brawl Ball;ancienne (désactivée);vérifiée sur une vraie vidéo
 713;équipes, 21 x 33;8,9;20;0;0;9,4;7,4;4;7;5,52;0;favorable aux tireurs de loin;Dueling Beetles;Zone réservée;ancienne (désactivée);réussie en simulation
 714;équipes, 21 x 33;4,6;6;0;0;4,0;22,2;4;9;6,66;0;favorable aux tireurs de loin;Open Zone;Zone réservée;ancienne (désactivée);réussie en simulation
 717 738;équipes, 21 x 33;11,5;0;0;0;4,6;7,5;4;7;5,23;0;mixte;New Horizons;Hors-jeu;ancienne (désactivée);réussie en simulation
@@ -1048,7 +1048,7 @@
 1270;équipes, 21 x 33;9,8;0;0;0;0,0;5,9;0;7;4,97;0;mixte;Bustling Business;Brawl Ball;en service;réussie en simulation
 1271;équipes, 21 x 33;6,6;0;0;0;0,0;10,0;0;7;5,44;0;mixte;Deadlock;Brawl Ball;en service;réussie en simulation
 1272;équipes, 21 x 33;5,2;0;0;0;8,7;10,4;0;5;6,34;0;favorable aux tireurs de loin;Hot Tubs;Braquage;en service;réussie en simulation
-1273;équipes, 21 x 33;9,7;8;0;0;0,0;16,9;0;7;5,58;0;mixte;Jedna;Braquage;en service;réussie en simulation
+1273;équipes, 21 x 33;9,7;8;0;0;0,0;16,9;0;7;5,58;0;mixte;Jedna;Braquage;en service;vérifiée sur une vraie vidéo
 1274;équipes, 21 x 33;7,2;18;0;0;0,0;15,9;0;5;6,13;0;favorable aux tireurs de loin;Bottom Two;Razzia de gemmes;en service;réussie en simulation
 1275;équipes, 21 x 33;11,3;0;0;0;0,0;16,2;0;7;5,15;0;surtout de près;Let Me Dance;Razzia de gemmes;en service;réussie en simulation
 1276;équipes, 21 x 33;9,8;0;0;0;5,2;20,8;0;5;5,9;0;mixte;Jungle Top;Hors-jeu;en service;réussie en simulation

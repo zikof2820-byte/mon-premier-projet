@@ -56,7 +56,9 @@ def bilan(analyse):
         lignes.append(f"Brawlers restants : {restants[0]} au début, {restants[-1]} à la fin")
     lignes.append(f"Ennemis vus plus d'une demi-seconde : {len(ennemis)}" + (" (un même ennemi compte à chaque apparition)" if equipe else "")
                   + "".join(f"\n  - {minute(temps[u['vus'][0]['image']])} : {u['brawler'] or 'Brawler inconnu'}" for u in ennemis))
-    if equipe:
+    if equipe and not any(e.get("equipes") for e in analyse["etat"]):
+        lignes.insert(1, "Mode à deux équipes où l'on revient en jeu : le score n'est pas encore lu")
+    elif equipe:
         faits = deroule(analyse)
         compte = lambda quoi, camp: sum(f["quoi"] == quoi and f["camp"] == camp for f in faits)
         lignes.insert(1, f"Mode 3 contre 3 : manches {compte('manche', 'nous')} pour vous, {compte('manche', 'eux')} pour eux ; "

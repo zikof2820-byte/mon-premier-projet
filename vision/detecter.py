@@ -41,6 +41,9 @@ def _moyenne(aire, x, y, l, h):
     return (aire[y1, x1] - aire[y0, x1] - aire[y1, x0] + aire[y0, x0]) / (l * h)
 
 
+VERT, NOIR, CONTRASTE = 72, 130, .7      # à deux équipes seulement ; réglés sur les vidéos h et i
+
+
 def masques(image, equipe=False):
     t, s, v = cv2.split(cv2.cvtColor(image, cv2.COLOR_BGR2HSV))
     f = np.uint8
@@ -51,7 +54,7 @@ def masques(image, equipe=False):
         # ma barre : verte, puis elle clignote en jaune quand je suis blessé
         mienne=(((t >= 14) & (t <= 66) & (s >= 105) & (v >= 165))
                 | ((t >= 25) & (t <= 66) & (s >= 60) & (v >= 210))).astype(f),
-        vert=((t >= 44) & (t <= 66) & (s >= 105) & (v >= 165)).astype(f),
+        vert=((t >= 44) & (t <= (VERT if equipe else 66)) & (s >= 105) & (v >= 165)).astype(f),
         # alliés en 3 contre 3 : barre bleu clair, nom bleu clair
         bleue=(((t >= 85) & (t <= 104) & (s >= 95) & (v >= 170))
                | ((t >= 80) & (t <= 105) & (s >= 40) & (v >= 215))).astype(f),
@@ -59,7 +62,10 @@ def masques(image, equipe=False):
         sombre=(v <= 105).astype(f),
         rose=(((t <= 10) | (t >= 145)) & (s >= 35) & (s <= 150) & (v >= 150)).astype(f),
     )
-    if equipe:          # sous un bouclier, les barres sont presque blanches
+    if equipe:
+        # le contour noir des chiffres devient gris dans une vidéo claire et compressée : il reste bien plus sombre qu'autour
+        m["sombre"] |= ((v <= NOIR) & (v < CONTRASTE * cv2.blur(v, (15, 15)))).astype(f)
+        # sous un bouclier, les barres sont presque blanches
         m["mienne"] |= ((t >= 25) & (t <= 66) & (s >= 35) & (v >= 215)).astype(f)
         # portraits et manches, en haut : ni unités, ni noms
         for x0, x1 in ((0, 256), (585, 695), (1024, 1280)):

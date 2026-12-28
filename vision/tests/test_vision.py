@@ -7,8 +7,10 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import analyser
 import cartes
 import catalogue
+import extraire
 import interface
 import machine
 import rapport
@@ -486,3 +488,29 @@ def test_une_nouvelle_manche_recommence_la_carte():
     e = lambda n, m: dict(points=50, equipes=dict(nous=[True] * n + [False] * (3 - n), eux=[True] * m + [False] * (3 - m)))
     etat = [e(3, 3)] * 4 + [e(2, 1)] * 3 + [e(2, 0)] * 3 + [e(3, 3)] * 5
     assert terrain.scenes(etat) == [(0, 10), (10, 15)]
+
+
+def test_bande_du_jeu_sans_la_legende():
+    """Une légende au-dessus du jeu, dans une vidéo verticale, n'agrandit pas le cadre."""
+    vue = np.zeros((1024, 576, 3), np.uint8)
+    vue[327:344], vue[378:646], vue[769:779] = 200, 90, 200
+    assert extraire._bandes_noires([vue], 1) == (378, 646)
+    vue[500:503] = 0        # un trait sombre dans le jeu ne le coupe pas en deux
+    assert extraire._bandes_noires([vue], 1) == (378, 646)
+
+
+def test_bandeau_des_deux_equipes():
+    vue = np.full((592, 1280, 3), 60, np.uint8)
+    assert interface.bandeau_fixe([vue] * 4, (0, 1280)) is None
+    cv2.rectangle(vue, (10, 10), (110, 45), (200, 60, 10), -1)
+    cv2.rectangle(vue, (1170, 10), (1270, 45), (30, 10, 190), -1)
+    bandeau = interface.bandeau_fixe([vue] * 4, (0, 1280))
+    assert interface.bandeau_visible(vue, bandeau) == 2
+    vue[:, 1100:] = 60
+    assert interface.bandeau_visible(vue, bandeau) == 1
+
+
+def test_bornes_de_la_partie():
+    """Le coffre presque cassé ne finit pas la partie ; un écran bleu plus tard ne la rallonge pas."""
+    assert analyser.bornes([(0, 0), (1, 1), (2, 2), (3, 1), (4, 2), (5, 0), (6, 1), (7, 0), (8, 0), (9, 1)]) == (2, 6)
+    assert analyser.bornes([(0, 0), (1, 1)]) == (0, None)

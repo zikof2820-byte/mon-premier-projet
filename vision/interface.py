@@ -295,6 +295,27 @@ def equipes(image):
     return dict(nous=[debout(x) for x in NOTRES], eux=[debout(x) for x in LEURS], manches=[gagnant(x) for x in MANCHES])
 
 
+def _couleurs_du_haut(image):
+    h, s, _ = cv2.split(cv2.cvtColor(image[:60], cv2.COLOR_BGR2HSV))
+    return (h >= 92) & (h <= 122) & (s >= 110), ((h >= 165) | (h <= 6)) & (s >= 150)
+
+
+def bandeau_fixe(vues, zone):
+    """Dans tous les modes à deux équipes, le score est bleu en haut à gauche et rouge en haut à droite, sans bouger.
+
+    Rend les pixels (bleus, rouges) qui restent en place d'une vue à l'autre, ou None (Survivant)."""
+    if not len(vues):
+        return None
+    bleu, rouge = (np.mean(c, axis=0) >= .75 for c in zip(*map(_couleurs_du_haut, vues)))
+    bleu[:, zone[0] + 300:], rouge[:, :zone[1] - 300] = False, False
+    return (bleu, rouge) if min(bleu.sum(), rouge.sum()) >= 400 else None
+
+
+def bandeau_visible(image, bandeau):
+    """Combien des deux côtés du bandeau sont affichés : 0, 1 ou 2. En Braquage, la barre d'un coffre presque cassé disparaît."""
+    return sum(bool(c[ou].mean() > .5) for c, ou in zip(_couleurs_du_haut(image), bandeau))
+
+
 def spectateur(image):
     """Le bouton « Regarder : » n'apparaît qu'une fois éliminé : la caméra suit alors quelqu'un d'autre."""
     return _part(cv2.cvtColor(image[528:572, 1024:1232], cv2.COLOR_BGR2HSV), (104, 170, 215), (114, 255, 255)) > .5

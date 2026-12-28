@@ -43,9 +43,9 @@ def _lire_lot(lot):
     gris = [None if i is None else cv2.cvtColor(i, cv2.COLOR_BGR2GRAY) for _, _, i in lot]
     out = []
     for avant, g, (_, _, i) in zip(gris, gris[1:], lot[1:]):
-        elimine = _equipe and interface.spectateur(i)
-        out.append((detecter(i, _zone, equipe=_equipe, joueur=not elimine), None if elimine else interface.super_pret(i),
-                    (None, 0) if avant is None else camera.deplacement(avant, g), interface.equipes(i) if _equipe else None, elimine))
+        elimine = _equipe == "manches" and interface.spectateur(i)      # ailleurs, on revient en jeu
+        out.append((detecter(i, _zone, equipe=bool(_equipe), joueur=not elimine), None if elimine else interface.super_pret(i),
+                    (None, 0) if avant is None else camera.deplacement(avant, g), interface.equipes(i) if _equipe == "manches" else None, elimine))
     return out
 
 
@@ -69,11 +69,23 @@ def debut_de_partie(chemin, cadence, zone, cherche=60):
     return 0
 
 
-def bornes_equipe(chemin, cadence):
-    """Début et fin de la partie en 3 contre 3 : tant que les portraits sont affichés."""
+def bornes_equipe(chemin, cadence, en_jeu):
+    """Début et fin de la partie : tant que le bandeau des deux équipes est affiché."""
     total = int(cv2.VideoCapture(str(chemin)).get(cv2.CAP_PROP_FRAME_COUNT))
-    vus = [t for _, t, i in images(chemin, voulues=set(range(0, total, round(cadence / 2)))) if interface.equipes(i)]
-    return (vus[0], vus[-1]) if vus else (0, None)
+    return bornes([(t, en_jeu(i)) for _, t, i in images(chemin, voulues=set(range(0, total, round(cadence / 2))))])
+
+
+def bornes(vus):
+    """`vus` : (seconde, côtés affichés). De la première à la dernière image où les deux côtés sont là,
+    puis tant qu'il en reste au moins un, à deux secondes près : le bandeau clignote pendant un compte à rebours."""
+    surs = [k for k, (_, n) in enumerate(vus) if n == 2]
+    if not surs:
+        return 0, None
+    fin = surs[-1]
+    for k in range(fin + 1, len(vus)):
+        if vus[k][1] and vus[k][0] - vus[fin][0] <= 2.5:
+            fin = k
+    return vus[surs[0]][0], vus[fin][0]
 
 
 def suivre_video(chemin, debut=None, fin=None, pas=None):
@@ -84,9 +96,11 @@ def suivre_video(chemin, debut=None, fin=None, pas=None):
     pas = pas or max(1, round(cadence / 30))     # 30 images par seconde suffisent
     vues = apercus(chemin, debut, fin)
     zone = zone_de_jeu(vues)
-    equipe = sum(interface.equipes(v) is not None for v in vues) >= 4      # 3 contre 3 : portraits en haut
+    portraits = sum(interface.equipes(v) is not None for v in vues) >= 4      # modes où l'on ne revient pas en jeu
+    bandeau = None if portraits else interface.bandeau_fixe(vues, zone)
+    equipe = "manches" if portraits else "score" if bandeau else ""
     if equipe and (debut is None or fin is None):
-        a, b = bornes_equipe(chemin, cadence)
+        a, b = bornes_equipe(chemin, cadence, (lambda i: 2 if interface.equipes(i) else 0) if portraits else lambda i: interface.bandeau_visible(i, bandeau))
         debut, fin = a if debut is None else debut, b if fin is None else fin
     elif debut is None:
         debut = debut_de_partie(chemin, cadence, zone)
@@ -94,7 +108,7 @@ def suivre_video(chemin, debut=None, fin=None, pas=None):
     vues = [] if equipe else [i for _, _, i in images(chemin, voulues=set(range(0, round((debut or 8) * cadence), 20)))]
     table = [] if equipe else interface.joueurs(vues)      # en 3 contre 3, cet écran ne nomme pas les Brawlers
     utiles = lambda pas: ((n, t, i) for n, t, i in images(chemin, pas) if t >= (debut or 0) and t <= (fin or 1e9))
-    suivi, etat, compteur = Suivi(zone, cadence / pas, equipe), {}, None
+    suivi, etat, compteur = Suivi(zone, cadence / pas, bool(equipe)), {}, None
     n_equipe = machine.equipiers()
     with multiprocessing.get_context("spawn").Pool(n_equipe, _preparer, (zone, equipe)) as lecteurs:
         for lot, reponses in tirs.en_avance(lecteurs, _lire_lot, par_lots(utiles(pas), 12), n_equipe + 1):
@@ -104,7 +118,7 @@ def suivre_video(chemin, debut=None, fin=None, pas=None):
                     compteur = interface.restants(image, zone[0]) or compteur
                 etat[suivi.n] = dict(image=n, t=round(t, 3), restants=compteur, super=pret,
                                      camera=[round(float(v), 3) for v in suivi.camera.pos], points=suivi.camera.points)
-                if equipe:
+                if portraits:
                     etat[suivi.n] |= dict(equipes=camps, elimine=bool(elimine))
     return dict(mode="3 contre 3" if equipe else "survivant", table=table, pistes=suivi.pistes_sures(), etat=etat, zone=zone, cadence=cadence, pas=pas,
                 duree=time.time() - t0)

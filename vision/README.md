@@ -66,8 +66,11 @@ Réglé sur les parties d, f et g (une même carte). Résultats sur de vraies vi
 | c | Rockwall Brawl | oui | pas servie aux réglages de la reconnaissance |
 | e | n° 1390, sans nom connu | oui | **à l'aveugle, lancée une seule fois** |
 | d, f, g | n° 1390, sans nom connu | oui | réglages |
+| h, Brawl Ball | Goalkeeper's Dream | oui | **à l'aveugle, code gelé** |
+| j, Braquage | Jedna | oui | **à l'aveugle, code gelé** |
+| i, Razzia de gemmes | aucune, puis Open Space | oui, après correction | à l'aveugle : échec, l'image était mal recadrée. La reconnaissance elle-même n'a pas été retouchée |
 
-- Cinq cartes différentes, deux modes : Survivant et Hors-jeu. **Aucune vraie vidéo n'a encore été essayée dans les autres modes.**
+- Huit cartes différentes, cinq modes : Survivant, Hors-jeu, Brawl Ball, Razzia de gemmes et Braquage. **Aucune vraie vidéo n'a encore été essayée en Prime, Zone réservée, Brawl Hockey ni dans les autres modes.**
 - Quand on retire la bonne carte du catalogue, le système répond « inconnue » 5 fois sur 5 (a, c, d, f, g).
 - En simulation sur les 1155 plans : bonne carte en tête 1155 fois, avec assez d'écart 1038 fois. Les 117 autres sont listées dans `CARTES.md`.
 - Des variantes d'une même carte ne diffèrent parfois que de quelques cases : elles sont signalées, le choix entre elles n'est pas garanti.
@@ -125,6 +128,24 @@ Le système suit maintenant les alliés, lit les portraits du haut (qui est éli
 
 Trois annotations de points de vie ont été revues après agrandissement (deux corrigées, une écartée). Les tirs en 3 contre 3 ne sont pas mesurés, et beaucoup de fausses détections restent.
 
+## Brawl Ball, Razzia de gemmes et Braquage
+
+Dans ces modes on revient en jeu, et il n'y a pas de portraits en haut de l'écran. Ils sont reconnus au score, bleu en haut à gauche et rouge en haut à droite. Trois vidéos TikTok, 29 images annotées à l'œil :
+
+| | h, Brawl Ball | i, Razzia de gemmes | j, Braquage |
+|---|---|---|---|
+| Hauteur du jeu dans la vidéo | 431 pixels | 268 pixels | 535 pixels |
+| Joueur, à l'aveugle puis corrigé | 7 puis 7 sur 9 | 0 puis 8 sur 9 | 6 puis 7 sur 8 |
+| Alliés | 0 puis 16 sur 17 | 0 puis 9 sur 16 | 0 puis 13 sur 13 |
+| Ennemis | 1 puis 10 sur 18 | 0 puis 8 sur 12 | 11 puis 12 sur 12 |
+| Points de vie | 5 puis 22 sur 39 | 0 puis 4 sur 25 | 16 puis 29 sur 32 |
+| Unités inventées | 1 puis 1 | 3 puis 5 | 4 puis 7 |
+
+- Les seuils ont été réglés sur h et i. j n'a pas servi à les choisir, mais ses résultats ont été vus en chemin : **les chiffres « corrigés » ne sont pas des mesures à l'aveugle.**
+- La netteté compte plus que le mode : une vidéo verticale où le jeu n'occupe qu'une bande rend les points de vie illisibles.
+- Le score, les gemmes, l'état des coffres et le ballon ne sont pas encore lus. Un coffre-fort peut être pris pour une unité.
+- Les tirs n'ont pas été mesurés dans ces modes.
+
 ## Autres vidéos
 
 Trois vidéos publiées par d'autres joueurs, gardées hors de GitHub, ont servi à vérifier que cela marche ailleurs :
@@ -155,7 +176,7 @@ Mesuré sur un serveur à 4 cœurs, pour 46 secondes de partie :
 
 ## Limites
 
-- Huit vidéos lues, peu d'images annotées. Rien ne prouve encore que cela marche sur toutes les cartes et tous les modes.
+- Onze vidéos lues, peu d'images annotées. Rien ne prouve encore que cela marche sur toutes les cartes et tous les modes.
 - La place du bouton du Super et la perspective sont mesurées sur la première vidéo.
 - Barre du joueur bleue : non gérée.
 - Quand un ennemi est collé au joueur, un nombre peut cacher l'autre et la vie être mal lue un instant.

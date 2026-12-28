@@ -17,7 +17,8 @@ ICI = Path(__file__).parent
 FORMATS = {(21, 33): "équipes, 21 x 33", (60, 60): "Survivant, 60 x 60", (27, 39): "grande équipe, 27 x 39",
            (17, 33): "étroite, 17 x 33", (100, 100): "géante, 100 x 100"}
 VERIFIEES = {101, 102, 198, 199, 849, 487, 1390, 13, 188, 752, 34, 189, 751, 817, 944, 945, 946, 1194, 1239,
-             947, 1195, 1250, 15, 789, 36, 937, 948, 949, 1307, 1308, 1309}    # cinq cartes et leurs variantes
+             947, 1195, 1250, 15, 789, 36, 937, 948, 949, 1307, 1308, 1309,    # cinq cartes et leurs variantes
+             712, 739, 499, 709, 1273}    # Goalkeeper's Dream, Open Space, Jedna
 LOIN = {2: "surtout de près", 1: "mixte", 0: "favorable aux tireurs de loin"}
 
 
