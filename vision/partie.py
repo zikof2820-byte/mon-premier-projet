@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import machine
+from terrain import case_de, scene_de, terrain_en
 
 ICI = Path(__file__).parent
 
@@ -39,7 +40,22 @@ def bilan(analyse):
     coups = analyse["coups"]
     lignes.append(f"Coups reçus : {len(coups)}, soit {sum(c['perte'] for c in coups)} points de vie"
                   + "".join(f"\n  - {minute(temps[c['image']])} : -{c['perte']}" + (" (tir vu arriver)" if c["tir"] is not None else "") for c in coups))
+    lignes += decor(analyse, moi)
     return "\n".join(lignes)
+
+
+def decor(analyse, moi):
+    """Le terrain lu, et le temps passé dans les buissons."""
+    scenes = analyse.get("terrain") or []
+    carte = max(scenes, key=lambda s: s["fin"] - s["debut"], default=dict(lignes=[]))    # pas l'écran de fin
+    compte = {c: sum(l.count(c) for l in carte["lignes"]) for c in ".#~b"}
+    if not sum(compte.values()):
+        return ["Terrain : pas lu"]
+    ou = [terrain_en(s, *case_de(s, m["x"], m["y"], m["image"]))
+          for m in moi["vus"] for s in [scene_de(scenes, m["image"])] if s]
+    lues = [c for c in ou if c != "?"]
+    return [f"Terrain lu : {sum(compte.values())} cases, dont {compte['#']} de mur, {compte['~']} d'eau et {compte['b']} de buisson"
+            + (f"\nTemps passé dans un buisson : environ {100 * lues.count('b') / len(lues):.0f} %" if lues else "")]
 
 
 if __name__ == "__main__":

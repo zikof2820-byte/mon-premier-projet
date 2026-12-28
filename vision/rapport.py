@@ -14,9 +14,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from extraire import images
+from terrain import case_de, place_de, scene_de, terrain_en
 
 ICI = Path(__file__).parent
 COULEUR = dict(moi=(90, 230, 90), ennemi=(80, 80, 255), caisse=(60, 170, 255))    # bleu, vert, rouge
+SOL = {".": (52, 57, 68), "#": (150, 120, 88), "~": (48, 104, 190), "b": (52, 122, 66)}    # rouge, vert, bleu
 PANNEAU, CASE = 380, 17                 # largeur du panneau, pixels par case sur la carte
 
 
@@ -59,6 +61,17 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
     ecran = lambda x, y: (x0 + l / 2 + (x - centre[0]) * CASE, y0 + g / 2 + (y - centre[1]) * CASE)
     dedans = lambda p: x0 + 6 < p[0] < x0 + l - 6 and y0 + 6 < p[1] < y0 + g - 6
     rvb = lambda t: COULEUR[t][::-1]
+    scene = scene_de(analyse.get("terrain", ()), n)
+    if scene:
+        i0, j0 = case_de(scene, *centre, n)
+        for j in range(j0 - 8, j0 + 9):
+            for i in range(i0 - 12, i0 + 13):
+                lettre = terrain_en(scene, i, j)
+                if lettre != "?":
+                    a, b = ecran(*place_de(scene, i, j, n))
+                    bout = [max(x0, a - CASE / 2), max(y0, b - CASE / 2), min(x0 + l, a + CASE / 2), min(y0 + g, b + CASE / 2)]
+                    if bout[0] < bout[2] and bout[1] < bout[3]:
+                        d.rectangle(bout, fill=SOL[lettre])
     for t in tirs:
         pts = [p for p in (ecran(q[3], q[4]) for q in t["trajet"] if q[0] <= n) if dedans(p)]
         if len(pts) > 1:

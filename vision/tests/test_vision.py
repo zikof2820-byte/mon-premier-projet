@@ -10,11 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 import interface
 import machine
 import rapport
+import terrain
 from detecter import detecter, largeur_barre
 from extraire import normaliser, redresser, zone_de_jeu
-from partie import bilan
+from partie import bilan, decor
 import tirs
-from mesurer import comparer, comparer_coups, comparer_tirs, intervalle
+from mesurer import comparer, comparer_coups, comparer_terrain, comparer_tirs, intervalle
 from rapport import masquer_pseudos
 from suivre import Camera, combler, lisser_cubes, lisser_vie, vers_ecran, vers_sol
 from tirs import attaques_du_joueur, coups_recus, droit, relier, taches
@@ -294,3 +295,91 @@ def test_un_nombre_a_moitie_cache_n_est_pas_un_enorme_coup():
     vies = [5000] * 20 + [4000] * 10 + [2500] * 20
     vus = [dict(image=2 * n, vie=v, part=None) for n, v in enumerate(vies)]
     assert [c["perte"] for c in tirs.coups_recus(dict(cadence=60, unites=[dict(type="moi", vus=vus)]))] == [1000, 1500]
+
+
+# --- murs, eau, buissons -------------------------------------------------------------------------
+
+SOL, MUR, FACE, EAU = (120, 180, 210), (90, 70, 150), (45, 30, 70), (220, 150, 40)
+
+
+def decor_vu(plan, camera, ici):
+    """Ce que verrait la caméra d'un décor dessiné : un mur de 3 cases, une mare de 4 cases, autour de la case `ici`."""
+    (x0, y0), n = plan.fenetre(camera)
+    p = np.zeros((n[1] * terrain.PX, n[0] * terrain.PX, 3), np.uint8)
+    p[:] = SOL
+    def bloc(a, b, c, d, couleur):
+        k = lambda v: max(0, round(v * terrain.PX))
+        p[k(b + ici[1] - y0):k(d + ici[1] - y0), k(a + ici[0] - x0):k(c + ici[0] - x0)] = couleur
+    bloc(2, 1, 5, 2, MUR); bloc(2, 2, 5, 2.72, FACE); bloc(-4, 1.72, 0, 3.72, EAU)
+    coins = np.array([[0, 0], [n[0], 0], [0, n[1]], [n[0], n[1]]], np.float32)
+    m = cv2.getPerspectiveTransform(coins * terrain.PX, plan.ecran(coins + [x0, y0], camera).astype(np.float32))
+    return cv2.warpPerspective(p, m, (1280, 592))
+
+
+def test_la_carte_se_recolle_malgre_la_camera_qui_bouge():
+    plan = terrain.Plan((114, 1167), terrain.CASE)
+    positions = np.array([[.31 * k, .17 * k] for k in range(12)])
+    carte = terrain.Carte(plan, positions)
+    ici = plan.cases((plan.bas + plan.haut) / 2).round().astype(int)
+    for p in positions:
+        carte.ajouter(decor_vu(plan, p, ici), p)
+    vue = carte.vue()
+    def en(x, y):
+        j, i = (int((v - o) * terrain.PX) for v, o in ((y + ici[1], carte.origine[1]), (x + ici[0], carte.origine[0])))
+        return vue[j, i].astype(int)
+    for x, y, attendu in ((3.5, 1.5, MUR), (3.5, 2.3, FACE), (-2, 2.7, EAU), (1, 5, SOL)):
+        assert np.abs(en(x, y) - attendu).max() < 25, (x, y, en(x, y))
+
+
+def test_une_coupure_dans_la_video_recommence_la_carte():
+    etat = [dict(image=n, points=0 if n == 20 else 100, camera=[0, 0]) for n in range(40)]
+    assert len(terrain.scenes(etat)) == 2
+
+
+def test_les_cases_semblables_votent_pour_la_case_hesitante():
+    p = np.array([[.02, .94, .02, .02]] * 6 + [[.02, .45, .51, .02]] + [[.94, .02, .02, .02]] * 6)
+    vus = np.array([[10., 0]] * 7 + [[200., 50]] * 6)
+    assert terrain.voter(p, vus, voisines=5).argmax(axis=1).tolist() == [1] * 7 + [0] * 6
+
+
+def scene_lue():
+    return dict(debut=0, fin=100, origine=[-3, 2], case=[.987, .982], phase=[.4, .1], derive=[[0, 0, 0], [50, .1, -.05]],
+                lignes=["..#", "~b?"])
+
+
+def test_une_case_et_sa_place_sont_inverses():
+    s = scene_lue()
+    for image in (10, 70):
+        assert terrain.case_de(s, *terrain.place_de(s, 2, 1, image), image) == (2, 1)
+
+
+def test_une_case_jamais_vue_reste_inconnue():
+    s = scene_lue()
+    assert [terrain.terrain_en(s, *c) for c in ((2, 0), (2, 1), (9, 9), (-1, 0))] == ["#", "?", "?", "?"]
+
+
+def test_le_bilan_donne_le_temps_passe_dans_un_buisson():
+    s = scene_lue()
+    x, y = terrain.place_de(s, 1, 1, 0)
+    a, b = terrain.place_de(s, 0, 0, 0)
+    moi = dict(vus=[dict(x=x, y=y, image=0)] + [dict(x=a, y=b, image=1)] * 3)
+    assert "5 cases, dont 1 de mur, 1 d'eau et 1 de buisson" in decor(dict(terrain=[s]), moi)[0]
+    assert "environ 25 %" in decor(dict(terrain=[s]), moi)[0]
+    assert decor({}, moi) == ["Terrain : pas lu"]
+
+
+def test_la_mesure_du_terrain_compte_les_confusions_et_ignore_le_doute():
+    verite = dict(scenes=[dict(debut=0, fin=100, origine=[-3, 2], lignes=[".##", "~??"])])
+    m = comparer_terrain([scene_lue()], verite)
+    assert m.tolist() == [[1, 0, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0]]
+
+
+def test_le_lecteur_de_terrain_reconnait_un_decor_dessine():
+    """Un décor aux couleurs quelconques : le modèle livré doit distinguer sol, mur et eau."""
+    n = terrain.FIN
+    p = np.zeros((20 * n, 20 * n, 3), np.uint8)
+    p[:] = SOL
+    p[8 * n:10 * n, 4 * n:9 * n], p[10 * n:int(10.72 * n), 4 * n:9 * n] = MUR, FACE
+    p[int(4.72 * n):int(8.72 * n), 12 * n:17 * n] = EAU
+    lu = terrain.reconnaitre(p, np.ones(p.shape[:2], bool)).argmax(axis=0)
+    assert (lu[8:10, 4:9] == 1).mean() > .8 and (lu[14:19] == 0).mean() > .9 and (lu[5:8, 13:16] == 2).mean() > .8

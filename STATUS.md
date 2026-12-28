@@ -38,7 +38,9 @@ Au 27 décembre 2026.
 | Vision : tirs ennemis en vol | En développement | 4 sur 6, aucun faux, sur les passages de réglage ; 0 sur 1 à l'aveugle : encore insuffisant pour esquiver |
 | Vision : coups reçus | Testée | 8 sur 8 à l'aveugle, aucun inventé, sur une seule vidéo |
 | Vision : adaptation au PC Windows modeste | En développement | Marche sous Windows chez GitHub, 2 fois plus rapide ; pas encore essayée sur le PC visé |
-| Vision : murs, eau, buissons | Non commencée | |
+| Vision : sol et buissons | Testée | À l'aveugle sur deux décors nouveaux : sol 1739 sur 1743, buissons 347 sur 351 |
+| Vision : murs et eau | En développement | À l'aveugle : murs 142 sur 252, eau 82 sur 125. Petits obstacles presque jamais vus (4 sur 93) |
+| Vision : murs détruits pendant la partie | Non commencée | Un essai retiré : 11 alertes, toutes fausses |
 | Cerveau branché sur la vision | Non commencée | La V2 perd son avantage avec une vue imparfaite ; une V3 devra apprendre avec ces défauts |
 | Niveau professionnel | Non démontré | Il faudrait affronter de bons joueurs humains |
 

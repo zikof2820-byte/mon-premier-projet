@@ -12,6 +12,7 @@ import cv2
 
 import interface
 import machine
+import terrain
 import tirs
 from detecter import detecter
 from extraire import apercus, images, zone_de_jeu
@@ -117,6 +118,7 @@ def analyser(chemin, debut=None, fin=None, pas=None):
     r = resumer(suivre_video(chemin, debut, fin, pas))
     r["tirs"], r["attaques"] = tirs.trouver(chemin, r), tirs.attaques_du_joueur(r)
     r["coups"] = tirs.coups_recus(r, r["tirs"])
+    r["terrain"] = terrain.lire(chemin, r)
     r["secondes_de_calcul"] = round(time.time() - t0, 1)
     return r
 

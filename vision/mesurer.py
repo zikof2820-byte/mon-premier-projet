@@ -107,6 +107,30 @@ def comparer_coups(coups, verite, tolerance=20):
     return sum(proche(n, images) for n in verite), len(verite), [n for n in images if not proche(n, verite)]
 
 
+def comparer_terrain(terrain, verite):
+    """Tableau 4 x 4 : en ligne la vraie nature de la case (sol, mur, eau, buisson), en colonne celle lue."""
+    m = np.zeros((4, 4), int)
+    for v in verite["scenes"]:
+        s = max(terrain, key=lambda s: min(s["fin"], v["fin"]) - max(s["debut"], v["debut"]), default=None)
+        if s is None or min(s["fin"], v["fin"]) <= max(s["debut"], v["debut"]):
+            continue
+        dx, dy = v["origine"][0] - s["origine"][0], v["origine"][1] - s["origine"][1]
+        for j, ligne in enumerate(v["lignes"]):
+            for i, vrai in enumerate(ligne):
+                if vrai != "?" and 0 <= j + dy < len(s["lignes"]) and 0 <= i + dx < len(s["lignes"][0]):
+                    lu = s["lignes"][j + dy][i + dx]
+                    if lu != "?":
+                        m[".#~b".index(vrai), ".#~b".index(lu)] += 1
+    return m
+
+
+def afficher_terrain(m):
+    for k, nom in enumerate(("sol", "mur", "eau", "buisson")):
+        if m[k].sum():
+            print(f"  {nom:8} {m[k, k]:4}/{m[k].sum():<4} {100 * m[k, k] / m[k].sum():5.1f} %   lu à tort ailleurs : {m[:, k].sum() - m[k, k]}")
+    print(f"  total    {np.trace(m):4}/{m.sum():<4} {100 * np.trace(m) / max(1, m.sum()):5.1f} %")
+
+
 def intervalle(k, n):
     """Intervalle de Wilson à 95 % : avec peu d'images, un score parfait ne prouve pas 100 %."""
     if not n:
@@ -143,3 +167,6 @@ if __name__ == "__main__":
     if "tirs" in analyse:
         print("\n== tirs")
         afficher_tirs(comparer_tirs(analyse["tirs"], analyse["attaques"], json.loads((ICI / "verite/partie-1-tirs.json").read_text(encoding="utf-8"))))
+    if "terrain" in analyse:
+        print("\n== terrain")
+        afficher_terrain(comparer_terrain(analyse["terrain"], json.loads((ICI / "verite/partie-1-terrain.json").read_text(encoding="utf-8"))))
