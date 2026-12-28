@@ -9,12 +9,17 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import cartes
 from extraire import images
 from suivre import vers_ecran, vers_sol
 
 CASE = (.987, .982)                       # taille habituelle d'une case dans l'unité du suivi, affinée ensuite
 PX = 24                                   # pixels par case une fois à plat
 BOUTONS = ((0, 0, 420, 145), (1040, 120, 1167, 190), (1075, 190, 1167, 270), (0, 370, 335, 592), (780, 370, 1167, 592))
+
+# en 3 contre 3 : portraits, manches, annonces d'élimination, bulle, sticks et boutons
+BOUTONS_EQUIPE = ((0, 0, 275, 52), (575, 0, 705, 52), (1005, 0, 1280, 52), (0, 90, 250, 175), (1020, 60, 1280, 180), (1070, 185, 1185, 290),
+                  (0, 370, 335, 592), (770, 390, 1190, 592), (1010, 290, 1190, 390))
 
 
 class Plan:
@@ -23,13 +28,13 @@ class Plan:
     `case` : taille d'une case dans l'unité du suivi ; `phase` : où commence la case (0, 0).
     """
 
-    def __init__(self, zone, case=(1., 1.), phase=(0., 0.)):
-        self.zone, self.case, self.phase = zone, np.array(case, float), np.array(phase, float)
+    def __init__(self, zone, case=(1., 1.), phase=(0., 0.), boutons=BOUTONS):
+        self.boutons, self.zone, self.case, self.phase = boutons, zone, np.array(case, float), np.array(phase, float)
         x, y = vers_sol(np.array([zone[0], zone[1], zone[0], zone[1]]), np.array([0, 0, 592, 592]))
         self.bas, self.haut = np.array([x.min(), y.min()]), np.array([x.max(), y.max()])
         self.utile = np.zeros((592, 1280), np.uint8)
         self.utile[4:588, zone[0] + 10:zone[1] - 12] = 1
-        for x0, y0, x1, y1 in BOUTONS:
+        for x0, y0, x1, y1 in boutons:
             self.utile[y0:y1, x0:x1] = 0
 
     def cases(self, p):
@@ -57,10 +62,15 @@ class Plan:
 
 
 def scenes(etat, minimum=8):
-    """Une coupure dans la vidéo fait perdre la caméra : la carte repart alors de zéro."""
-    out, debut = [], 0
+    """Une coupure dans la vidéo fait perdre la caméra : la carte repart alors de zéro. Une nouvelle manche aussi."""
+    out, debut, finie = [], 0, False
     for i, e in enumerate(etat):
-        if e["points"] < minimum and i:
+        camps, reprise = e.get("equipes"), False
+        if camps:
+            debout = sum(camps["nous"]), sum(camps["eux"])
+            reprise = finie and debout == (3, 3)
+            finie = not reprise and (finie or 0 in debout)
+        if (e["points"] < minimum or reprise) and i:
             out.append((debut, i))
             debut = i
     out.append((debut, len(etat)))
@@ -260,8 +270,9 @@ def lire_scene(suite, plan, positions):
         petit, vu = g.regarder(vue, entiere.poids)
         p, ok = reconnaitre(petit, vu), visibles(vu)
         essais.append((float(np.log(p.max(axis=0)[ok]).mean()) if ok.any() else -9., g, p, ok, petit))
-    note, g, p, ok, petit = max(essais, key=lambda e: e[0])
-    return dict(grille=g, p=p, ok=ok, petit=petit, derive=derive, note=note)
+    essais.sort(key=lambda e: -e[0])
+    lectures = [dict(grille=g, p=p, ok=ok, petit=petit, derive=derive, note=note) for note, g, p, ok, petit in essais if ok.any()]
+    return dict(lectures[0], autres=lectures[1:]) if lectures else None
 
 
 def aspect(petit, forme):
@@ -351,8 +362,16 @@ def scenes_brutes(chemin, analyse, par_seconde=6):
     parts = [ns for ns in parts if len(ns) >= 5 * pas]
     if not parts:                             # décor sans repère, ou plans trop courts
         return
-    ou = {n: k for k, ns in enumerate(parts) for n in ns[1::pas]}
-    plan = Plan(analyse["zone"], CASE)
+    # une fois éliminé, l'image est bleutée ; une équipe à zéro, c'est le message de fin de manche
+    sombre = {e["image"] for e in etat if e.get("elimine") or ("equipes" in e and not (e["equipes"] and any(e["equipes"]["nous"]) and any(e["equipes"]["eux"])))}
+    vide = [e["image"] for e in etat if e["image"] in sombre and not e.get("elimine")]
+    if vide:                                  # le message arrive un peu avant que les portraits soient barrés
+        n = np.array([e["image"] for e in etat])
+        k = np.searchsorted(vide, n)
+        loin = np.minimum(np.abs(n - np.array(vide)[np.minimum(k, len(vide) - 1)]), np.abs(n - np.array(vide)[np.maximum(k - 1, 0)]))
+        sombre |= set(n[loin < .8 * analyse["cadence"]].tolist())
+    ou = {n: k for k, ns in enumerate(parts) for n in ns[1::pas] if n not in sombre}
+    plan = Plan(analyse["zone"], CASE, boutons=BOUTONS_EQUIPE if analyse.get("mode") == "3 contre 3" else BOUTONS)
     suite = ((ou[n], n, i, camera[n], unites.get(n, [])) for n, _, i in images(chemin, voulues=set(ou)))
     for k, groupe in groupby(suite, key=lambda e: e[0]):
         s = lire_scene((e[1:] for e in groupe), plan, np.array([camera[n] for n in parts[k]]))
@@ -360,8 +379,51 @@ def scenes_brutes(chemin, analyse, par_seconde=6):
             yield s
 
 
+def lettres(s):
+    l = np.array(list(CLASSES))[s["p"].argmax(axis=0)]
+    l[~s["ok"]] = "?"
+    return ["".join(x) for x in l]
+
+
+def avec_carte(scene, carte, grille):
+    """La carte reconnue remplace la lecture case par case : la scène contient alors tout le plan."""
+    lignes = cartes.simplifier(carte["plan"]["lignes"])
+    detail = carte["plan"]["lignes"]
+    if carte["tourne"]:
+        lignes, detail = cartes.tourner(lignes), cartes.tourner(detail)
+    return dict(scene, origine=(grille.origine - [carte["colonne"], carte["ligne"]]).tolist(), lignes=lignes, detail=detail,
+                case=[round(float(v), 5) for v in grille.plan.case], phase=[round(float(v), 4) for v in grille.plan.phase], certitude=None,
+                carte={k: carte[k] for k in ("points", "autre", "tourne", "variantes", "avance") if k in carte} | dict(images=carte["plan"]["images"]))
+
+
 def lire(chemin, analyse):
-    return [resumer(s) for s in conclure(list(scenes_brutes(chemin, analyse)), analyse)]
+    brutes = conclure(list(scenes_brutes(chemin, analyse)), analyse)
+    lectures = {k: [(lettres(q), aspect(q["petit"], q["ok"].shape)) for q in [s] + s["autres"]] for k, s in enumerate(brutes)}
+    vues = {k: int(s["ok"].sum()) for k, s in enumerate(brutes)}
+    trouvees, plans, variantes = {}, [], set()
+    # la scène la plus vue d'abord : les autres manches et les plans courts se jouent sur la même carte
+    for k in sorted(vues, key=lambda k: -vues[k]):
+        carte = cartes.identifier(lectures[k], plans, assez=40.) if plans and vues[k] >= 60 else None
+        if carte is None and vues[k] >= cartes.RECOUVRE:
+            carte = cartes.identifier(lectures[k])
+            variantes |= set(carte["variantes"]) if carte else set()
+        if carte:
+            trouvees[k] = carte
+            plans += [carte["plan"]] if not any(carte["plan"] is p for p in plans) else []
+    famille = plans + [p for p in cartes.bibliotheque()["plans"] if variantes & set(p["images"]) and not any(p is q for q in plans)]
+    if len(plans) == 1 and len(famille) > 1:
+        choisi, avance = cartes.departager([lectures[k][c["lecture"]] for k, c in trouvees.items()], famille)
+        autres = sorted({n for p in famille if p is not choisi for n in p["images"]})
+        for k, c in trouvees.items():
+            r = cartes.reconnaitre(lectures[k][c["lecture"]][0], [choisi], lectures[k][c["lecture"]][1])[0]
+            trouvees[k] = dict(r, lecture=c["lecture"], autre=c["autre"], variantes=autres, avance=avance)
+    out = []
+    for k, s in enumerate(brutes):
+        out.append(resumer(s))
+        if k in trouvees:
+            c = trouvees[k]
+            out[-1] = avec_carte(out[-1], c, ([s] + s["autres"])[c["lecture"]]["grille"])
+    return out
 
 
 def _dans_la_grille(scene, x, y, image):

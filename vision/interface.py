@@ -264,6 +264,42 @@ def restants(image, x0=115):
     return 10 if n >= 10 and n // 10 == 1 else n if 1 <= n <= 9 else None   # jamais plus de 10 joueurs
 
 
+# --- Trois contre trois : portraits, manches, mode spectateur -----------------------
+
+NOTRES, LEURS, MANCHES = (95, 151, 208), (1078, 1134, 1191), (609, 640, 671)
+
+
+def _part(hsv, bas, haut):
+    return float((cv2.inRange(hsv, bas, haut) > 0).mean())
+
+
+def _rouge_vif(hsv):
+    return _part(hsv, (0, 190, 190), (5, 255, 255)) + _part(hsv, (172, 190, 190), (180, 255, 255))
+
+
+def equipes(image):
+    """Bandeaux du haut en 3 contre 3 : qui est encore debout, manches gagnées. None dans les autres modes."""
+    hsv = cv2.cvtColor(image[:60], cv2.COLOR_BGR2HSV)
+    marine = _part(hsv[24:38, 234:244], (105, 190, 40), (120, 255, 150))
+    bordeaux = _part(hsv[24:38, 1216:1236], (165, 170, 35), (180, 255, 130)) + _part(hsv[24:38, 1216:1236], (0, 170, 35), (6, 255, 130))
+    if marine < .6 or bordeaux < .6:
+        return None
+
+    def debout(x):
+        trait = np.array([hsv[32 + d - 2:32 + d + 3, x - d - 1:x - d + 2] for d in range(-18, 19, 3)])
+        return _rouge_vif(trait.reshape(1, -1, 3)) < .6
+
+    def gagnant(x):
+        anneau = np.concatenate([hsv[24:41, x - 9:x - 6].reshape(-1, 3), hsv[24:41, x + 7:x + 10].reshape(-1, 3)])[None]
+        return "eux" if _rouge_vif(anneau) > .3 else "nous" if _part(anneau, (92, 150, 170), (108, 255, 255)) > .3 else None
+    return dict(nous=[debout(x) for x in NOTRES], eux=[debout(x) for x in LEURS], manches=[gagnant(x) for x in MANCHES])
+
+
+def spectateur(image):
+    """Le bouton « Regarder : » n'apparaît qu'une fois éliminé : la caméra suit alors quelqu'un d'autre."""
+    return _part(cv2.cvtColor(image[528:572, 1024:1232], cv2.COLOR_BGR2HSV), (104, 170, 215), (114, 255, 255)) > .5
+
+
 # --- Écran de chargement : quel joueur joue quel Brawler ---------------------------
 
 FRANCAIS = {"BARTABA": "Barley", "EL COSTO": "El Primo"}   # vus dans la première vidéo

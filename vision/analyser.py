@@ -19,13 +19,13 @@ from extraire import apercus, images, zone_de_jeu
 from suivre import Camera, Suivi, combler, lisser_cubes, lisser_vie
 
 
-_zone = None
+_zone = _equipe = None
 
 
-def _preparer(zone):
+def _preparer(zone, equipe):
     """Un processus par coeur, chacun avec un lecteur à un seul fil : ils ne se gênent pas."""
-    global _zone
-    _zone = zone
+    global _zone, _equipe
+    _zone, _equipe = zone, equipe
     cv2.setNumThreads(1)
     import onnxruntime as ort
     ouvrir = ort.InferenceSession
@@ -41,8 +41,12 @@ def _lire_lot(lot):
     """Pour chaque image du lot sauf la première, qui ne sert que d'image d'avant."""
     camera = Camera(_zone)
     gris = [None if i is None else cv2.cvtColor(i, cv2.COLOR_BGR2GRAY) for _, _, i in lot]
-    return [(detecter(i, _zone), interface.super_pret(i), (None, 0) if avant is None else camera.deplacement(avant, g))
-            for avant, g, (_, _, i) in zip(gris, gris[1:], lot[1:])]
+    out = []
+    for avant, g, (_, _, i) in zip(gris, gris[1:], lot[1:]):
+        elimine = _equipe and interface.spectateur(i)
+        out.append((detecter(i, _zone, equipe=_equipe, joueur=not elimine), None if elimine else interface.super_pret(i),
+                    (None, 0) if avant is None else camera.deplacement(avant, g), interface.equipes(i) if _equipe else None, elimine))
+    return out
 
 
 def par_lots(suite, taille):
@@ -65,29 +69,44 @@ def debut_de_partie(chemin, cadence, zone, cherche=60):
     return 0
 
 
+def bornes_equipe(chemin, cadence):
+    """Début et fin de la partie en 3 contre 3 : tant que les portraits sont affichés."""
+    total = int(cv2.VideoCapture(str(chemin)).get(cv2.CAP_PROP_FRAME_COUNT))
+    vus = [t for _, t, i in images(chemin, voulues=set(range(0, total, round(cadence / 2)))) if interface.equipes(i)]
+    return (vus[0], vus[-1]) if vus else (0, None)
+
+
 def suivre_video(chemin, debut=None, fin=None, pas=None):
     t0 = time.time()
     video = cv2.VideoCapture(str(chemin))
     cadence = video.get(cv2.CAP_PROP_FPS) or 60
     video.release()
     pas = pas or max(1, round(cadence / 30))     # 30 images par seconde suffisent
-    zone = zone_de_jeu(apercus(chemin, debut, fin))
-    debut = debut_de_partie(chemin, cadence, zone) if debut is None else debut
+    vues = apercus(chemin, debut, fin)
+    zone = zone_de_jeu(vues)
+    equipe = sum(interface.equipes(v) is not None for v in vues) >= 4      # 3 contre 3 : portraits en haut
+    if equipe and (debut is None or fin is None):
+        a, b = bornes_equipe(chemin, cadence)
+        debut, fin = a if debut is None else debut, b if fin is None else fin
+    elif debut is None:
+        debut = debut_de_partie(chemin, cadence, zone)
     # l'écran de chargement, au tout début, dit quel joueur a quel Brawler
-    vues = [i for _, _, i in images(chemin, voulues=set(range(0, round((debut or 8) * cadence), 20)))]
-    table = interface.joueurs(vues)
+    vues = [] if equipe else [i for _, _, i in images(chemin, voulues=set(range(0, round((debut or 8) * cadence), 20)))]
+    table = [] if equipe else interface.joueurs(vues)      # en 3 contre 3, cet écran ne nomme pas les Brawlers
     utiles = lambda pas: ((n, t, i) for n, t, i in images(chemin, pas) if t >= (debut or 0) and t <= (fin or 1e9))
-    suivi, etat, compteur = Suivi(zone, cadence / pas), {}, None
+    suivi, etat, compteur = Suivi(zone, cadence / pas, equipe), {}, None
     n_equipe = machine.equipiers()
-    with multiprocessing.get_context("spawn").Pool(n_equipe, _preparer, (zone,)) as equipe:
-        for lot, reponses in tirs.en_avance(equipe, _lire_lot, par_lots(utiles(pas), 12), n_equipe + 1):
-            for (n, t, image), (trouves, pret, mesure) in zip(lot[1:], reponses):
+    with multiprocessing.get_context("spawn").Pool(n_equipe, _preparer, (zone, equipe)) as lecteurs:
+        for lot, reponses in tirs.en_avance(lecteurs, _lire_lot, par_lots(utiles(pas), 12), n_equipe + 1):
+            for (n, t, image), (trouves, pret, mesure, camps, elimine) in zip(lot[1:], reponses):
                 suivi.image(image, trouves, mesure)
-                if suivi.n % 6 == 1:
+                if suivi.n % 6 == 1 and not equipe:
                     compteur = interface.restants(image, zone[0]) or compteur
                 etat[suivi.n] = dict(image=n, t=round(t, 3), restants=compteur, super=pret,
                                      camera=[round(float(v), 3) for v in suivi.camera.pos], points=suivi.camera.points)
-    return dict(table=table, pistes=suivi.pistes_sures(), etat=etat, zone=zone, cadence=cadence, pas=pas,
+                if equipe:
+                    etat[suivi.n] |= dict(equipes=camps, elimine=bool(elimine))
+    return dict(mode="3 contre 3" if equipe else "survivant", table=table, pistes=suivi.pistes_sures(), etat=etat, zone=zone, cadence=cadence, pas=pas,
                 duree=time.time() - t0)
 
 
@@ -98,6 +117,8 @@ def resumer(brut):
     for p in brut["pistes"]:
         p.vus = combler(p.vus)
         vie, cubes = lisser_vie(p.vus), lisser_cubes(p.vus)
+        if brut["mode"] == "3 contre 3":
+            cubes = dict.fromkeys(cubes)        # pas de cubes de puissance dans ce mode
         if p.type == "moi":
             brawler, note = next((b for _, b, moi in table if moi), None), 1.0
         elif p.type == "ennemi":
@@ -109,7 +130,14 @@ def resumer(brut):
                  barre=[round(float(v), 1) for v in m["barre"]], pieds=[round(float(v), 1) for v in m["pieds"]],
                  vie=vie[k], lue=m["vie"], part=None if m["part"] is None else round(m["part"], 2),
                  cubes=cubes[k], munitions=m.get("munitions"), mode=m["mode"]) for k, m in sorted(p.vus.items())]))
-    return dict(cadence=brut["cadence"], pas=brut["pas"], zone=brut["zone"], secondes_de_calcul=round(brut["duree"], 1),
+    # d'une manche à l'autre, je disparais puis je reviens : c'est toujours moi
+    miens = sorted((u for u in unites if u["type"] == "moi"), key=lambda u: u["vus"][0]["image"])
+    if brut["mode"] == "3 contre 3" and len(miens) > 1:
+        for u in miens[1:]:
+            fin = miens[0]["vus"][-1]["image"]
+            miens[0]["vus"] += [m for m in u["vus"] if m["image"] > fin]
+            unites.remove(u)
+    return dict(mode=brut["mode"], cadence=brut["cadence"], pas=brut["pas"], zone=brut["zone"], secondes_de_calcul=round(brut["duree"], 1),
                 images=len(etat), brawlers=sorted(b for _, b, _ in table), etat=list(etat.values()), unites=unites)
 
 

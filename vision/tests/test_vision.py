@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import cartes
 import interface
 import machine
 import rapport
@@ -174,7 +175,7 @@ def test_redresse_une_video_filmee_debout_et_trouve_les_bords():
 
 def test_aucun_texte_libre_dans_la_verite_terrain():
     """Les annotations vont sur GitHub : elles ne doivent contenir ni pseudo ni image."""
-    permis = {"moi", "ennemi", "caisse", "bord", "tir", "super"}
+    permis = {"moi", "allie", "ennemi", "caisse", "bord", "tir", "super", "nous", "eux"}
 
     def mots(x):
         if isinstance(x, str):
@@ -393,3 +394,86 @@ def test_une_video_sans_decor_reperable_ne_fait_pas_planter(tmp_path):
     v.release()
     etat = [dict(image=n, points=0, camera=[0, 0]) for n in range(12)]
     assert terrain.lire(str(f), dict(etat=etat, cadence=30, pas=1, zone=(114, 1167), unites=[])) == []
+
+
+# --- Reconnaître la carte ---------------------------------------------------------
+
+def vue_bruitee(plan, coin, forme, graine=0, faux=.12):
+    """Un morceau de plan tel que la vidéo le montre : lettres parfois fausses, et l'aspect de chaque case."""
+    g = np.random.default_rng(graine)
+    y, x = coin
+    v = [l[x:x + forme[1]] for l in plan[y:y + forme[0]]]
+    n = np.array([[".#~b".find(c) for c in l] for l in v])
+    aspects = g.normal(size=(4, 12))[n] + g.normal(size=(*n.shape, 12)) * .5
+    lettres = np.array(list(".#~b"))[np.where(g.random(n.shape) < faux, g.integers(0, 4, n.shape), n)]
+    lettres[(n < 0) | (g.random(n.shape) < .05)] = "?"
+    return ["".join(l) for l in lettres], aspects
+
+
+def quelques_plans():
+    return cartes.bibliotheque()["plans"][:1155:29]
+
+
+def test_la_bibliotheque_est_complete_et_bien_formee():
+    plans = cartes.bibliotheque()["plans"]
+    images = [n for p in plans for n in p["images"]]
+    assert len(images) == len(set(images)) == 1399 and len(plans) == 1155
+    assert all(len({len(l) for l in p["lignes"]}) == 1 and set("".join(p["lignes"])) <= set(".#Xrsc~b?") for p in plans)
+
+
+def test_une_carte_vue_en_partie_est_retrouvee_a_la_bonne_place():
+    plans = quelques_plans()
+    choisi = next(p for p in plans if len(p["lignes"]) == 33)
+    r = cartes.identifier([vue_bruitee(cartes.simplifier(choisi["lignes"]), (8, 0), (22, len(choisi["lignes"][0])))], plans)
+    assert r["plan"] is choisi and (r["colonne"], r["ligne"], r["tourne"]) == (0, 8, False)
+
+
+def test_l_equipe_d_en_face_voit_la_carte_retournee():
+    gros = np.random.default_rng(3).choice(list("...#~b"), (17, 9))
+    plan = dict(images=[1], lignes=["".join(gros[j // 2, i // 2] for i in range(17)) for j in range(33)])
+    r = cartes.identifier([vue_bruitee(cartes.tourner(plan["lignes"]), (0, 0), (24, 17))], [plan, *quelques_plans()])
+    assert r["plan"] is plan and r["tourne"] and (r["colonne"], r["ligne"]) == (0, 0)
+
+
+def test_une_carte_absente_du_catalogue_est_dite_inconnue():
+    plans = quelques_plans()
+    choisi = next(p for p in plans if len(p["lignes"]) == 33)
+    lecture = vue_bruitee(cartes.simplifier(choisi["lignes"]), (8, 0), (22, len(choisi["lignes"][0])))
+    assert cartes.identifier([lecture], [p for p in plans if p is not choisi]) is None
+
+
+def test_la_carte_reconnue_remplace_le_terrain_lu_a_la_meme_place():
+    plan = dict(images=[7], lignes=["..#", "bX~", "c.."])
+    grille = terrain.Grille.__new__(terrain.Grille)
+    grille.plan, grille.origine = terrain.Plan((0, 1280), (1., 1.), (0., 0.)), np.array([10, 20])
+    scene = dict(debut=0, fin=9, derive=[(0, 0., 0.)], origine=[10, 20], lignes=["?#"], certitude=[[1, 1]])
+    s = terrain.avec_carte(scene, dict(plan=plan, colonne=-1, ligne=0, tourne=False, points=200., autre=20., variantes=[]), grille)
+    assert s["origine"] == [11, 20] and s["lignes"] == ["..#", "b#~", "..."] and s["detail"][1] == "bX~"
+    assert terrain.terrain_en(s, *terrain.case_de(s, *terrain.place_de(s, 2, 1, 0), 0)) == "~"
+
+
+# --- Trois contre trois -------------------------------------------------------------
+
+def bandeau(nous=(1, 1, 1), eux=(1, 1, 1), manches=(None, None, None)):
+    image = np.full((592, 1280, 3), 90, np.uint8)
+    image[8:52, 60:250], image[8:52, 1060:1240] = (90, 40, 10), (25, 5, 80)
+    for debouts, places in ((nous, interface.NOTRES), (eux, interface.LEURS)):
+        for d, x in zip(debouts, places):
+            cv2.rectangle(image, (x - 20, 12), (x + 20, 50), (200, 200, 190), -1)
+            if not d:
+                cv2.line(image, (x - 20, 52), (x + 20, 12), (20, 20, 240), 9)
+    for m, x in zip(manches, interface.MANCHES):
+        cv2.circle(image, (x, 32), 8, {None: (230, 230, 230), "nous": (250, 170, 30), "eux": (20, 20, 240)}[m], 4)
+    return image
+
+
+def test_les_bandeaux_disent_qui_est_debout_et_qui_mene():
+    e = interface.equipes(bandeau((1, 0, 1), (0, 0, 1), ("nous", "eux", None)))
+    assert e == dict(nous=[True, False, True], eux=[False, False, True], manches=["nous", "eux", None])
+    assert interface.equipes(np.full((592, 1280, 3), HERBE, np.uint8)) is None
+
+
+def test_une_nouvelle_manche_recommence_la_carte():
+    e = lambda n, m: dict(points=50, equipes=dict(nous=[True] * n + [False] * (3 - n), eux=[True] * m + [False] * (3 - m)))
+    etat = [e(3, 3)] * 4 + [e(2, 1)] * 3 + [e(2, 0)] * 3 + [e(3, 3)] * 5
+    assert terrain.scenes(etat) == [(0, 10), (10, 15)]

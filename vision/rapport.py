@@ -17,7 +17,7 @@ from extraire import images
 from terrain import case_de, place_de, scene_de, terrain_en
 
 ICI = Path(__file__).parent
-COULEUR = dict(moi=(90, 230, 90), ennemi=(80, 80, 255), caisse=(60, 170, 255))    # bleu, vert, rouge
+COULEUR = dict(moi=(90, 230, 90), allie=(255, 200, 70), ennemi=(80, 80, 255), caisse=(60, 170, 255))    # bleu, vert, rouge
 SOL = {".": (52, 57, 68), "#": (150, 120, 88), "~": (48, 104, 190), "b": (52, 122, 66)}    # rouge, vert, bleu
 PANNEAU, CASE = 380, 17                 # largeur du panneau, pixels par case sur la carte
 
@@ -40,6 +40,8 @@ def masquer_pseudos(image, zone, barres):
 def nom_de(u):
     if u["type"] == "caisse":
         return "Caisse"
+    if u["type"] == "allie":
+        return "Allié"
     return ("Moi : " if u["type"] == "moi" else "") + (u["brawler"] or "Brawler inconnu")
 
 
@@ -52,7 +54,9 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
     d = ImageDraw.Draw(im)
     titre, texte = _police(22), _police(16)
     d.text((16, 12), "CE QUE LE SYSTÈME VOIT", font=titre, fill=(255, 255, 255))
-    d.text((16, 42), f"{e['t']:.1f} s   Brawlers restants : {e['restants'] or '?'}", font=texte, fill=(190, 195, 205))
+    camps = e.get("equipes")
+    suite = f"Debout : {sum(camps['nous'])} contre {sum(camps['eux'])}" if camps else f"Brawlers restants : {e['restants'] or '?'}"
+    d.text((16, 42), f"{e['t']:.1f} s   {suite}" + ("   (éliminé)" if e.get("elimine") else ""), font=texte, fill=(190, 195, 205))
     # carte vue du dessus, centrée sur le joueur
     x0, y0, l, g = 16, 70, PANNEAU - 32, 220
     d.rectangle((x0, y0, x0 + l, y0 + g), fill=(38, 42, 50))
@@ -75,7 +79,7 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
     for t in tirs:
         pts = [p for p in (ecran(q[3], q[4]) for q in t["trajet"] if q[0] <= n) if dedans(p)]
         if len(pts) > 1:
-            d.line(pts, fill=(110, 170, 255) if t["camp"] == "moi" else (255, 130, 130), width=4)
+            d.line(pts, fill=(255, 130, 130) if t["camp"] == "ennemi" else (110, 170, 255), width=4)
     for u, m in vus:
         trace = [p for p in (ecran(v["x"], v["y"]) for v in u["vus"] if n - 60 <= v["image"] <= n) if dedans(p)]
         if u["type"] != "caisse" and len(trace) > 1:
@@ -85,7 +89,7 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
             r = 5 if u["type"] == "caisse" else 7
             (d.rectangle if u["type"] == "caisse" else d.ellipse)((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=rvb(u["type"]))
     y = y0 + g + 14
-    for u, m in sorted(vus, key=lambda c: ("moi", "ennemi", "caisse").index(c[0]["type"]))[:7]:
+    for u, m in sorted(vus, key=lambda c: ("moi", "allie", "ennemi", "caisse").index(c[0]["type"]))[:7]:
         d.text((16, y), nom_de(u), font=texte, fill=rvb(u["type"]))
         d.text((190, y), f"{m['vie'] or '?'} PV", font=texte, fill=(255, 255, 255))
         if m["cubes"]:
@@ -105,7 +109,7 @@ def dessiner(image, analyse, n, e, vus, tirs, attaques):
     masquer_pseudos(image, analyse["zone"], [m["barre"] for _, m in vus])
     for t in tirs:
         pts = np.array([[q[1], q[2]] for q in t["trajet"] if q[0] <= n], np.int32)
-        c = (255, 170, 60) if t["camp"] == "moi" else (60, 60, 255)
+        c = (60, 60, 255) if t["camp"] == "ennemi" else (255, 170, 60)
         cv2.circle(image, tuple(int(v) for v in pts[-1]), 34, c, 2, cv2.LINE_AA)
     for u, m in vus:
         x, y = (int(v) for v in m["pieds"])

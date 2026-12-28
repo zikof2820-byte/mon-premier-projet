@@ -123,8 +123,8 @@ def _immobile(p):
 
 
 class Suivi:
-    def __init__(self, zone, cadence):
-        self.zone, self.dt = zone, 1 / cadence
+    def __init__(self, zone, cadence, equipe=False):
+        self.zone, self.dt, self.equipe = zone, 1 / cadence, equipe
         self.camera, self.pistes, self.finies = Camera(zone), [], []
         self.n = 0
 
@@ -140,18 +140,18 @@ class Suivi:
     def image(self, image, trouves=None, mesure=None):
         self.n += 1
         self.camera.suivre(image, mesure)
-        trouves = detecter(image, self.zone) if trouves is None else trouves
+        trouves = detecter(image, self.zone, equipe=self.equipe) if trouves is None else trouves
         trouves = [u for u in trouves if u.vie is not None or u.note > 2.65]
         paires = []
         for i, p in enumerate(self.pistes):
             attente = self.n - p.dernier
             prevu = p.pos + p.vit * min(attente, 8)
             for j, u in enumerate(trouves):
-                if (u.type == "moi") != (p.type == "moi"):
+                if (u.type == "moi") != (p.type == "moi") or (u.type == "allie") != (p.type == "allie"):
                     continue
                 d = float(np.hypot(*(self.camera.carte(u.pieds_x, u.pieds_y) - prevu)))
-                if p.type == "moi" and attente > 6 and abs(u.x - 640) < 170 and u.extra["nom"]:
-                    d = min(d, 1.)      # je suis seul de mon camp et la caméra me suit : c'est forcément moi
+                if p.type == "moi" and attente > 6 and (self.equipe or abs(u.x - 640) < 170) and u.extra["nom"]:
+                    d = min(d, 1.)      # je suis le seul au nom vert : c'est forcément moi, même après une nouvelle manche
                 if d < (.5 if p.type == "caisse" else .7 + .12 * min(attente, 12)):   # une caisse ne bouge pas
                     paires.append((d + .3 * (u.type != p.type), i, j))
         pris_p, pris_u = set(), set()
@@ -163,7 +163,7 @@ class Suivi:
         for i, p in enumerate(self.pistes):
             if i in pris_p or p.type == "caisse" or self.n - p.dernier > 20:
                 continue
-            if p.type != "moi" and self.n - p.barre_vue > .8 / self.dt:     # on ne suit plus qu'un bout de décor
+            if self.n - p.barre_vue > (.8 if p.type != "moi" else 2.5 if self.equipe else 1e9) / self.dt:     # on ne suit plus qu'un bout de décor
                 continue
             haut = 68 if p.type == "moi" else 66
             x, y = self.camera.ecran(p.pos + p.vit * min(self.n - p.dernier, 8))
@@ -175,7 +175,7 @@ class Suivi:
         for j, u in enumerate(trouves):
             # une nouvelle unité doit avoir des points de vie lisibles
             if j not in pris_u and u.vie is not None and u.note > 2.4 and (
-                    u.extra["sur"] >= .5 or (u.type == "ennemi" and u.note > 2.65)):
+                    u.extra["sur"] >= .5 or (u.type in ("ennemi", "allie") and u.note > 2.65)):
                 if u.type == "moi" and any(p.type == "moi" for p in self.pistes):
                     continue
                 p = Piste(id=len(self.pistes) + len(self.finies) + 1)

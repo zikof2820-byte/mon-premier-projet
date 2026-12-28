@@ -20,7 +20,7 @@ def comparer(analyse, verite, rayon=25):
             par_image.setdefault(m["image"], []).append((u, m))
     etat = {e["image"]: e for e in analyse["etat"]}
     r = dict(images=0, detail=[])
-    for t in ("moi", "ennemi", "caisse"):
+    for t in ("moi", "allie", "ennemi", "caisse"):
         r[t] = dict(attendus=0, trouves=0)
     vie, cubes, pieds, faux, restants, munitions, sup = [], [], [], [], [], [], []
     for n, v in ((int(k), v) for k, v in verite["images"].items()):
@@ -70,7 +70,7 @@ def comparer(analyse, verite, rayon=25):
             r["detail"].append(f"image {n} : {u['type']} en trop en {m['barre']}")
     compte = lambda l: dict(justes=int(sum(l)), sur=len(l))
     r.update(vie=compte(vie), cubes=compte(cubes), restants=compte(restants), munitions=compte(munitions), super=compte(sup),
-             en_trop=len(faux), pieds_mediane=round(float(np.median(pieds)), 3), pieds_90=round(float(np.quantile(pieds, .9)), 3))
+             en_trop=len(faux), pieds_mediane=round(float(np.median(pieds)), 3) if pieds else None, pieds_90=round(float(np.quantile(pieds, .9)), 3) if pieds else None)
     return r
 
 
@@ -142,7 +142,7 @@ def intervalle(k, n):
 
 def afficher(r):
     print(f"{r['images']} images vérifiées")
-    lignes = [(t, r[t]["trouves"], r[t]["attendus"]) for t in ("moi", "ennemi", "caisse")]
+    lignes = [(t, r[t]["trouves"], r[t]["attendus"]) for t in ("moi", "allie", "ennemi", "caisse") if t != "allie" or r[t]["attendus"]]
     lignes += [(c, r[c]["justes"], r[c]["sur"]) for c in ("vie", "cubes", "restants", "munitions", "super")]
     for nom, k, n in lignes:
         a, b = intervalle(k, n)

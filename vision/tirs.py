@@ -20,7 +20,7 @@ INTERFACE = ((0, 0, 420, 45), (0, 45, 345, 142), (1080, 195, 1167, 265))
 SUPER = (845, 365, 965, 495)
 
 PLAQUE = (30, 12, 42)       # au-dessus, au-dessous et de chaque côté du haut de la barre
-TAILLE = {("moi", "moi"): (52, 42), ("moi", "ennemi"): (40, 36), ("ennemi", "ennemi"): (36, 34),     # corps cachés, en pixels
+TAILLE = {("moi", "moi"): (52, 42), ("allie", "moi"): (52, 42), ("moi", "ennemi"): (40, 36), ("ennemi", "ennemi"): (36, 34),     # corps cachés, en pixels
           ("mort", "moi"): (0, 0), ("mort", "ennemi"): (85, 75)}
 
 
@@ -182,6 +182,15 @@ def droit(t, minimum=4):
     return corde >= 1.0 and corde / chemin > .93
 
 
+def terrain_de_jeu(analyse, marge=2.):
+    """Contour, élargi, des endroits où des Brawlers ont marché : au-delà, ce qui bouge est du décor animé."""
+    p = np.float32([[m["x"], m["y"]] for u in analyse["unites"] for m in u["vus"] if m["mode"] == "barre"])
+    if len(p) < 50:
+        return lambda q: True
+    contour = cv2.convexHull(p)
+    return lambda q: cv2.pointPolygonTest(contour, (float(q[0]), float(q[1])), True) > -marge
+
+
 def trouver(chemin, analyse):
     """Rend les tirs : image de début et de fin, trajet sur la carte, tireur probable."""
     cams = {e["image"]: np.array(e["camera"]) for e in analyse["etat"]}
@@ -190,7 +199,7 @@ def trouver(chemin, analyse):
         for m in u["vus"]:
             barres.setdefault(m["image"], []).append((*m["barre"], u["type"]))
             if u["type"] != "caisse":
-                sols.setdefault(m["image"], []).append((u["id"], u["type"] == "moi", np.array([m["x"], m["y"]])))
+                sols.setdefault(m["image"], []).append((u["id"], u["type"], np.array([m["x"], m["y"]])))
     ns = sorted(cams)
     for u in analyse["unites"]:     # quand un ennemi est éliminé, un grand halo rose se referme sur place
         d = u["vus"][-1]
@@ -205,6 +214,7 @@ def trouver(chemin, analyse):
         for _, r in en_avance(equipe, _taches_du_lot, _lots(vues, analyse["zone"]), q + 1):
             par_image.update(r)
     tirs = []
+    dedans = terrain_de_jeu(analyse) if analyse.get("mode") == "3 contre 3" else lambda q: True
     for t in relier(par_image, cams, analyse["cadence"]):
         if not droit(t) or (len(t["n"]) == 4 and (t["n"][-1] - t["n"][0]) / analyse["pas"] > 4):
             continue        # courbe, ou quatre points seulement et en pointillé : pas un projectile
@@ -212,16 +222,20 @@ def trouver(chemin, analyse):
         duree = (t["n"][-1] - t["n"][0]) / analyse["cadence"]
         if not MOYENNE[0] <= np.hypot(*(b - a)) / duree <= MOYENNE[1]:
             continue
+        if not dedans((a + b) / 2):
+            continue
         sens = (b - a) / np.hypot(*(b - a))
         camp, tireur = t["pts"][0]["camp"], None
-        for id_, moi, p in sols.get(t["n"][0], []):
-            if moi != (camp == "moi"):
+        for id_, type_, p in sols.get(t["n"][0], []):
+            if (type_ == "ennemi") != (camp == "ennemi"):
                 continue
             # derrière le projectile, presque dans l'axe
             r = a - p
             recul, cote = float(r @ sens), float(abs(r[0] * sens[1] - r[1] * sens[0]))
             if -.6 < recul < 8 and cote < 1.3 and (tireur is None or recul + 2 * cote < tireur[0]):
-                tireur = (recul + 2 * cote, id_)
+                tireur = (recul + 2 * cote, id_, type_)
+        if camp == "moi" and tireur and tireur[2] == "allie":
+            camp = "allie"          # mes tirs et ceux de mes alliés ont la même couleur
         tirs.append(dict(debut=t["n"][0], fin=t["n"][-1], camp=camp, tireur=tireur[1] if tireur else None,
                          vitesse=round(float(np.hypot(*(b - a)) / duree), 1), aire=int(np.median([p["aire"] for p in t["pts"]])),
                          trajet=[[n, *(round(float(v), 1) for v in p["ecran"]), *(round(float(v), 2) for v in p["p"])] for n, p in zip(t["n"], t["pts"])]))

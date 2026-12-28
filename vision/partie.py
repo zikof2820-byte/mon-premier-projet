@@ -19,6 +19,24 @@ def minute(secondes):
     return f"{int(secondes) // 60}:{int(secondes) % 60:02d}"
 
 
+def deroule(analyse, tenue=.7):
+    """3 contre 3 : éliminations et manches. Un changement ne compte que s'il tient `tenue` seconde (les portraits clignotent)."""
+    etats = [e for e in analyse["etat"] if e.get("equipes")]
+    out, sur, essai, depuis = [], None, None, 0
+    for e in etats:
+        lu = [e["equipes"]["nous"], e["equipes"]["eux"], e["equipes"]["manches"]]
+        if lu != essai:
+            essai, depuis = lu, e["t"]
+        if e["t"] - depuis < tenue or lu == sur:
+            continue
+        if sur is not None:
+            for k, camp in enumerate(("nous", "eux")):
+                out += [dict(t=depuis, quoi="elimine", camp=camp, qui=i) for i in range(3) if sur[k][i] and not lu[k][i]]
+            out += [dict(t=depuis, quoi="manche", camp=lu[2][i], qui=i) for i in range(3) if lu[2][i] and not sur[2][i]]
+        sur = lu
+    return out
+
+
 def bilan(analyse):
     """Ce que le système a vu, sans rien affirmer de ce qu'il ne lit pas."""
     temps = {e["image"]: e["t"] for e in analyse["etat"]}
@@ -29,12 +47,21 @@ def bilan(analyse):
     dernier = lambda champ: next((m[champ] for m in reversed(moi["vus"]) if m.get(champ) is not None), None)
     restants = [e["restants"] for e in analyse["etat"] if e["restants"]]
     ennemis = [u for u in analyse["unites"] if u["type"] == "ennemi" and len(u["vus"]) >= analyse["cadence"] / analyse["pas"] / 2]
+    equipe = analyse.get("mode") == "3 contre 3"
     lignes = [f"Ton Brawler : {moi['brawler'] or 'inconnu (écran de chargement absent de la vidéo)'}",
-              f"Tu es suivi de {minute(temps[moi['vus'][0]['image']])} à {minute(temps[moi['vus'][-1]['image']])}, avec {dernier('cubes') or 0} cube(s) à la fin"]
+              f"Tu es suivi de {minute(temps[moi['vus'][0]['image']])} à {minute(temps[moi['vus'][-1]['image']])}"
+              + ("" if equipe else f", avec {dernier('cubes') or 0} cube(s) à la fin")]
     if restants:
         lignes.append(f"Brawlers restants : {restants[0]} au début, {restants[-1]} à la fin")
-    lignes.append(f"Ennemis vus plus d'une demi-seconde : {len(ennemis)}"
+    lignes.append(f"Ennemis vus plus d'une demi-seconde : {len(ennemis)}" + (" (un même ennemi compte à chaque apparition)" if equipe else "")
                   + "".join(f"\n  - {minute(temps[u['vus'][0]['image']])} : {u['brawler'] or 'Brawler inconnu'}" for u in ennemis))
+    if equipe:
+        faits = deroule(analyse)
+        compte = lambda quoi, camp: sum(f["quoi"] == quoi and f["camp"] == camp for f in faits)
+        lignes.insert(1, f"Mode 3 contre 3 : manches {compte('manche', 'nous')} pour vous, {compte('manche', 'eux')} pour eux ; "
+                         f"éliminations {compte('elimine', 'eux')} pour vous, {compte('elimine', 'nous')} pour eux"
+                      + "".join(f"\n  - {minute(f['t'])} : " + (f"manche {f['qui'] + 1} " + ("gagnée" if f["camp"] == "nous" else "perdue") if f["quoi"] == "manche"
+                                else ("un des vôtres" if f["camp"] == "nous" else "un ennemi") + " éliminé") for f in faits))
     tirs, supers = (sum(a["sorte"] == s for a in analyse["attaques"]) for s in ("tir", "super"))
     lignes.append(f"Tes attaques : {tirs} tirs et {supers} Super")
     coups = analyse["coups"]
@@ -51,11 +78,21 @@ def decor(analyse, moi):
     compte = {c: sum(l.count(c) for l in carte["lignes"]) for c in ".#~b"}
     if not sum(compte.values()):
         return ["Terrain : pas lu"]
+    plan = carte.get("carte")
+    detail = {c: sum(l.count(c) for l in carte.get("detail", ())) for c in "Xrs"}
+    if plan:
+        lu = (f"Carte reconnue : plan n° {plan['images'][0]} du catalogue, {len(carte['lignes'][0])} x {len(carte['lignes'])} cases "
+              f"(ressemblance {plan['points']:.0f} points, {plan['autre']:.0f} pour la carte différente la plus proche)"
+              + (f"\n  - des variantes presque pareilles existent : {', '.join(map(str, plan['variantes']))}" if plan["variantes"] else "")
+              + f"\n  - {compte['#']} cases de mur ou d'obstacle, dont {detail['X']} blocs marqués indestructibles, {compte['~']} d'eau et {compte['b']} de buisson"
+              + "\n  - un mur cassé pendant la partie reste noté comme un mur")
+    else:
+        lu = (f"Carte inconnue du catalogue ou trop peu vue : terrain lu case par case, {sum(compte.values())} cases, "
+              f"dont {compte['#']} de mur, {compte['~']} d'eau et {compte['b']} de buisson")
     ou = [terrain_en(s, *case_de(s, m["x"], m["y"], m["image"]))
           for m in moi["vus"] for s in [scene_de(scenes, m["image"])] if s]
     lues = [c for c in ou if c != "?"]
-    return [f"Terrain lu : {sum(compte.values())} cases, dont {compte['#']} de mur, {compte['~']} d'eau et {compte['b']} de buisson"
-            + (f"\nTemps passé dans un buisson : environ {100 * lues.count('b') / len(lues):.0f} %" if lues else "")]
+    return [lu + (f"\nTemps passé dans un buisson : environ {100 * lues.count('b') / len(lues):.0f} %" if lues else "")]
 
 
 if __name__ == "__main__":
