@@ -31,9 +31,11 @@ def brouiller(image, x0, y0, x1, y1):
         image[y0:y1, x0:x1] = cv2.resize(petit, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
 
 
-def masquer_pseudos(image, zone, barres):
-    """Le bandeau des éliminations, toujours, et la ligne de nom au-dessus de chaque barre connue."""
+def masquer_pseudos(image, zone, barres, deux_cotes=False):
+    """Le bandeau des éliminations (des deux côtés quand il y a deux équipes) et la ligne de nom au-dessus de chaque barre connue."""
     brouiller(image, zone[0], 66, 360, 142)
+    if deux_cotes:
+        brouiller(image, 1280 - 360, 66, zone[1], 142)
     for x, y in barres:
         brouiller(image, x - 74, y - 34, x + 74, y - 13)
 
@@ -113,7 +115,7 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
 
 
 def dessiner(image, analyse, n, e, vus, tirs, attaques):
-    masquer_pseudos(image, analyse["zone"], [m["barre"] for _, m in vus])
+    masquer_pseudos(image, analyse["zone"], [m["barre"] for _, m in vus], analyse.get("mode") == "3 contre 3")
     for t in tirs:
         pts = np.array([[q[1], q[2]] for q in t["trajet"] if q[0] <= n], np.int32)
         c = (60, 60, 255) if t["camp"] == "ennemi" else (255, 170, 60)

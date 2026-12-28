@@ -618,3 +618,11 @@ def test_un_coffre_fort_n_est_pas_un_joueur():
 def test_la_mesure_du_score_separe_illisible_et_faux():
     assert comparer_score({1: [1, None], 2: [3, 0]}, {"1": [1, 2], "2": [4, None], "3": [0, 0]}) == (1, 3, 1, 5)
     assert comparer_score({2: [3, 0]}, {"2": [4, 0]}, marge=1) == (2, 0, 0, 2)
+
+
+def test_le_bandeau_des_eliminations_est_brouille_des_deux_cotes():
+    image = np.random.default_rng(0).integers(0, 255, (592, 1280, 3), np.uint8)
+    une, deux = image.copy(), image.copy()
+    masquer_pseudos(une, (0, 1280), [])
+    masquer_pseudos(deux, (0, 1280), [], True)
+    assert (une[70:140, 1000:1270] == image[70:140, 1000:1270]).all() and deux[70:140, 1000:1270].std(axis=0).max() < 3

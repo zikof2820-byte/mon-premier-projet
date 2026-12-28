@@ -162,7 +162,8 @@ Les colonnes « Illisibles » et « Faux » portent sur les images de contrôle,
 - Pour les gemmes, le nombre et la longueur de la barre doivent être d'accord. À partir de 10, seul le nombre compte.
 - Si le score redescend, le bilan suppose que la vidéo enchaîne sur une autre partie. Le vainqueur n'est jamais déduit.
 - Prime, Zone réservée et Brawl Hockey n'ont pas été essayés : si leur affichage n'est pas reconnu, le bilan le dit.
-- En Braquage, une piste dont presque toutes les lectures dépassent 15 000 points de vie est notée « coffre-fort » et non plus joueur.
+- En Braquage, une piste dont presque toutes les lectures dépassent 15 000 points de vie est notée « coffre-fort » et non plus joueur. Sur la vidéo j, 7 pistes ont été corrigées ; il en reste au moins une où le suivi passe du coffre à un joueur.
+- Vidéo annotée : le bandeau des éliminations est flouté des deux côtés, mais le pseudo d'une unité non détectée reste visible.
 
 ## Autres vidéos
 
