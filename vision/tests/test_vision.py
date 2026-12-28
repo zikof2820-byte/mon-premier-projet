@@ -5,6 +5,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import pytest
 from PIL import Image, ImageDraw, ImageFont
 
 import analyser
@@ -14,12 +15,13 @@ import extraire
 import interface
 import machine
 import rapport
+import score
 import terrain
 from detecter import detecter, largeur_barre
 from extraire import normaliser, redresser, zone_de_jeu
 from partie import bilan, decor
 import tirs
-from mesurer import comparer, comparer_coups, comparer_terrain, comparer_tirs, intervalle
+from mesurer import comparer, comparer_coups, comparer_score, comparer_terrain, comparer_tirs, intervalle
 from rapport import masquer_pseudos
 from suivre import Camera, combler, lisser_cubes, lisser_vie, vers_ecran, vers_sol
 from tirs import attaques_du_joueur, coups_recus, droit, relier, taches
@@ -514,3 +516,105 @@ def test_bornes_de_la_partie():
     """Le coffre presque cassé ne finit pas la partie ; un écran bleu plus tard ne la rallonge pas."""
     assert analyser.bornes([(0, 0), (1, 1), (2, 2), (3, 1), (4, 2), (5, 0), (6, 1), (7, 0), (8, 0), (9, 1)]) == (2, 6)
     assert analyser.bornes([(0, 0), (1, 1)]) == (0, None)
+
+
+# --- Score, gemmes et coffres ---------------------------------------------------------
+
+def _ecrire(image, texte, centre, taille=26):
+    toile = Image.fromarray(image[:, :, ::-1])
+    police = ImageFont.truetype(str(Path(__file__).parent.parent / "police/LilitaOne-Regular.ttf"), taille)
+    ImageDraw.Draw(toile).text(centre, str(texte), font=police, fill=(255, 255, 255), anchor="mm")
+    image[:] = np.array(toile)[:, :, ::-1]
+
+
+def _teinte(t, s, v):
+    return tuple(int(c) for c in cv2.cvtColor(np.uint8([[[t, s, v]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+
+def ecran_buts(nous, eux):
+    image = np.full((592, 1280, 3), HERBE, np.uint8)
+    for x, n, t in ((45, nous, 112), (1115, eux, 175)):
+        cv2.rectangle(image, (x, 14), (x + 120, 52), _teinte(t, 250, 110), -1)
+        _ecrire(image, n, (x + 60, 33))
+    return image
+
+
+def ecran_gemmes(nous, eux):
+    image = np.full((592, 1280, 3), HERBE, np.uint8)
+    for n, x, sens, vide, plein in ((nous, 40, 1, (112, 250, 154), (103, 245, 240)), (eux, 1240, -1, (175, 255, 104), (175, 225, 240))):
+        a, b = sorted((x + sens * 20, x + sens * 226))
+        cv2.rectangle(image, (a, 14), (b, 52), _teinte(*vide), -1)
+        if n:
+            a, b = sorted((x + sens * 20, x + sens * (22 + round(20.4 * min(n, 10)))))
+            cv2.rectangle(image, (a, 14), (b, 52), _teinte(*plein), -1)
+        cv2.fillPoly(image, [np.array([[x, 10], [x + 20, 21], [x + 20, 45], [x, 56], [x - 20, 45], [x - 20, 21]])], _teinte(135, 180, 225))
+        _ecrire(image, n, (x, 32), 24)
+    return image
+
+
+def ecran_coffres(nous, eux):
+    image = np.full((592, 1280, 3), HERBE, np.uint8)
+    for n, x, l, c in ((nous, 22, 132, (99, 130, 255)), (eux, 1129, 129, (176, 235, 235))):
+        cv2.rectangle(image, (x, 6), (x + l, 24), _teinte(115, 125, 63), -1)
+        if n:
+            cv2.rectangle(image, (x + 2, 6), (x + round(l * n / 100), 24), _teinte(*c), -1)
+    return image
+
+
+@pytest.mark.parametrize("dessin, sorte, lus, marge", [
+    (ecran_buts, "points", [(0, 0), (1, 0), (2, 1), (0, 3)], 0),
+    (ecran_gemmes, "gemmes", [(0, 0), (4, 2), (9, 7), (10, 3), (5, 12), (14, 0)], 0),
+    (ecran_coffres, "pourcent", [(100, 100), (73, 85), (27, 7), (50, 0)], 2),
+])
+def test_lit_le_score_des_trois_modes(dessin, sorte, lus, marge):
+    zone = (0, 1280)
+    forme = score.presentation([dessin(*q) for q in lus], zone)
+    assert forme and forme["sorte"] == sorte
+    for q in lus:
+        r = score.lire_score(dessin(*q), zone, forme)
+        assert None not in r and all(abs(a - b) <= marge for a, b in zip(r, q)), (r, q)
+
+
+def test_un_score_cache_n_est_pas_invente():
+    zone, vide = (0, 1280), np.full((592, 1280, 3), HERBE, np.uint8)
+    assert score.presentation([vide] * 6, zone) is None
+    assert score.lire_score(vide, zone, None) is None
+    for dessin in (ecran_buts, ecran_gemmes, ecran_coffres):
+        forme = score.presentation([dessin(3, 2)] * 4 + [dessin(100, 100)] * 2 if dessin is ecran_coffres else [dessin(3, 2)] * 4, zone)
+        assert score.lire_score(vide, zone, forme) == [None, None]
+
+
+def test_deux_indices_qui_se_contredisent_ne_donnent_rien():
+    image, autre = ecran_gemmes(4, 2), ecran_gemmes(7, 2)
+    image[:, 62:300] = autre[:, 62:300]                 # l'hexagone dit 4, la barre dit 7
+    assert score.lire_score(image, (0, 1280), dict(sorte="gemmes")) == [None, 2]
+
+
+def test_une_valeur_ne_compte_que_si_elle_tient():
+    lu = [(k / 10, 0) for k in range(10)] + [(1.0, 7)] + [(1 + k / 10, None if k % 2 else 1) for k in range(1, 12)]
+    assert score.tenir(lu, .4) == [(0.0, 0), (1.2, 1)]
+
+
+def _partie(sorte, suite):
+    return dict(score=sorte, etat=[dict(t=k + i / 10, score=list(q)) for k, q in enumerate(suite) for i in range(10)])
+
+
+def test_le_bilan_raconte_le_score():
+    dit = score.raconter(_partie("points", [(0, 0), (1, 0), (1, 1), (0, 0)]), lambda t: str(int(t)))
+    assert "Score, dernière lecture : 0 pour vous, 0 pour eux" in dit
+    assert "1 : vous marquez (1)" in dit and "2 : ils marquent (1)" in dit and "une autre partie" in dit
+    dit = score.raconter(_partie("gemmes", [(9, 0), (10, 0), (4, 0), (4, 6)]), lambda t: str(int(t)))
+    assert "1 : vous avez au moins 10 gemmes" in dit and "2 : vous passez de 10 à 4 gemmes" in dit
+    dit = score.raconter(_partie("pourcent", [(100, 100), (90, 100), (80, 100), (80, 100), (80, 0)]), lambda t: str(int(t)))
+    assert "1 : votre coffre passe de 100 à 80 %" in dit and "leur coffre passe de 100 à 0 % : détruit" in dit
+    assert "n'a pas pu être lu" in score.raconter(dict(etat=[]), str)
+
+
+def test_un_coffre_fort_n_est_pas_un_joueur():
+    assert analyser.est_un_coffre([53984, None, 53984, 42000, 38046, 21000])
+    assert not analyser.est_un_coffre([10880] * 20 + [40000]) and not analyser.est_un_coffre([42000, None])
+
+
+def test_la_mesure_du_score_separe_illisible_et_faux():
+    assert comparer_score({1: [1, None], 2: [3, 0]}, {"1": [1, 2], "2": [4, None], "3": [0, 0]}) == (1, 3, 1, 5)
+    assert comparer_score({2: [3, 0]}, {"2": [4, 0]}, marge=1) == (2, 0, 0, 2)

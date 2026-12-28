@@ -107,6 +107,13 @@ def comparer_coups(coups, verite, tolerance=20):
     return sum(proche(n, images) for n in verite), len(verite), [n for n in images if not proche(n, verite)]
 
 
+def comparer_score(lus, verite, marge=0):
+    """`lus` et `verite` : [nous, eux] par numéro d'image. Rend (justes, illisibles, faux, sur)."""
+    paires = [(a, b) for n, v in verite.items() for a, b in zip(lus.get(int(n)) or (None, None), v) if b is not None]
+    justes, vides = sum(a is not None and abs(a - b) <= marge for a, b in paires), sum(a is None for a, _ in paires)
+    return justes, vides, len(paires) - justes - vides, len(paires)
+
+
 def comparer_terrain(terrain, verite):
     """Tableau 4 x 4 : en ligne la vraie nature de la case (sol, mur, eau, buisson), en colonne celle lue."""
     m = np.zeros((4, 4), int)
@@ -159,7 +166,26 @@ def afficher_tirs(r):
         print("   - manqué :", d)
 
 
+def mesurer_scores(dossier):
+    """Relit le score des images annotées. Les vidéos h, i et j ne sont pas dans le dépôt : `python mesurer.py --scores dossier`."""
+    import score
+    from extraire import apercus, images, zone_de_jeu
+    for video, parts in json.loads((ICI / "verite/scores.json").read_text(encoding="utf-8"))["videos"].items():
+        chemin = Path(dossier) / f"{video}.mp4"
+        zone = zone_de_jeu(apercus(chemin))
+        ns = {int(n) for v in parts.values() for n in v}
+        vues = {n: i for n, _, i in images(chemin, voulues=ns)}
+        forme = score.presentation([vues[n] for n in sorted(vues)], zone)
+        lus = {n: score.lire_score(i, zone, forme) for n, i in vues.items()}
+        for part, v in parts.items():
+            juste, vide, faux, sur = comparer_score(lus, v, marge=forme is not None and forme["sorte"] == "pourcent")
+            print(f"  {video} {part:10} : {juste}/{sur} justes, {vide} illisibles, {faux} faux")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--scores"]:
+        mesurer_scores(sys.argv[2])
+        raise SystemExit
     analyse = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ICI / "sorties/partie-1/analyse.json").read_text(encoding="utf-8"))
     for nom in ("partie-1", "partie-1-bis"):
         print(f"\n== {nom}")

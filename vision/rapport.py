@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import score
 from extraire import images
 from terrain import case_de, place_de, scene_de, terrain_en
 
@@ -39,7 +40,7 @@ def masquer_pseudos(image, zone, barres):
 
 def nom_de(u):
     if u["type"] == "caisse":
-        return "Caisse"
+        return "Coffre-fort" if u.get("coffre") else "Caisse"
     if u["type"] == "allie":
         return "Allié"
     return ("Moi : " if u["type"] == "moi" else "") + (u["brawler"] or "Brawler inconnu")
@@ -56,6 +57,12 @@ def panneau(analyse, n, e, vus, tirs, attaques, h):
     d.text((16, 12), "CE QUE LE SYSTÈME VOIT", font=titre, fill=(255, 255, 255))
     camps = e.get("equipes")
     suite = f"Debout : {sum(camps['nous'])} contre {sum(camps['eux'])}" if camps else f"Brawlers restants : {e['restants'] or '?'}"
+    if analyse.get("score"):
+        dit = lambda v: "?" if v is None else f"{v} %" if analyse["score"] == "pourcent" else str(v)
+        nous, eux = (dit(score.a_l_instant(p, e["t"])) for p in analyse["_paliers"].values())
+        suite = score.TITRE[analyse["score"]] + f" : {nous} contre {eux}"
+    elif analyse.get("mode") == "3 contre 3" and not camps:
+        suite = "Score : pas lu"
     d.text((16, 42), f"{e['t']:.1f} s   {suite}" + ("   (éliminé)" if e.get("elimine") else ""), font=texte, fill=(190, 195, 205))
     # carte vue du dessus, centrée sur le joueur
     x0, y0, l, g = 16, 70, PANNEAU - 32, 220
@@ -152,6 +159,7 @@ class _Simple:
 
 def rapport(chemin, analyse, sortie, seulement=None):
     etat = {e["image"]: e for e in analyse["etat"]}
+    analyse = analyse | dict(_paliers=score.paliers(analyse))
     par_image = {}
     for u in analyse["unites"]:
         for m in u["vus"]:

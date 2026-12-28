@@ -1,4 +1,4 @@
-# Vision d'ARENA AI : prototype, lot 4
+# Vision d'ARENA AI : prototype, lot 5
 
 Lit l'enregistrement d'écran d'une partie **déjà jouée** et en tire ce que le cerveau devra savoir : qui est où, avec combien de points de vie, qui tire, où en est la partie, où sont les murs, l'eau et les buissons. Le programme ne touche ni au jeu ni au téléphone, et n'envoie rien sur Internet.
 
@@ -143,8 +143,26 @@ Dans ces modes on revient en jeu, et il n'y a pas de portraits en haut de l'écr
 
 - Les seuils ont été réglés sur h et i. j n'a pas servi à les choisir, mais ses résultats ont été vus en chemin : **les chiffres « corrigés » ne sont pas des mesures à l'aveugle.**
 - La netteté compte plus que le mode : une vidéo verticale où le jeu n'occupe qu'une bande rend les points de vie illisibles.
-- Le score, les gemmes, l'état des coffres et le ballon ne sont pas encore lus. Un coffre-fort peut être pris pour une unité.
-- Les tirs n'ont pas été mesurés dans ces modes.
+- Le ballon n'est pas encore repéré. Les tirs n'ont pas été mesurés dans ces modes.
+
+### Score, gemmes et coffres
+
+`score.py` reconnaît trois présentations à leur forme : un nombre sur un bandeau (Brawl Ball), un hexagone violet et sa barre (Razzia), une barre avec un pourcentage (Braquage). Le bilan donne les buts, les gemmes perdues, le passage à 10 gemmes et les assauts sur les coffres. La vidéo annotée affiche le score.
+
+| | Images de réglage | Images de contrôle, tirées au hasard | Illisibles | Faux |
+|---|---|---|---|---|
+| h, Brawl Ball | 29 sur 30 | **40 sur 40** | 0 | 0 |
+| i, Razzia de gemmes | 36 sur 36 | **39 sur 40** | 1 | 0 |
+| j, Braquage, à 1 % près | 37 sur 40 | 37 sur 40, puis **31 sur 32** sur des images neuves après une retouche | 3, puis 1 | 0 |
+
+Les colonnes « Illisibles » et « Faux » portent sur les images de contrôle, relevées à l'œil avant de lire la réponse. Pour refaire la mesure : `python mesurer.py --scores dossier-des-videos`.
+
+- **Une seule vidéo par mode** : le contrôle porte sur d'autres instants des mêmes vidéos, pas sur une vidéo nouvelle. Un autre téléphone ou un autre habillage du score peut changer le résultat.
+- Quand la barre clignote en blanc après un coup, la valeur est notée illisible, et la dernière valeur sûre reste affichée.
+- Pour les gemmes, le nombre et la longueur de la barre doivent être d'accord. À partir de 10, seul le nombre compte.
+- Si le score redescend, le bilan suppose que la vidéo enchaîne sur une autre partie. Le vainqueur n'est jamais déduit.
+- Prime, Zone réservée et Brawl Hockey n'ont pas été essayés : si leur affichage n'est pas reconnu, le bilan le dit.
+- En Braquage, une piste dont presque toutes les lectures dépassent 15 000 points de vie est notée « coffre-fort » et non plus joueur.
 
 ## Autres vidéos
 
