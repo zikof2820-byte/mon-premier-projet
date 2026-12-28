@@ -626,3 +626,54 @@ def test_le_bandeau_des_eliminations_est_brouille_des_deux_cotes():
     masquer_pseudos(une, (0, 1280), [])
     masquer_pseudos(deux, (0, 1280), [], True)
     assert (une[70:140, 1000:1270] == image[70:140, 1000:1270]).all() and deux[70:140, 1000:1270].std(axis=0).max() < 3
+
+
+# --- Modes à deux équipes : le réseau reconnaît l'étiquette entière ---
+
+CAMPS = dict(ennemi=((70, 60, 230), (170, 130, 235)), allie=((250, 200, 40), (250, 215, 110)), moi=((60, 225, 70), (60, 230, 60)))     # barre, pseudo
+SABLE = (110, 165, 235)
+
+
+def scene_a_deux(unites, fond=SABLE):
+    """(camp, centre x, haut y, vie, part pleine) : pseudo, nombre et barre, sur un sable clair."""
+    image = np.full((592, 1280, 3), fond, np.uint8)
+    for camp, x, y, vie, part in unites:
+        barre, encre = CAMPS[camp]
+        l = largeur_barre(y, camp == "moi")
+        g, d = int(x - l / 2), int(x + l / 2)
+        image[max(0, y - 1):y + 8, g - 2:d + 2] = NOIR
+        image[y:y + 7, g:int(g + l * part)] = barre
+        im = Image.fromarray(image)
+        police = ImageFont.truetype(str(VISION / "police/LilitaOne-Regular.ttf"), 12)
+        ImageDraw.Draw(im).text((x, y - 17), "Joueur", font=police, fill=encre, stroke_width=1, stroke_fill=tuple(c // 3 for c in encre), anchor="mm")
+        image = ecrire(np.array(im), str(vie), x, y - 5, 12)
+    return image
+
+
+def test_a_deux_equipes_chaque_camp_est_reconnu():
+    attendus = [("moi", 640, 240, 4300, 1), ("allie", 420, 330, 6100, .8), ("ennemi", 860, 120, 2678, .6)]
+    trouves = detecter(scene_a_deux(attendus), (2, 1278), equipe=True)
+    assert sorted(u.type for u in trouves) == ["allie", "ennemi", "moi"]
+    for camp, x, y, vie, _ in attendus:
+        u = next(u for u in trouves if u.type == camp)
+        assert abs(u.x - x) < 6 and abs(u.y - y) < 6 and u.vie == vie
+
+
+def test_un_ennemi_tout_en_haut_de_l_ecran_est_vu():
+    """Le pseudo y est coupé, et l'ancienne version ignorait cette zone autour de la minuterie."""
+    trouves = detecter(scene_a_deux([("ennemi", 650, 18, 5200, 1)]), (2, 1278), equipe=True)
+    assert [u.type for u in trouves] == ["ennemi"] and abs(trouves[0].x - 650) < 6
+
+
+def test_une_barre_rouge_sans_nombre_ni_pseudo_n_est_pas_un_ennemi():
+    image = np.full((592, 1280, 3), SABLE, np.uint8)
+    for x in range(200, 1000, 130):         # bords de toits rouges
+        cv2.rectangle(image, (x, 300), (x + 52, 307), ROUGE, -1)
+        cv2.rectangle(image, (x, 290), (x + 52, 299), NOIR, -1)
+        cv2.circle(image, (x + 26, 420), 12, (250, 250, 250), -1)      # ballons
+    assert detecter(image, (2, 1278), equipe=True) == []
+
+
+def test_elimine_on_ne_me_cherche_plus():
+    image = scene_a_deux([("moi", 640, 240, 4300, 1), ("ennemi", 860, 120, 2678, .6)])
+    assert [u.type for u in detecter(image, (2, 1278), equipe=True, joueur=False)] == ["ennemi"]

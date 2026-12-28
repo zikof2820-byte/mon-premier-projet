@@ -42,7 +42,7 @@ Au 27 décembre 2026.
 | Vision : reconnaissance de la carte | Testée | 8 cartes sur 8 sur de vraies vidéos, dont 3 à l'aveugle ; une (vidéo verticale) seulement après correction du cadrage. 5 modes essayés en vrai. 1038 plans sur 1155 en simulation. Voir `vision/CARTES.md` |
 | Vision : murs et eau | Testée si la carte est reconnue | Murs et obstacles 250 sur 252, eau 125 sur 125 ; sans carte reconnue, murs 142 sur 252 |
 | Vision : 3 contre 3 | En développement | À l'aveugle : manches et éliminations justes, alliés 47/48, ennemis 11/13, joueur 12/17. Tirs non mesurés |
-| Vision : Brawl Ball, Razzia, Braquage | En développement | Après réglage : Braquage, alliés 13/13 et ennemis 12/12 ; Brawl Ball, 16/17 et 10/18. Vidéo verticale : peu lisible. |
+| Vision : Brawl Ball, Razzia, Braquage | En développement | Brawl Ball, images de contrôle d'une seule vidéo : ennemis 23/23 (16 avant), alliés 26/26, joueur 8/12. Razzia et Braquage améliorés ou égaux, mais mesurés sur des vidéos qui ont servi à l'apprentissage. Ballon pas encore repéré |
 | Vision : score, gemmes et coffres | Testée | Images de contrôle : Brawl Ball 40/40, gemmes 39/40, coffres 31/32 à 1 % près, aucun nombre faux. Une seule vidéo par mode ; Prime, Zone réservée et Brawl Hockey jamais essayés |
 | Vision : murs détruits pendant la partie | Non commencée | Un essai retiré : 11 alertes, toutes fausses |
 | Cerveau branché sur la vision | Non commencée | La V2 perd son avantage avec une vue imparfaite ; une V3 devra apprendre avec ces défauts |

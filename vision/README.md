@@ -1,4 +1,4 @@
-# Vision d'ARENA AI : prototype, lot 5
+# Vision d'ARENA AI : prototype, lot 6
 
 Lit l'enregistrement d'écran d'une partie **déjà jouée** et en tire ce que le cerveau devra savoir : qui est où, avec combien de points de vie, qui tire, où en est la partie, où sont les murs, l'eau et les buissons. Le programme ne touche ni au jeu ni au téléphone, et n'envoie rien sur Internet.
 
@@ -145,6 +145,34 @@ Dans ces modes on revient en jeu, et il n'y a pas de portraits en haut de l'écr
 - La netteté compte plus que le mode : une vidéo verticale où le jeu n'occupe qu'une bande rend les points de vie illisibles.
 - Le ballon n'est pas encore repéré. Les tirs n'ont pas été mesurés dans ces modes.
 
+### Ennemis, alliés et joueur : le lot 6
+
+Le tableau ci-dessus date du lot 4. Depuis, dans les modes à deux équipes, un petit réseau (`lecteur_barre.onnx`, 310 Ko) regarde l'étiquette entière, pseudo, nombre et barre, et dit : rien, ennemi, allié ou moi. Il remplace des seuils de couleur que le sable orange et les toits rouges de Brawl Ball mettaient en défaut. L'analyse du mode Survivant n'a pas changé d'un chiffre.
+
+**Brawl Ball (vidéo h)**, analyse complète. Le réseau n'a jamais appris sur cette vidéo. Les images de contrôle ont été annotées avant tout réglage et essayées une fois le détecteur figé :
+
+| | Réglage, 9 images | Contrôle, 15 images |
+|---|---|---|
+| Ennemis | 10 puis 17 sur 18 | 16 puis **23 sur 23** |
+| Alliés | 16 puis 16 sur 17 | 23 puis **26 sur 26** |
+| Joueur | 7 puis 7 sur 9 | 9 puis **8 sur 12** |
+| Points de vie | 22 puis 27 sur 39 | 34 puis 38 sur 58 |
+| Unités inventées | 1 puis 3 | 8 puis 9 |
+
+Autres modes à deux équipes. **Ce n'est pas un contrôle à l'aveugle** : le réseau a appris sur ces vidéos, en évitant seulement la demi-seconde autour des images annotées.
+
+| | i, Razzia de gemmes | j, Braquage | e, Hors-jeu |
+|---|---|---|---|
+| Ennemis | 8 puis 11 sur 12 | 12 puis 12 sur 12 | 11 puis 11 sur 13 |
+| Alliés | 9 puis 15 sur 16 | 13 puis 13 sur 13 | 47 puis 48 sur 48 |
+| Joueur | 8 puis 9 sur 9 | 7 puis 8 sur 8 | 13 puis 16 sur 17 |
+| Points de vie | 4 puis 5 sur 25 | 29 puis 30 sur 32 | 53 puis 52 sur 70 |
+| Unités inventées | 5 puis 4 | 7 puis 7 | 8 puis 5 |
+
+- Une image isolée, sans l'aide du suivi, donne 19 ennemis sur 23 au contrôle (13 avant). Manqués : un sous la barre du haut, un sur une zone rouge, un dont la barre blanchit, un dans des éclats.
+- **Une seule vidéo de Brawl Ball** : le contrôle porte sur d'autres instants de la même partie. 23 sur 23 veut dire « au moins 86 % » à 95 % de confiance, sur cette vidéo.
+- **Le joueur reste le point faible** : perdu quand une bulle, un faisceau blanc ou un éclair de dégâts recouvre sa barre. La plupart des unités inventées sont le joueur mal placé.
+
 ### Score, gemmes et coffres
 
 `score.py` reconnaît trois présentations à leur forme : un nombre sur un bandeau (Brawl Ball), un hexagone violet et sa barre (Razzia), une barre avec un pourcentage (Braquage). Le bilan donne les buts, les gemmes perdues, le passage à 10 gemmes et les assauts sur les coffres. La vidéo annotée affiche le score.
@@ -219,6 +247,7 @@ Mesuré sur un serveur à 4 cœurs, pour 46 secondes de partie :
 | `partie.py`, `analyser-ma-partie.bat` | une vidéo donne un bilan en français |
 | `machine.py` | s'adapte à la mémoire libre |
 | `lecteur_vie.onnx` | petit réseau qui lit les points de vie |
+| `lecteur_barre.onnx` | petit réseau qui reconnaît l'étiquette d'un joueur et son camp, dans les modes à deux équipes |
 | `lecteur_terrain.onnx` | petit réseau qui reconnaît la nature d'une case |
 | `apprentissage/` | entraînement de ces réseaux, inutile pour analyser |
 | `mesurer.py` | compare à la vérité annotée |
