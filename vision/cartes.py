@@ -30,6 +30,20 @@ def bibliotheque():
         return json.load(f)
 
 
+@lru_cache(maxsize=1)
+def noms():
+    """{numéro: nom, mode, statut} d'après l'API publique de Brawlify ; les cartes les plus récentes n'y sont pas."""
+    return {int(k): v for k, v in json.loads((ICI / "cartes_noms.json").read_text(encoding="utf-8")).items()}
+
+
+def nom_de(images):
+    """« Skull Creek (Survivant solo, Survivant duo) », ou « sans nom connu »."""
+    connus = [noms()[n] for n in images if n in noms()]
+    if not connus:
+        return "sans nom connu"
+    return f"{' / '.join(dict.fromkeys(c['nom'] for c in connus))} ({', '.join(dict.fromkeys(c['mode'] for c in connus))})"
+
+
 def simplifier(lignes):
     return ["".join(l).translate(SIMPLE) for l in lignes]
 

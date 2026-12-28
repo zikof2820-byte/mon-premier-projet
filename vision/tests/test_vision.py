@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import cartes
+import catalogue
 import interface
 import machine
 import rapport
@@ -440,6 +441,14 @@ def test_une_carte_absente_du_catalogue_est_dite_inconnue():
     choisi = next(p for p in plans if len(p["lignes"]) == 33)
     lecture = vue_bruitee(cartes.simplifier(choisi["lignes"]), (8, 0), (22, len(choisi["lignes"][0])))
     assert cartes.identifier([lecture], [p for p in plans if p is not choisi]) is None
+
+
+def test_la_fiche_d_une_carte_compte_ce_qu_elle_contient():
+    f = catalogue.fiche(dict(images=[1], lignes=["." * 21] * 32 + ["#" * 9 + "X~b" + "." * 9]))
+    assert (f["blocs_indestructibles"], f["eau"], f["buissons"], f["zone_ouverte"]) == (1, .1, .1, 21)
+    assert catalogue.passages(np.array([[1, 0, 1], [1, 0, 1], [0, 0, 0], [0, 0, 0]], bool)) == 1
+    assert catalogue.ligne_de_tir(np.zeros((41, 41), bool)) > catalogue.ligne_de_tir(np.eye(41, dtype=bool))
+    assert cartes.nom_de([944, 945]) == "Skull Creek (Survivant solo, Survivant duo)" and cartes.nom_de([1390]) == "sans nom connu"
 
 
 def test_la_carte_reconnue_remplace_le_terrain_lu_a_la_meme_place():

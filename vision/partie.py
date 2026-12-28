@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import machine
+import cartes
 from terrain import case_de, scene_de, terrain_en
 
 ICI = Path(__file__).parent
@@ -81,9 +82,9 @@ def decor(analyse, moi):
     plan = carte.get("carte")
     detail = {c: sum(l.count(c) for l in carte.get("detail", ())) for c in "Xrs"}
     if plan:
-        lu = (f"Carte reconnue : plan n° {plan['images'][0]} du catalogue, {len(carte['lignes'][0])} x {len(carte['lignes'])} cases "
+        lu = (f"Carte reconnue : {cartes.nom_de(plan['images'])}, plan n° {plan['images'][0]} du catalogue, {len(carte['lignes'][0])} x {len(carte['lignes'])} cases "
               f"(ressemblance {plan['points']:.0f} points, {plan['autre']:.0f} pour la carte différente la plus proche)"
-              + (f"\n  - des variantes presque pareilles existent : {', '.join(map(str, plan['variantes']))}" if plan["variantes"] else "")
+              + (f"\n  - des variantes presque pareilles existent, n° {', '.join(map(str, plan['variantes']))}" if plan["variantes"] else "")
               + f"\n  - {compte['#']} cases de mur ou d'obstacle, dont {detail['X']} blocs marqués indestructibles, {compte['~']} d'eau et {compte['b']} de buisson"
               + "\n  - un mur cassé pendant la partie reste noté comme un mur")
     else:

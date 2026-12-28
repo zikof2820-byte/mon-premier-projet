@@ -1,4 +1,4 @@
-# Vision d'ARENA AI : prototype, lot 3
+# Vision d'ARENA AI : prototype, lot 4
 
 Lit l'enregistrement d'écran d'une partie **déjà jouée** et en tire ce que le cerveau devra savoir : qui est où, avec combien de points de vie, qui tire, où en est la partie, où sont les murs, l'eau et les buissons. Le programme ne touche ni au jeu ni au téléphone, et n'envoie rien sur Internet.
 
@@ -52,7 +52,40 @@ Les coups reçus sont déduits de la vie du joueur. Ils couvrent aussi les tirs 
 
 **Voir venir les tirs n'est pas encore assez sûr pour apprendre à esquiver.**
 
+## Reconnaître la carte
+
+Le terrain lu dans la vidéo est comparé aux 1155 plans du catalogue ([`CARTES.md`](CARTES.md), rangé par mode, et `catalogue.csv`). Une fois la carte reconnue, le système connaît tout le plan, même les coins jamais vus et les petits obstacles. Deux indices servent : la nature lue de chaque case, et le fait que des cases de même nature se ressemblent, quel que soit le décor. S'il n'y a pas assez d'écart avec la carte suivante, il répond « carte inconnue » et garde la lecture case par case.
+
+Réglé sur les parties d, f et g (une même carte). Résultats sur de vraies vidéos :
+
+| Vidéo | Carte trouvée | Juste ? | Rôle de la vidéo |
+|---|---|---|---|
+| Première partie | Training Island | oui | pas servie aux réglages de la reconnaissance |
+| a | Skull Creek | oui | pas servie aux réglages de la reconnaissance |
+| b | Dark Passage | oui | pas servie aux réglages de la reconnaissance |
+| c | Rockwall Brawl | oui | pas servie aux réglages de la reconnaissance |
+| e | n° 1390, sans nom connu | oui | **à l'aveugle, lancée une seule fois** |
+| d, f, g | n° 1390, sans nom connu | oui | réglages |
+
+- Cinq cartes différentes, deux modes : Survivant et Hors-jeu. **Aucune vraie vidéo n'a encore été essayée dans les autres modes.**
+- Quand on retire la bonne carte du catalogue, le système répond « inconnue » 5 fois sur 5 (a, c, d, f, g).
+- En simulation sur les 1155 plans : bonne carte en tête 1155 fois, avec assez d'écart 1038 fois. Les 117 autres sont listées dans `CARTES.md`.
+- Des variantes d'une même carte ne diffèrent parfois que de quelques cases : elles sont signalées, le choix entre elles n'est pas garanti.
+- Un mur cassé pendant la partie reste noté comme un mur.
+- Certains plans n'ont pas de nom : l'API publique s'arrête à la carte 1356.
+
 ## Murs, eau et buissons
+
+| Cases justes | Lecture seule (lot 3) | Avec la carte reconnue |
+|---|---|---|
+| Vidéo a, toutes les cases | 999 sur 1082 | 1069 sur 1082 |
+| Vidéo b, toutes les cases | 1311 sur 1389 | 1384 sur 1389 |
+| Vidéos a et b, murs et obstacles | 142 sur 252 | **250 sur 252** |
+| Vidéos a et b, eau | 82 sur 125 | 125 sur 125 |
+
+Compter les places de caisses comme du sol a été décidé en regardant ces vidéos : sans ce choix, a et b seraient à 97,8 et 98,6 %.
+
+### Lecture case par case, quand la carte est inconnue
 
 Les images sont mises à plat et recollées en une carte vue du dessus, puis un petit réseau dit la nature de chaque case. Les cases qui se ressemblent dans la même vidéo votent ensemble, et une case où l'on a vu marcher un Brawler ne peut être ni un mur ni de l'eau.
 
@@ -74,6 +107,23 @@ Deux vidéos ont servi à l'entraînement et aux réglages (la première partie 
 - Les barrières et les tas de crânes sont comptés comme des murs d'après leur seul aspect.
 - Les murs détruits pendant la partie ne sont pas signalés. Un essai n'a donné que de fausses alertes (11, aucune vraie), il a été retiré ; cela a changé une seule case de b, depuis lue juste.
 - **a et b ont maintenant été vues** : le prochain réglage devra être vérifié sur d'autres vidéos.
+
+## Trois contre trois
+
+Le système suit maintenant les alliés, lit les portraits du haut (qui est éliminé) et les manches. Vidéo e, jamais regardée avant : 25 images annotées à l'œil, code gelé, une seule analyse.
+
+| Vidéo e, à l'aveugle | Résultat |
+|---|---|
+| Manches | 2 à 0, juste |
+| Éliminations | 6 pour, 1 contre, juste |
+| Alliés trouvés | 47 sur 48 |
+| Ennemis trouvés | 11 sur 13 |
+| Joueur trouvé | **12 sur 17** : perdu quand un allié ou sa visée passe sur sa barre |
+| Points de vie, joueur en vie | 38 sur 45 |
+| Points de vie, après l'élimination | **13 sur 25** : l'image devient bleutée |
+| Unités inventées | 7 |
+
+Trois annotations de points de vie ont été revues après agrandissement (deux corrigées, une écartée). Les tirs en 3 contre 3 ne sont pas mesurés, et beaucoup de fausses détections restent.
 
 ## Autres vidéos
 
@@ -105,12 +155,12 @@ Mesuré sur un serveur à 4 cœurs, pour 46 secondes de partie :
 
 ## Limites
 
-- Trois parties lues, peu d'images annotées. Rien ne prouve encore que cela marche sur toutes les cartes et tous les modes.
+- Huit vidéos lues, peu d'images annotées. Rien ne prouve encore que cela marche sur toutes les cartes et tous les modes.
 - La place du bouton du Super et la perspective sont mesurées sur la première vidéo.
 - Barre du joueur bleue : non gérée.
 - Quand un ennemi est collé au joueur, un nombre peut cacher l'autre et la vie être mal lue un instant.
 - Les zones au sol des ennemis ne sont pas reconnues comme des attaques.
-- Les petits obstacles du décor ne sont presque jamais reconnus dans un décor nouveau.
+- Sur une carte absente du catalogue, les petits obstacles ne sont presque jamais reconnus.
 - Trop lent pour du direct : le programme sert après la partie.
 
 ## Fichiers
@@ -123,6 +173,8 @@ Mesuré sur un serveur à 4 cœurs, pour 46 secondes de partie :
 | `suivre.py` | annule le mouvement de la caméra, suit chaque unité, corrige les lectures isolées fausses |
 | `tirs.py` | projectiles, attaques, coups reçus |
 | `terrain.py` | carte vue du dessus, puis sol, murs, eau et buissons |
+| `cartes.py`, `cartes.json.gz`, `cartes_noms.json` | reconnaît la carte dans le catalogue |
+| `catalogue.py`, `catalogue.csv`, `CARTES.md` | décrit chaque carte, par mode |
 | `analyser.py` | enchaîne le tout |
 | `partie.py`, `analyser-ma-partie.bat` | une vidéo donne un bilan en français |
 | `machine.py` | s'adapte à la mémoire libre |
@@ -135,3 +187,5 @@ Mesuré sur un serveur à 4 cœurs, pour 46 secondes de partie :
 | `police/` | Lilita One, licence libre OFL, sert à reconnaître les chiffres |
 
 Les vidéos et le dossier `sorties/` ne vont jamais sur GitHub.
+
+Les plans viennent des images de [Brawlify/CDN](https://github.com/Brawlify/CDN), les noms de l'[API publique de Brawlify](https://api.brawlapi.com/v1/maps). Ce contenu n'est pas officiel et n'est pas approuvé par Supercell ; voir la [politique de contenu de fans](https://supercell.com/en/fan-content-policy/).
