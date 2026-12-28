@@ -1,0 +1,7 @@
+# Tout ce qui est privé ou lourd reste hors de GitHub (le dépôt est public).
+donnees/
+config.local.json
+.env
+*.key
+__pycache__/
+*.pyc
