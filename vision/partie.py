@@ -140,8 +140,10 @@ if __name__ == "__main__":
     r = analyser(o.video, o.debut, o.fin)
     (dossier / "analyse.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
     texte = bilan(r)
-    (dossier / "bilan.txt").write_text(texte, encoding="utf-8")
-    print(f"\n{texte}\n\nCalcul : {minute(time.time() - t0)} pour {r['images']} images ({r['images'] / (time.time() - t0):.1f} par seconde).")
+    duree = time.time() - t0
+    texte += f"\n\nCalcul : {minute(duree)} pour {r['images']} images ({r['images'] / duree:.1f} par seconde), mémoire libre au départ {libre} Mo."
+    (dossier / "bilan.txt").write_text(texte + "\n", encoding="utf-8")
+    print(f"\n{texte}")
     if o.annotee:
         from rapport import rapport
         rapport(o.video, r, dossier / "rapport.mp4")

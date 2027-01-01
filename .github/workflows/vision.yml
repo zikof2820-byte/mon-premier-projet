@@ -23,3 +23,25 @@ jobs:
           python vision\tests\video_fabriquee.py "partie d'essai é.mp4"
           echo.| call vision\analyser-ma-partie.bat "%CD%\partie d'essai é.mp4"
           type "vision\sorties\partie-d-essai-é\bilan.txt" || exit 1
+
+  # Le dossier tout prêt, sans le Python de la machine : c'est ce que reçoit l'utilisateur.
+  paquet:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r vision/requirements.txt
+      - run: python vision/tests/video_fabriquee.py essai.mp4
+      - run: python vision/paquet.py "C:\dossier d'essai é\ARENA-AI" essai.mp4
+      - name: Double-clic, avec un Windows sans Python
+        shell: cmd
+        run: |
+          set "PATH=C:\Windows\System32;C:\Windows"
+          set ARENA_ESSAI=1
+          cd /d C:\
+          echo.| call "C:\dossier d'essai é\ARENA-AI\LANCER.bat" || exit /b 1
+          type "C:\dossier d'essai é\ARENA-AI\RESULTAT.txt"
+          findstr /c:"Calcul" "C:\dossier d'essai é\ARENA-AI\RESULTAT.txt" || exit /b 1

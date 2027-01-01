@@ -11,6 +11,8 @@ Lit l'enregistrement d'écran d'une partie **déjà jouée** et en tire ce que l
 
 Filmer **dès l'écran de chargement** : c'est lui qui dit quel joueur a quel Brawler. Le début de la partie est trouvé tout seul. Fermer le navigateur avant de lancer : le programme se limite à la mémoire libre, donc il va plus vite s'il y en a.
 
+Sans rien installer : `python paquet.py destination video.mp4` fabrique un dossier complet pour Windows, Python compris. L'utilisateur double-clique sur `LANCER.bat` et le bilan s'ouvre tout seul dans `RESULTAT.txt`.
+
 ## Utilisation en ligne de commande
 
 ```
