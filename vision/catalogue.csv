@@ -1,0 +1,1156 @@
+﻿images;format;murs;blocs_indestructibles;petits_obstacles;caisses;eau;buissons;passages_etroits;zone_ouverte;ligne_de_tir;cases_inconnues;style;nom;mode;statut;reconnaissance
+0 782;équipes, 21 x 33;7,8;24;0;0;0,0;21,4;0;5;5,36;0;surtout de près;Temple Ruins;Prime;ancienne (désactivée);réussie en simulation
+1 58 89;équipes, 21 x 33;7,5;24;0;0;0,0;23,7;0;7;5,45;0;surtout de près;Stone Fort / Snow Fort / Merch Fort;Prime / Razzia de gemmes;ancienne (désactivée);réussie en simulation
+2 64 1156 1397;équipes, 21 x 33;8,4;0;0;0;0,0;18,8;0;5;5,2;0;surtout de près;Deathcap Trap / Spruce Up;Prime / Razzia de gemmes;ancienne (désactivée);réussie en simulation
+3 8;équipes, 21 x 33;6,9;6;0;0;0,0;18,2;0;7;5,87;0;mixte;Crystal Clearing / Crystal Arcade;Prime / Razzia de gemmes;ancienne (désactivée) / en service;réussie en simulation
+4 624 671;équipes, 21 x 33;11,3;0;0;0;0,0;77,6;0;7;5,22;0;surtout de près;Snake Prairie;Prime / Wipeout;ancienne (désactivée);réussie en simulation
+5;équipes, 21 x 33;7,8;8;0;0;2,6;7,1;0;7;6,07;0;favorable aux tireurs de loin;Shooting Star;Prime;en service;réussie en simulation
+6 783;équipes, 21 x 33;9,2;0;0;0;0,0;44,6;0;3;4,98;0;surtout de près;Outlaw Camp;Prime;ancienne (désactivée);réussie en simulation
+7 780;équipes, 21 x 33;12,4;10;0;0;0,0;20,2;0;5;4,95;0;surtout de près;Hard Rock Mine;Razzia de gemmes;en service / ancienne (désactivée);réussie en simulation
+9;équipes, 21 x 33;5,5;0;0;0;0,0;20,6;0;5;5,96;0;mixte;Deathcap Trap;Razzia de gemmes;en service;réussie en simulation
+10;équipes, 21 x 33;5,5;24;0;0;0,0;23,7;0;7;6,07;0;mixte;Gem Fort;Razzia de gemmes;en service;réussie en simulation
+11;équipes, 21 x 33;8,7;0;0;0;0,0;24,2;2;9;5,42;0;surtout de près;Undermine;Razzia de gemmes;en service;réussie en simulation
+12 62 357;équipes, 21 x 33;10,7;0;0;0;0,0;11,8;0;5;5,32;0;mixte;Deep Diner / Snowy Siege;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+13 188 752;Survivant, 60 x 60;12,9;0;0;22;1,2;16,1;0;5;6,04;0;surtout de près;Skull Creek;Survivant solo / Drum Roll;ancienne (désactivée);vérifiée sur une vraie vidéo
+14;Survivant, 60 x 60;9,9;0;0;38;9,4;9,9;3;5;6,08;0;mixte;Scorched Stone;Survivant solo;ancienne (désactivée);réussie en simulation
+15 789;Survivant, 60 x 60;15,5;0;0;32;0,0;29,2;0;7;5,39;0;surtout de près;Rockwall Brawl;Survivant solo / Drum Roll;ancienne (désactivée);vérifiée sur une vraie vidéo
+16 37 790 848 950 951 952;Survivant, 60 x 60;8,3;0;0;24;5,1;21,9;0;7;6,44;0;mixte;Feast Or Famine;Survivant solo / Survivant duo / Drum Roll / Survivant trio;ancienne (désactivée) / en service;réussie en simulation
+17 784;équipes, 21 x 33;9,5;0;0;0;6,9;10,4;1;7;5,59;0;favorable aux tireurs de loin;Bandit Stash;Braquage;ancienne (désactivée);réussie en simulation
+18 785;équipes, 21 x 33;10,4;12;0;0;4,6;15,4;0;5;6,23;0;favorable aux tireurs de loin;Kaboom Canyon;Braquage;en service / ancienne (désactivée);réussie en simulation
+19;équipes, 21 x 33;10,0;16;1;0;5,2;13,3;0;7;5,8;0;favorable aux tireurs de loin;Safe Zone;Braquage;en service;incertaine en simulation
+20;étroite, 17 x 33;14,8;0;0;9;0,0;8,6;0;7;4,25;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+21;équipes, 21 x 33;9,1;0;0;0;8,7;11,8;1;5;5,79;0;favorable aux tireurs de loin;Team Day;Big Game;ancienne (désactivée);réussie en simulation
+22 619;équipes, 21 x 33;6,9;0;0;0;0,0;8,9;0;7;5,59;0;favorable aux tireurs de loin;Hideout;Prime / Wipeout;en service / ancienne (désactivée);incertaine en simulation
+23;équipes, 21 x 33;8,7;0;0;0;2,9;22,5;0;5;5,13;0;surtout de près;G.g. Mortuary;Braquage;ancienne (désactivée);incertaine en simulation
+24 786;équipes, 21 x 33;6,9;0;0;0;0,0;5,5;0;7;5,78;0;favorable aux tireurs de loin;Backyard Bowl;Brawl Ball;en service / ancienne (désactivée);incertaine en simulation
+25 787;équipes, 21 x 33;11,7;0;0;0;0,0;2,6;0;7;4,79;0;mixte;Triple Dribble;Brawl Ball;en service / ancienne (désactivée);incertaine en simulation
+26;équipes, 21 x 33;5,6;0;0;0;0,0;13,3;0;7;5,69;0;mixte;Pinhole Punt;Brawl Ball;en service;réussie en simulation
+27;étroite, 17 x 33;19,1;100;0;0;0,0;0,0;0;7;4,14;0;favorable aux tireurs de loin;Pachinko Park;Robo Rumble;ancienne (désactivée);incertaine en simulation
+28 43 793 942;Survivant, 60 x 60;11,9;0;0;36;1,4;5,9;0;9;6,41;0;mixte;Double Trouble;Survivant duo / Survivant solo / Drum Roll / Survivant trio;ancienne (désactivée);réussie en simulation
+29;étroite, 17 x 33;19,6;104;0;0;1,1;0,0;0;7;3,76;0;surtout de près;Steel Junction;Robo Rumble;ancienne (désactivée);incertaine en simulation
+30;équipes, 21 x 33;11,1;0;0;0;0,0;34,6;0;5;5,05;0;surtout de près;Chew Out;Big Game;ancienne (désactivée);réussie en simulation
+31;étroite, 17 x 33;14,4;0;0;0;0,0;71,8;0;7;4,55;0;surtout de près;Sapphire Plains;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+32;Survivant, 60 x 60;12,3;0;0;40;8,8;16,0;3;7;6,0;0;surtout de près;Acid Lakes;Survivant solo;ancienne (désactivée);réussie en simulation
+33 44 243 244 792 938;Survivant, 60 x 60;45,9;0;0;35;0,2;9,8;0;7;3,73;0;surtout de près;Cavern Churn;Survivant solo / Survivant duo / Drum Roll / Survivant trio;ancienne (désactivée);réussie en simulation
+34 189 751;Survivant, 60 x 60;12,9;0;0;22;1,2;16,0;0;5;6,04;0;surtout de près;Skull Creek;Survivant duo / Survivant trio;ancienne (désactivée) / en service;vérifiée sur une vraie vidéo
+35 788;Survivant, 60 x 60;9,9;0;0;38;9,5;9,9;0;5;6,08;0;mixte;Scorched Stone;Survivant duo / Drum Roll;ancienne (désactivée);réussie en simulation
+36 937;Survivant, 60 x 60;15,5;0;0;32;0,0;29,2;0;7;5,39;0;surtout de près;Rockwall Brawl;Survivant duo / Survivant trio;ancienne (désactivée);vérifiée sur une vraie vidéo
+38;Survivant, 60 x 60;12,3;0;0;40;8,8;16,0;3;7;6,0;0;surtout de près;Acid Lakes;Survivant duo;ancienne (désactivée);réussie en simulation
+39;Survivant, 60 x 60;15,5;0;0;0;2,1;2,1;0;7;5,07;0;surtout de près;Keep Safe;Robo Rumble;ancienne (désactivée);réussie en simulation
+40 59 359;équipes, 21 x 33;11,5;0;0;0;0,0;17,0;0;5;4,77;0;surtout de près;Chill Space / Holiday Chill;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+41 113;équipes, 21 x 33;5,8;0;0;0;8,1;13,3;0;5;5,94;0;favorable aux tireurs de loin;Echo Chamber / Bouncing Diner;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+42;équipes, 21 x 33;12,1;0;0;0;5,6;11,5;0;5;4,47;0;surtout de près;Fancy Fencing;Braquage;ancienne (désactivée);réussie en simulation
+45 46 941 962 963 964;Survivant, 60 x 60;11,9;0;0;44;33,3;28,9;0;7;5,89;0;surtout de près;Island Invasion;Survivant solo / Survivant duo / Survivant trio;ancienne (désactivée);réussie en simulation
+47;équipes, 21 x 33;12,4;0;0;0;3,5;10,4;0;5;4,58;0;surtout de près;Forks Out;Braquage;ancienne (désactivée);réussie en simulation
+48;équipes, 21 x 33;6,6;0;0;0;6,3;22,8;0;7;6,16;0;favorable aux tireurs de loin;Flooded Mine;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+49;équipes, 21 x 33;9,8;0;0;0;4,2;16,5;0;3;4,93;0;surtout de près;Cactus Corridor;Braquage;ancienne (désactivée);réussie en simulation
+50;équipes, 21 x 33;11,3;0;0;0;0,0;15,6;0;7;4,88;0;surtout de près;Sneaky Fields;Brawl Ball;en service;réussie en simulation
+51 259;équipes, 21 x 33;9,4;0;0;0;0,0;7,2;0;5;4,98;0;mixte;Super Beach;Brawl Ball;en service / ancienne (désactivée);réussie en simulation
+52;équipes, 21 x 33;4,8;0;0;0;9,5;14,7;2;7;6,07;0;favorable aux tireurs de loin;Puddle Splash;Brawl Ball;ancienne (désactivée);réussie en simulation
+53;équipes, 21 x 33;13,3;20;0;0;0,0;18,3;0;7;5,1;0;surtout de près;Hot Potato;Braquage;en service;réussie en simulation
+54 358 620;équipes, 21 x 33;7,2;16;0;0;15,9;15,9;0;5;5,44;0;mixte;Canal Grande;Prime / Wipeout;ancienne (désactivée);réussie en simulation
+55 56 190 191 1197 1252;Survivant, 60 x 60;15,8;0;0;32;4,8;12,6;0;5;4,87;0;surtout de près;Hot Maze;Survivant solo / Survivant duo / Loaded Showdown / Loaded Duo Showdown;ancienne (désactivée) / en service, mode d'événement;réussie en simulation
+57;Survivant, 60 x 60;17,6;0;0;0;0,0;0,0;0;9;4,95;0;surtout de près;Machine Zone;Boss Fight;ancienne (désactivée);réussie en simulation
+60;équipes, 21 x 33;8,9;0;0;0;0,0;24,0;0;9;5,37;0;surtout de près;Snowball Fight;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+61 305 664 685 708 1319;équipes, 21 x 33;12,4;10;0;0;0,0;19,9;0;7;4,95;0;surtout de près;Ice Block Rock / Hard Rock Mine;Razzia de gemmes;ancienne (désactivée) / en service;réussie en simulation
+63;équipes, 21 x 33;13,9;0;0;0;0,0;14,4;0;5;4,13;0;surtout de près;Gift Wrap;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+65;équipes, 21 x 33;32,6;0;0;0;0,0;43,1;1;5;2,92;0;surtout de près;Hunting Party;Big Game;ancienne (désactivée);réussie en simulation
+66;équipes, 21 x 33;12,8;0;0;0;0,0;15,3;0;5;4,41;0;surtout de près;Table Flip;Big Game;ancienne (désactivée);réussie en simulation
+67;Survivant, 60 x 60;15,8;0;0;0;4,2;0,0;0;7;4,91;0;surtout de près;Metal Scrap;Boss Fight;ancienne (désactivée);réussie en simulation
+68;Survivant, 60 x 60;28,0;0;0;0;0,0;0,0;0;7;3,86;0;surtout de près;Vault Defenders;Robo Rumble;ancienne (désactivée);réussie en simulation
+69 74;équipes, 21 x 33;10,7;0;0;0;8,7;3,9;0;7;5,14;0;mixte;Split Second;Braquage;ancienne (désactivée);réussie en simulation
+70 75;équipes, 21 x 33;14,4;0;0;0;0,0;12,7;0;7;4,25;0;surtout de près;Rolling Rumble;Braquage;ancienne (désactivée);réussie en simulation
+71 76;équipes, 21 x 33;10,4;0;0;0;11,4;8,9;0;5;4,97;0;mixte;Twist And Shoot;Braquage;ancienne (désactivée);réussie en simulation
+72;équipes, 21 x 33;2,6;4;0;0;15,0;12,4;3;7;6,92;0;favorable aux tireurs de loin;Bridge Too Far;Braquage;en service;réussie en simulation
+73 78;équipes, 21 x 33;11,3;0;0;0;5,2;8,7;0;7;4,89;0;surtout de près;Corner Case;Braquage;ancienne (désactivée);réussie en simulation
+77;équipes, 21 x 33;2,9;4;0;0;18,2;11,8;0;9;6,88;0;favorable aux tireurs de loin;Bridge Too Far;Braquage;ancienne (désactivée);réussie en simulation
+79 84;équipes, 21 x 33;6,9;0;0;0;18,2;8,1;0;5;5,53;0;favorable aux tireurs de loin;Canal Grande;Prime;ancienne (désactivée);réussie en simulation
+80 85;équipes, 21 x 33;15,0;0;0;0;3,5;12,7;0;5;4,78;0;surtout de près;Bull Pen;Prime;ancienne (désactivée);réussie en simulation
+81 86;équipes, 21 x 33;8,1;0;0;0;0,0;13,4;0;3;5,09;0;surtout de près;Excel;Prime;ancienne (désactivée);réussie en simulation
+82;équipes, 21 x 33;15,9;30;0;0;6,8;19,6;0;5;4,86;0;surtout de près;Layer Cake;Prime;en service;réussie en simulation
+83 88 621;équipes, 21 x 33;6,9;10;0;0;0,0;14,4;0;7;5,45;0;mixte;Dry Season;Prime / Wipeout;en service / ancienne (désactivée);réussie en simulation
+87 622;équipes, 21 x 33;16,7;30;0;0;6,6;19,6;0;5;4,79;0;surtout de près;Layer Cake;Prime / Wipeout;ancienne (désactivée);réussie en simulation
+90;équipes, 21 x 33;8,9;0;0;0;0,0;20,5;0;9;5,37;0;surtout de près;Undermine;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+91;équipes, 21 x 33;9,5;0;0;0;0,0;11,8;0;5;5,48;0;mixte;Deep Diner;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+92;équipes, 21 x 33;5,3;0;0;0;5,2;8,1;1;7;5,88;0;favorable aux tireurs de loin;Pool Party;Brawl Ball;ancienne (désactivée);réussie en simulation
+93 94;Survivant, 60 x 60;20,4;0;0;24;2,9;6,8;0;9;6,02;0;mixte;Dune Drift;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+95;Survivant, 60 x 60;10,4;0;0;35;0,0;28,7;0;9;6,64;0;mixte;Stormy Plains;Survivant solo;ancienne (désactivée);réussie en simulation
+96;Survivant, 60 x 60;10,4;0;0;35;0,0;28,6;0;9;6,64;0;mixte;Stormy Plains;Survivant duo;ancienne (désactivée);réussie en simulation
+97;grande équipe, 27 x 39;11,9;0;3;0;0,0;11,0;6;9;5,83;0;favorable aux tireurs de loin;Bot Drop;Spirit Wars;ancienne (désactivée);réussie en simulation
+98;grande équipe, 27 x 39;14,2;0;5;0;0,0;5,3;9;7;4,55;1;surtout de près;Some Assembly Required;Spirit Wars;ancienne (désactivée);réussie en simulation
+99;grande équipe, 27 x 39;11,8;0;7;0;5,3;2,7;8;7;5,22;1;favorable aux tireurs de loin;Nuts & Bolts;Spirit Wars;ancienne (désactivée);réussie en simulation
+100;équipes, 21 x 33;9,5;0;0;0;4,8;25,0;0;7;5,89;0;mixte;Royal Tribute;Braquage;ancienne (désactivée);réussie en simulation
+101;Survivant, 60 x 60;6,9;0;0;38;6,9;18,0;0;9;6,72;0;mixte;Dark Passage;Survivant solo;ancienne (désactivée);vérifiée sur une vraie vidéo
+102 199 849;Survivant, 60 x 60;6,9;0;0;38;6,9;18,0;0;9;6,69;0;mixte;Dark Passage;Survivant duo / Survivant trio;ancienne (désactivée);vérifiée sur une vraie vidéo
+103 194;Survivant, 60 x 60;10,9;0;0;28;7,8;20,1;0;5;5,91;0;surtout de près;Ghost Point;Survivant solo;ancienne (désactivée);réussie en simulation
+104 195;Survivant, 60 x 60;10,9;0;0;28;7,8;20,2;0;5;5,91;0;surtout de près;Ghost Point;Survivant duo;ancienne (désactivée);réussie en simulation
+105 106;Survivant, 60 x 60;15,7;0;0;37;5,3;17,4;0;7;5,48;0;surtout de près;Erratic Blocks;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+107 108;Survivant, 60 x 60;14,2;0;0;32;10,9;7,9;1;5;6,14;0;mixte;River Rush;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+109 110 200 201;Survivant, 60 x 60;26,0;0;0;34;6,9;13,5;2;9;6,57;0;mixte;Eye Of The Storm;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+111;équipes, 21 x 33;12,7;0;0;0;0,0;23,4;0;5;4,83;0;surtout de près;Diamond Dust;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+112;équipes, 21 x 33;11,8;0;0;0;0,0;18,2;0;3;4,47;0;surtout de près;Four Squared;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+114;équipes, 21 x 33;11,1;0;0;0;5,2;21,9;0;5;5,01;0;surtout de près;Escape Velocity;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+115 665 1320;équipes, 21 x 33;6,6;4;0;0;0,0;25,7;0;7;6,05;0;mixte;Double Swoosh;Razzia de gemmes;en service / ancienne (désactivée);réussie en simulation
+116;équipes, 21 x 33;12,1;0;0;0;0,0;25,1;0;9;4,7;0;surtout de près;Cell Division;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+117;équipes, 21 x 33;8,9;0;0;0;5,5;26,8;0;5;4,94;0;surtout de près;Spring Trap;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+118;équipes, 21 x 33;8,9;0;0;0;0,0;13,9;0;7;4,91;0;surtout de près;Pinball Dreams;Brawl Ball;en service;réussie en simulation
+119;Survivant, 60 x 60;26,1;0;0;0;6,8;13,5;2;9;6,54;0;mixte;Team Day;Big Game;ancienne (désactivée);réussie en simulation
+120;Survivant, 60 x 60;14,3;0;0;0;10,9;7,9;1;5;6,13;0;mixte;Chew Out;Big Game;ancienne (désactivée);réussie en simulation
+121;étroite, 17 x 33;6,6;11;0;1;2,9;1,6;0;9;5,5;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+122;équipes, 21 x 33;10,4;8;0;0;0,0;7,8;0;7;5,96;0;favorable aux tireurs de loin;Minecart Madness;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+123;Survivant, 60 x 60;8,1;0;0;32;17,6;11,2;0;7;6,41;0;mixte;Flying Fantasies;Survivant solo;ancienne (désactivée);réussie en simulation
+124 940;Survivant, 60 x 60;8,1;0;0;32;17,6;11,2;0;7;6,41;0;mixte;Flying Fantasies;Survivant duo / Survivant trio;ancienne (désactivée);réussie en simulation
+125;Survivant, 60 x 60;13,0;0;0;34;8,3;8,8;0;7;6,29;0;mixte;Royal Runway;Survivant solo;ancienne (désactivée);réussie en simulation
+126;Survivant, 60 x 60;13,0;0;0;34;8,3;8,8;0;7;6,29;0;mixte;Royal Runway;Survivant duo;ancienne (désactivée);réussie en simulation
+127;grande équipe, 27 x 39;17,4;0;4;0;0,0;8,0;7;5;4,34;1;surtout de près;Junk Park;Spirit Wars;ancienne (désactivée);réussie en simulation
+128;grande équipe, 27 x 39;16,2;0;7;0;0,0;6,3;2;5;4,74;1;mixte;Sparring Match;Spirit Wars;ancienne (désactivée);réussie en simulation
+129;grande équipe, 27 x 39;12,5;0;4;0;1,9;5,7;7;5;5,19;0;favorable aux tireurs de loin;Straight Shot;Spirit Wars;ancienne (désactivée);réussie en simulation
+130;grande équipe, 27 x 39;16,9;0;6;0;0,0;0,0;7;5;4,37;1;mixte;Assembly Attack;Spirit Wars;ancienne (désactivée);réussie en simulation
+131;grande équipe, 27 x 39;12,3;0;4;0;0,6;7,7;6;7;5,45;0;favorable aux tireurs de loin;Robo Highway;Spirit Wars;ancienne (désactivée);réussie en simulation
+132;équipes, 21 x 33;7,4;0;0;0;0,0;21,4;1;5;5,24;0;surtout de près;Center Stage;Brawl Ball;en service;réussie en simulation
+133;Survivant, 60 x 60;7,0;0;0;0;13,2;0,0;0;9;6,79;0;favorable aux tireurs de loin;Danger Zone;Boss Fight;ancienne (désactivée);réussie en simulation
+134;équipes, 21 x 33;11,0;0;0;0;0,0;13,0;0;5;4,61;0;surtout de près;Curveball;Brawl Ball;ancienne (désactivée);réussie en simulation
+135 136;Survivant, 60 x 60;14,1;0;0;32;1,1;13,2;0;9;5,79;0;surtout de près;Superstar;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+137;équipes, 21 x 33;4,9;10;2;0;0,0;21,9;1;5;6,24;0;favorable aux tireurs de loin;Pit Stop;Braquage;en service;réussie en simulation
+138;équipes, 21 x 33;12,8;0;0;0;5,8;6,3;0;5;4,57;0;surtout de près;Side Story;Braquage;ancienne (désactivée);réussie en simulation
+139;équipes, 21 x 33;12,4;0;0;0;5,2;4,6;0;7;5,04;0;mixte;Cross Cut;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+140;équipes, 21 x 33;8,4;0;0;0;12,7;23,1;0;5;6,59;0;favorable aux tireurs de loin;Stock Crash;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+141;grande équipe, 27 x 39;12,0;0;4;0;2,3;12,0;1;5;5,28;0;mixte;Mecha Match;Spirit Wars;ancienne (désactivée);réussie en simulation
+142;grande équipe, 27 x 39;15,2;0;3;0;0,0;13,7;4;7;4,78;0;surtout de près;Factory Rush;Spirit Wars;ancienne (désactivée);réussie en simulation
+143 710;équipes, 21 x 33;8,9;0;0;0;0,0;11,8;0;5;5,27;0;mixte;Beach Ball;Brawl Ball;en service / ancienne (désactivée);réussie en simulation
+144;équipes, 21 x 33;10,7;0;0;0;0,0;11,3;0;7;4,84;0;surtout de près;Sunny Soccer;Brawl Ball;en service;réussie en simulation
+145;équipes, 21 x 33;10,1;0;0;0;18,5;25,1;0;5;5,07;0;surtout de près;Beachcombers;Braquage;ancienne (désactivée);réussie en simulation
+146;équipes, 21 x 33;15,4;0;0;0;0,0;29,1;0;5;4,84;0;surtout de près;Twisted Gems;Braquage;ancienne (désactivée);réussie en simulation
+147;équipes, 21 x 33;9,8;0;0;0;4,0;12,7;0;5;5,29;0;mixte;Acute Angle;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+148;équipes, 21 x 33;15,9;0;0;0;1,7;15,0;0;5;4,37;0;surtout de près;Snake Shop;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+149;équipes, 21 x 33;13,0;0;0;0;0,0;20,8;0;5;4,26;0;surtout de près;Sunstroke;Prime;ancienne (désactivée);réussie en simulation
+150;équipes, 21 x 33;10,4;0;0;0;0,0;17,6;0;7;5,42;0;mixte;Burning Sands;Prime;ancienne (désactivée);réussie en simulation
+151;équipes, 21 x 33;13,6;0;0;0;0,0;14,4;0;7;5,13;0;surtout de près;Figure 8;Braquage;ancienne (désactivée);réussie en simulation
+152 153;Survivant, 60 x 60;11,5;0;0;36;6,8;16,4;0;7;6,38;0;mixte;Deserted Vertex;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+154 155;Survivant, 60 x 60;8,8;0;0;42;9,8;14,1;0;9;6,5;0;mixte;Outrageous Outback;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+156 157;Survivant, 60 x 60;11,5;0;0;29;2,4;8,2;0;7;6,32;0;mixte;Barren Badlands;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+158;équipes, 21 x 33;9,5;0;0;0;0,0;19,6;0;5;5,42;0;mixte;Royal Flush;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+159 354;équipes, 21 x 33;10,4;0;0;0;6,3;19,9;0;5;5,16;0;surtout de près;Overgrown Canyon;Prime;ancienne (désactivée);réussie en simulation
+160;équipes, 21 x 33;7,8;0;0;0;0,0;11,3;0;7;5,44;0;mixte;Field Goal;Brawl Ball;ancienne (désactivée);réussie en simulation
+161;équipes, 21 x 33;6,1;0;0;0;0,0;12,1;4;5;5,62;0;mixte;Post Haste;Brawl Ball;ancienne (désactivée);réussie en simulation
+162;équipes, 21 x 33;7,5;0;0;0;0,0;9,5;0;5;5,46;0;mixte;Slalom Slam;Brawl Ball;ancienne (désactivée);réussie en simulation
+163;équipes, 21 x 33;8,4;0;0;0;0,0;30,6;0;5;5,22;0;surtout de près;Coarse Course;Brawl Ball;ancienne (désactivée);réussie en simulation
+164;équipes, 21 x 33;9,8;0;0;0;0,0;10,7;0;7;4,97;0;surtout de près;Power Shot;Brawl Ball;ancienne (désactivée);réussie en simulation
+165 166;Survivant, 60 x 60;17,6;0;0;30;1,8;12,3;0;7;5,78;0;surtout de près;Critical Crossing;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+167;Survivant, 60 x 60;10,9;0;0;24;7,8;18,7;0;5;5,95;0;surtout de près;Last Stand;Takedown;ancienne (désactivée);réussie en simulation
+168;Survivant, 60 x 60;8,1;0;0;24;17,6;11,1;0;7;6,41;0;mixte;Boss Drop;Takedown;ancienne (désactivée);réussie en simulation
+169;Survivant, 60 x 60;8,3;0;0;22;0,0;12,7;0;7;6,29;0;mixte;Frenemies;Takedown;ancienne (désactivée);réussie en simulation
+170;Survivant, 60 x 60;16,6;0;0;24;0,0;4,5;0;7;5,07;0;surtout de près;Bulk Up;Takedown;ancienne (désactivée);réussie en simulation
+171;Survivant, 60 x 60;11,3;0;0;24;21,1;23,2;1;5;6,21;0;surtout de près;Training Montage;Takedown;ancienne (désactivée);réussie en simulation
+172;Survivant, 60 x 60;16,6;0;0;26;0,0;13,2;1;5;5,44;0;surtout de près;Maze Mayhem;Takedown;ancienne (désactivée);réussie en simulation
+173;Survivant, 60 x 60;13,9;0;0;24;0,0;13,8;0;7;4,92;0;surtout de près;Silly Standoff;Takedown;ancienne (désactivée);réussie en simulation
+174;Survivant, 60 x 60;14,2;0;0;0;5,3;10,9;0;7;6,37;0;mixte;Shore Shot;Lone Star;ancienne (désactivée);réussie en simulation
+175;Survivant, 60 x 60;12,3;0;0;0;3,6;11,9;0;7;6,54;0;mixte;Not So Safe;Lone Star;ancienne (désactivée);réussie en simulation
+176;Survivant, 60 x 60;14,5;0;0;0;1,0;14,9;0;7;6,53;0;mixte;Stolen Valor;Lone Star;ancienne (désactivée);réussie en simulation
+177;Survivant, 60 x 60;16,1;0;0;0;0,0;13,5;0;7;6,24;0;mixte;Cauliflower;Lone Star;ancienne (désactivée);réussie en simulation
+178;Survivant, 60 x 60;12,0;0;0;0;2,2;9,2;0;7;6,25;0;mixte;Close Call;Lone Star;ancienne (désactivée);réussie en simulation
+179;Survivant, 60 x 60;13,2;0;0;0;5,9;11,5;0;7;6,38;0;mixte;Spinning Solo;Lone Star;ancienne (désactivée);réussie en simulation
+180;Survivant, 60 x 60;15,8;0;0;0;4,2;19,4;0;5;6,09;0;surtout de près;Crossroads;Lone Star;ancienne (désactivée);réussie en simulation
+181;Survivant, 60 x 60;13,3;0;0;19;3,1;11,1;0;7;6,3;0;mixte;Peak Oil;Takedown;ancienne (désactivée);réussie en simulation
+182;Survivant, 60 x 60;14,2;0;0;24;4,1;11,5;0;7;5,8;0;surtout de près;Cuckoo Coup;Takedown;ancienne (désactivée);réussie en simulation
+183;Survivant, 60 x 60;13,7;0;1;28;3,8;12,2;0;7;6,15;0;mixte;Scrap Metal;Takedown;ancienne (désactivée);réussie en simulation
+184;Survivant, 60 x 60;18,1;0;0;24;1,6;13,1;0;5;5,02;0;surtout de près;Funky Punk;Takedown;ancienne (désactivée);réussie en simulation
+185;Survivant, 60 x 60;16,2;0;0;24;1,3;7,4;0;5;5,59;0;surtout de près;Clockwork;Takedown;ancienne (désactivée);réussie en simulation
+186;Survivant, 60 x 60;13,6;0;0;26;2,6;16,8;0;9;6,77;0;mixte;Alligator Alley;Takedown;ancienne (désactivée);réussie en simulation
+187;Survivant, 60 x 60;12,2;0;0;40;2,4;19,7;0;5;5,75;0;surtout de près;Tight Stuff;Takedown;ancienne (désactivée);réussie en simulation
+192 234;Survivant, 60 x 60;14,7;0;0;30;7,1;9,5;0;7;6,02;0;mixte;Acid Lakes / Two Thousand Lakes;Survivant solo;ancienne (désactivée);réussie en simulation
+193 235;Survivant, 60 x 60;14,7;0;0;30;7,1;9,5;0;7;6,02;0;mixte;Acid Lakes / Two Thousand Lakes;Survivant duo;ancienne (désactivée);réussie en simulation
+196 197;Survivant, 60 x 60;10,9;0;0;0;5,1;11,3;0;5;6,23;0;mixte;Forsaken Falls;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+198;Survivant, 60 x 60;6,9;0;0;38;6,9;18,0;0;9;6,69;0;mixte;Dark Passage;Survivant solo;ancienne (désactivée);vérifiée sur une vraie vidéo
+202;équipes, 21 x 33;8,9;0;0;0;0,0;13,3;0;9;5,19;0;mixte;Maze Creep;Present Plunder;ancienne (désactivée);réussie en simulation
+203;équipes, 21 x 33;17,3;0;0;0;0,0;12,4;2;5;4,21;0;surtout de près;Walk In Walk Out;Present Plunder;ancienne (désactivée);réussie en simulation
+204;équipes, 21 x 33;15,3;0;0;0;0,0;10,4;2;5;4,42;0;surtout de près;Zip Line;Present Plunder;ancienne (désactivée);réussie en simulation
+205;équipes, 21 x 33;16,7;0;0;0;0,0;17,9;2;5;4,2;0;surtout de près;Daylight Robbery;Present Plunder;ancienne (désactivée);réussie en simulation
+206;équipes, 21 x 33;12,4;0;0;0;4,3;17,7;0;5;4,99;0;surtout de près;Trophy Trespass;Present Plunder;ancienne (désactivée);réussie en simulation
+207;équipes, 21 x 33;18,5;0;0;0;0,0;11,0;0;5;4,57;0;surtout de près;Smugglers;Present Plunder;ancienne (désactivée);réussie en simulation
+208;équipes, 21 x 33;11,0;0;0;0;6,1;16,2;0;5;5,17;0;surtout de près;Twisted Plan;Present Plunder;ancienne (désactivée);réussie en simulation
+209;équipes, 21 x 33;15,0;0;0;0;0,0;19,0;0;5;4,44;0;surtout de près;Time Out;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+210;équipes, 21 x 33;16,2;0;0;0;0,0;20,5;0;5;4,47;0;surtout de près;Swirling Storm;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+211;équipes, 21 x 33;13,6;0;0;0;3,5;17,9;0;5;4,63;0;surtout de près;Excellent Escapade;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+212;équipes, 21 x 33;16,7;0;0;0;0,0;13,9;0;5;4,82;0;surtout de près;Spare Space;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+213;équipes, 21 x 33;17,9;0;0;0;0,0;17,0;0;5;4,08;0;surtout de près;Shabby Shells;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+214;équipes, 21 x 33;12,1;0;0;0;1,7;18,8;0;5;5,1;0;surtout de près;Secret Surprise;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+215;équipes, 21 x 33;15,3;0;0;0;0,0;28,3;0;7;4,39;0;surtout de près;Green Deck;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+216;équipes, 21 x 33;11,5;0;0;0;0,0;25,5;0;5;5,28;0;surtout de près;Bandit Cove;Braquage;ancienne (désactivée);réussie en simulation
+217;équipes, 21 x 33;13,3;0;0;0;2,3;24,0;0;7;5,4;0;surtout de près;Tornado Ring;Braquage;ancienne (désactivée);réussie en simulation
+218;équipes, 21 x 33;11,7;0;0;0;0,1;27,6;2;5;4,58;0;surtout de près;Deeper Danger;Prime;ancienne (désactivée);réussie en simulation
+219;équipes, 21 x 33;12,1;0;0;0;10,4;24,2;0;5;4,97;0;surtout de près;Land Ahoy;Prime;ancienne (désactivée);réussie en simulation
+220 221;Survivant, 60 x 60;15,3;0;0;27;2,8;12,0;0;7;5,77;0;surtout de près;Point Of View;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+222 223;Survivant, 60 x 60;19,4;0;0;28;1,4;11,0;0;5;5,29;0;surtout de près;Circular Canyon;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+224 225;Survivant, 60 x 60;12,2;0;0;20;0,0;17,8;0;7;6,02;0;surtout de près;Rocky Blocks;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+226 227;Survivant, 60 x 60;19,2;0;0;24;2,5;12,6;0;7;5,02;0;surtout de près;Stocky Stockades;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+228 229 943;Survivant, 60 x 60;11,9;0;0;27;5,8;11,2;0;5;5,95;0;mixte;Safety Center;Survivant solo / Survivant duo / Survivant trio;ancienne (désactivée);réussie en simulation
+230 231;Survivant, 60 x 60;16,4;0;0;24;3,3;9,3;0;5;5,32;0;surtout de près;Core Crumble;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+232 233;Survivant, 60 x 60;15,2;0;0;26;1,1;12,8;0;7;5,81;0;surtout de près;Treasure Hunt;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+236;équipes, 21 x 33;10,0;0;0;0;0,0;5,2;0;7;4,72;0;surtout de près;Bank Shot;Brawl Ball;ancienne (désactivée);réussie en simulation
+237;équipes, 21 x 33;15,0;0;0;0;0,0;7,6;0;9;4,42;0;surtout de près;Playbox;Brawl Ball;ancienne (désactivée);réussie en simulation
+238;équipes, 21 x 33;13,3;0;0;0;0,0;12,7;0;5;4,13;0;surtout de près;Penalty Kick;Brawl Ball;ancienne (désactivée);réussie en simulation
+239;équipes, 21 x 33;13,9;0;0;0;0,0;12,7;1;9;4,16;0;surtout de près;Substitute;Brawl Ball;ancienne (désactivée);réussie en simulation
+240;équipes, 21 x 33;10,8;1;0;0;0,0;4,3;0;7;4,72;0;surtout de près;Happy Feet;Brawl Ball;ancienne (désactivée);réussie en simulation
+241;équipes, 21 x 33;17,3;0;0;0;0,0;6,3;0;5;4,18;0;surtout de près;Square Off;Brawl Ball;ancienne (désactivée);réussie en simulation
+242;équipes, 21 x 33;24,7;0;0;0;0,0;9,1;1;5;4,01;0;surtout de près;Barrel Vault;Brawl Ball;ancienne (désactivée);réussie en simulation
+245;équipes, 21 x 33;11,1;0;8;0;5,8;4,6;0;7;5,26;0;mixte;Quarter Pounder;Zone réservée;ancienne (désactivée);réussie en simulation
+246;équipes, 21 x 33;6,3;0;11;0;3,9;2,0;0;9;5,79;0;favorable aux tireurs de loin;High Score;Zone réservée;ancienne (désactivée);réussie en simulation
+247;équipes, 21 x 33;8,9;0;0;0;3,5;12,3;0;5;5,35;0;mixte;Temple Of Boom;Zone réservée;ancienne (désactivée);réussie en simulation
+248;équipes, 21 x 33;12,6;1;0;0;5,8;10,7;0;7;5,33;0;mixte;Breakout Brawl;Zone réservée;ancienne (désactivée);réussie en simulation
+249;équipes, 21 x 33;13,1;0;0;0;2,9;22,2;0;5;5,11;0;surtout de près;Controller Chaos;Zone réservée;ancienne (désactivée);réussie en simulation
+250;équipes, 21 x 33;14,1;0;0;0;2,5;16,3;0;5;4,84;0;surtout de près;Golden Hacks;Zone réservée;ancienne (désactivée);réussie en simulation
+251;équipes, 21 x 33;10,5;0;0;0;0,0;18,9;0;5;5,37;0;mixte;Street Brawler 2;Zone réservée;ancienne (désactivée);réussie en simulation
+252 261;équipes, 21 x 33;9,8;0;0;0;0,0;19,3;0;7;5,33;0;surtout de près;Galaxy Arena;Brawl Ball;ancienne (désactivée);réussie en simulation
+253;équipes, 21 x 33;12,3;0;0;0;0,3;10,4;0;7;4,84;0;surtout de près;Shoulder Bash;Brawl Ball;ancienne (désactivée);réussie en simulation
+254;équipes, 21 x 33;11,3;0;0;0;0,0;10,2;0;5;4,77;0;surtout de près;Well Cut;Brawl Ball;ancienne (désactivée);réussie en simulation
+255;équipes, 21 x 33;11,0;0;0;0;0,0;14,4;0;5;4,52;0;surtout de près;Center Field;Brawl Ball;ancienne (désactivée);réussie en simulation
+256;équipes, 21 x 33;9,5;0;0;0;0,0;18,3;0;7;4,97;0;surtout de près;Warped Beach;Brawl Ball;ancienne (désactivée);réussie en simulation
+257;Survivant, 60 x 60;12,0;0;0;40;8,4;16,2;0;7;6,05;0;surtout de près;Thousand Lakes;Survivant solo;ancienne (désactivée);réussie en simulation
+258;Survivant, 60 x 60;12,0;0;0;40;8,4;16,2;1;7;6,04;0;surtout de près;Thousand Lakes;Survivant duo;ancienne (désactivée);réussie en simulation
+260;équipes, 21 x 33;8,9;0;0;0;0,0;14,0;0;7;4,91;0;surtout de près;Pinball Dreams;Brawl Ball;ancienne (désactivée);réussie en simulation
+262;grande équipe, 27 x 39;16,1;0;7;0;0,0;4,0;6;7;5,02;1;mixte;Crated Factory;Spirit Wars;ancienne (désactivée);réussie en simulation
+263;grande équipe, 27 x 39;11,3;0;5;0;5,0;7,8;9;5;5,66;1;favorable aux tireurs de loin;Fenced In;Spirit Wars;ancienne (désactivée);réussie en simulation
+264;grande équipe, 27 x 39;16,3;0;7;0;0,8;12,4;6;5;4,5;1;surtout de près;Olive Branch;Spirit Wars;ancienne (désactivée);réussie en simulation
+265;équipes, 21 x 33;11,5;0;0;0;0,1;23,1;0;3;4,59;0;surtout de près;Heat Wave;Prime;ancienne (désactivée);réussie en simulation
+266;équipes, 21 x 33;11,5;0;0;0;0,0;30,6;0;7;5,23;0;surtout de près;Cobweb;Prime;ancienne (désactivée);réussie en simulation
+267;équipes, 21 x 33;14,1;0;0;0;0,0;12,1;0;7;4,94;0;surtout de près;Traffic Jam;Braquage;ancienne (désactivée);réussie en simulation
+268;équipes, 21 x 33;14,6;0;0;0;2,3;8,1;0;5;4,77;0;surtout de près;Crossroads;Braquage;ancienne (désactivée);réussie en simulation
+269;équipes, 21 x 33;21,2;0;46;0;0,9;17,5;7;5;3,65;0;surtout de près;Super City;Super City Rampage;ancienne (désactivée);réussie en simulation
+270;Survivant, 60 x 60;45,7;0;0;35;0,2;41,6;0;5;3,73;0;surtout de près;Nruhc Nrevac;Survivant solo;ancienne (désactivée);réussie en simulation
+271;Survivant, 60 x 60;45,7;0;0;35;0,2;41,7;0;5;3,73;0;surtout de près;Nruhc Nrevac;Survivant duo;ancienne (désactivée);réussie en simulation
+272 273 307 308;Survivant, 60 x 60;15,2;0;11;29;3,0;7,7;0;7;5,86;0;mixte;Riverside Ring;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+274 275 309 310;Survivant, 60 x 60;13,7;0;0;26;1,0;10,9;0;7;5,87;0;surtout de près;Shadow Spirits;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+276 277 311 312;Survivant, 60 x 60;18,4;0;0;36;11,7;12,5;0;5;5,38;0;surtout de près;Eggshell;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+278 279 313 314;Survivant, 60 x 60;13,8;0;58;18;0,4;9,2;0;7;5,43;0;surtout de près;Will Of The Wisp;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+280 281 315 316;Survivant, 60 x 60;18,7;0;28;30;1,2;9,4;0;7;5,3;0;surtout de près;Victor Valley;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+282 283 317 318;Survivant, 60 x 60;9,8;0;42;24;4,3;14,3;0;7;6,67;0;mixte;Grassy Gorge;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+284;Survivant, 60 x 60;10,4;0;33;40;7,6;15,6;0;7;6,18;0;mixte;Two Thousand Lakes;Survivant solo;ancienne (désactivée);réussie en simulation
+285;Survivant, 60 x 60;10,4;0;33;40;7,6;15,6;1;7;6,17;0;mixte;Two Thousand Lakes;Survivant duo;ancienne (désactivée);réussie en simulation
+286 287 319 320;Survivant, 60 x 60;17,0;0;50;30;2,6;6,5;0;5;5,33;0;surtout de près;Clash Colosseum;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+288;équipes, 21 x 33;10,8;0;8;0;5,8;4,6;0;7;5,34;0;mixte;Snowball Fight;Zone réservée;ancienne (désactivée);réussie en simulation
+289;équipes, 21 x 33;10,4;0;31;0;3,0;4,9;0;9;4,99;0;mixte;Massive Attack;Zone réservée;ancienne (désactivée);réussie en simulation
+290;équipes, 21 x 33;5,8;0;0;0;17,3;6,9;0;7;5,81;0;favorable aux tireurs de loin;Control Grande;Zone réservée;ancienne (désactivée);réussie en simulation
+291;équipes, 21 x 33;12,1;1;0;0;0,0;14,4;0;7;5,16;0;surtout de près;Perimeter;Zone réservée;ancienne (désactivée);réussie en simulation
+292;équipes, 21 x 33;10,2;0;0;0;0,4;8,1;2;7;5,21;0;mixte;Open Business;Zone réservée;en service;réussie en simulation
+293;équipes, 21 x 33;9,8;0;0;0;5,3;16,0;0;7;5,35;0;mixte;Parallel Plays;Zone réservée;en service;réussie en simulation
+294;équipes, 21 x 33;10,7;5;0;0;0,1;13,6;1;5;5,09;0;surtout de près;Split;Zone réservée;ancienne (désactivée);réussie en simulation
+295;équipes, 21 x 33;2,0;10;0;0;0,0;7,5;0;21;7,22;0;favorable aux tireurs de loin;No Excuses;Prime;en service;incertaine en simulation
+296;équipes, 21 x 33;12,7;0;12;0;0,0;15,6;0;7;4,58;0;surtout de près;Corner Case;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+297;équipes, 21 x 33;9,2;0;8;0;2,3;20,8;0;5;5,17;0;surtout de près;Hop Skip And Jump;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+298;équipes, 21 x 33;12,1;0;0;0;4,0;20,2;0;5;4,52;0;surtout de près;Portal Overload;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+299;équipes, 21 x 33;8,7;0;0;0;7,5;10,7;0;7;5,79;0;favorable aux tireurs de loin;Mosh Pit;Zone réservée;ancienne (désactivée);réussie en simulation
+300;équipes, 21 x 33;9,5;0;0;0;4,6;16,5;0;7;5,73;0;mixte;Ring Of Fire;Zone réservée;en service;réussie en simulation
+301;équipes, 21 x 33;11,5;0;10;0;2,9;10,4;0;5;4,56;0;surtout de près;Quick Skip;Prime;ancienne (désactivée);réussie en simulation
+302;équipes, 21 x 33;13,6;0;0;0;0,0;22,5;0;5;4,21;0;surtout de près;Turnaround;Braquage;ancienne (désactivée);réussie en simulation
+303;équipes, 21 x 33;11,5;0;7;0;0,1;13,6;0;7;4,53;0;surtout de près;Watch Out;Zone réservée;ancienne (désactivée);réussie en simulation
+304;équipes, 21 x 33;7,2;0;0;0;6,3;24,5;0;7;5,32;0;surtout de près;Sizzling Surprise;Zone réservée;ancienne (désactivée);réussie en simulation
+306;équipes, 21 x 33;8,9;20;0;0;8,9;7,6;4;7;5,52;0;favorable aux tireurs de loin;Dueling Beetles;Zone réservée;en service;réussie en simulation
+321;Survivant, 60 x 60;11,0;0;0;0;6,3;22,1;0;5;5,97;0;surtout de près;Full On;Robo Rumble;ancienne (désactivée);réussie en simulation
+322;Survivant, 60 x 60;16,9;0;16;0;0,8;7,8;0;9;5,12;0;surtout de près;Last Stand;Robo Rumble;ancienne (désactivée);réussie en simulation
+323;équipes, 21 x 33;11,7;0;0;0;0,0;27,0;0;7;4,76;0;surtout de près;Open Season;Big Game;ancienne (désactivée);réussie en simulation
+324;équipes, 21 x 33;30,4;0;0;0;0,0;16,7;0;5;3,49;0;surtout de près;Lit Match;Big Game;ancienne (désactivée);réussie en simulation
+325;Survivant, 60 x 60;4,2;0;0;0;1,4;56,6;1;7;7,47;0;surtout de près;Rumble In The Jungle;Boss Fight;ancienne (désactivée);réussie en simulation
+326;Survivant, 60 x 60;11,8;0;141;0;1,1;6,3;1;11;5,79;0;mixte;Rope-A-Dope;Boss Fight;ancienne (désactivée);réussie en simulation
+327;équipes, 21 x 33;16,7;0;0;0;12,1;13,6;0;7;5,51;0;mixte;Flooded Dam;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+328;équipes, 21 x 33;14,7;0;6;0;5,8;6,3;0;5;4,55;0;surtout de près;Sideswipe;Present Plunder;ancienne (désactivée);réussie en simulation
+329;équipes, 21 x 33;7,8;0;10;0;0,0;13,7;0;5;5,41;0;mixte;Straight Up Racket;Present Plunder;ancienne (désactivée);réussie en simulation
+330;équipes, 21 x 33;14,4;0;0;0;0,0;30,9;0;7;5,41;0;surtout de près;Easy Money;Present Plunder;ancienne (désactivée);réussie en simulation
+331;équipes, 21 x 33;11,0;0;0;0;2,3;6,3;0;7;5,18;0;mixte;Side Door;Present Plunder;ancienne (désactivée);réussie en simulation
+332;équipes, 21 x 33;11,8;0;0;0;8,4;3,5;0;7;5,65;0;favorable aux tireurs de loin;Oceans Six;Present Plunder;ancienne (désactivée);réussie en simulation
+333;équipes, 21 x 33;11,0;0;0;0;1,3;7,2;0;5;5,18;0;mixte;Stolen Valor;Present Plunder;ancienne (désactivée);réussie en simulation
+334;équipes, 21 x 33;11,3;0;14;0;4,6;19,6;0;5;4,92;0;surtout de près;Roped In;Present Plunder;ancienne (désactivée);réussie en simulation
+335;grande équipe, 27 x 39;16,0;0;7;0;0,0;10,1;6;5;4,64;1;surtout de près;Bot Riot;Spirit Wars;ancienne (désactivée);réussie en simulation
+336;équipes, 21 x 33;15,6;0;0;0;0,0;11,8;0;5;4,74;0;surtout de près;Open Plaza;Prime;ancienne (désactivée);réussie en simulation
+337;équipes, 21 x 33;9,2;0;0;0;0,0;9,8;2;7;5,34;0;mixte;Encirclement;Brawl Ball;ancienne (désactivée);réussie en simulation
+338;équipes, 21 x 33;11,8;0;0;0;0,0;23,8;0;5;5,3;0;surtout de près;Winter Party;Brawl Ball;ancienne (désactivée);réussie en simulation
+339;équipes, 21 x 33;8,1;0;0;0;0,0;14,1;0;7;5,25;0;mixte;Jumping Beans;Brawl Ball;ancienne (désactivée);réussie en simulation
+340;équipes, 21 x 33;10,5;0;0;0;0,0;4,6;0;5;4,92;0;mixte;Fast Fork;Brawl Ball;ancienne (désactivée);réussie en simulation
+341;équipes, 21 x 33;8,4;0;0;0;0,0;19,6;0;7;5,25;0;surtout de près;Clean Shot;Brawl Ball;ancienne (désactivée);réussie en simulation
+342;équipes, 21 x 33;11,0;0;0;0;0,0;18,8;0;5;4,86;0;surtout de près;Boxing Day;Brawl Ball;ancienne (désactivée);réussie en simulation
+343;équipes, 21 x 33;5,2;18;0;0;0,9;7,2;0;11;6,27;0;favorable aux tireurs de loin;Rustic Arcade;Razzia de gemmes;en service;incertaine en simulation
+344;équipes, 21 x 33;9,8;0;8;0;0,0;13,6;0;7;5,02;0;surtout de près;Arene En Folie;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+345;équipes, 21 x 33;11,8;0;16;0;0,0;16,7;0;7;4,99;0;surtout de près;Red Herring;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+346;équipes, 21 x 33;15,2;0;0;0;0,0;22,5;0;5;4,49;0;surtout de près;Central Traffic;Braquage;ancienne (désactivée);réussie en simulation
+347;équipes, 21 x 33;11,5;0;0;0;5,2;19,3;0;5;5,63;0;mixte;Snaked Assault;Braquage;ancienne (désactivée);réussie en simulation
+348;équipes, 21 x 33;14,0;0;20;0;0,0;11,5;0;5;4,57;0;surtout de près;Conveyor Clash;Zone réservée;ancienne (désactivée);réussie en simulation
+349;équipes, 21 x 33;8,9;0;16;0;0,1;16,3;0;7;5,12;0;surtout de près;Triumvirate;Zone réservée;ancienne (désactivée);réussie en simulation
+350;équipes, 21 x 33;10,7;0;5;0;1,7;21,4;0;5;5,54;0;mixte;Quick Travel;Zone réservée;ancienne (désactivée);réussie en simulation
+351;équipes, 21 x 33;12,0;0;0;0;0,0;19,3;0;5;5,35;0;surtout de près;Magnetic Field;Zone réservée;ancienne (désactivée);réussie en simulation
+352 353;Survivant, 60 x 60;21,0;0;25;29;2,7;10,9;0;7;5,21;0;surtout de près;The Galaxy;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+355;équipes, 21 x 33;12,1;0;14;0;5,8;5,2;0;7;5,04;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+356;équipes, 21 x 33;9,7;0;0;0;3,5;12,7;0;5;5,15;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+360;équipes, 21 x 33;15,0;0;0;0;1,2;24,7;0;3;4,31;0;surtout de près;Ends Meet;Hors-jeu;ancienne (désactivée);réussie en simulation
+361;équipes, 21 x 33;11,8;0;14;0;7,8;3,5;0;5;4,47;0;surtout de près;Middle Ground;Hors-jeu;ancienne (désactivée);réussie en simulation
+362;équipes, 21 x 33;14,7;0;24;0;3,6;12,8;1;5;3,98;0;surtout de près;Close Call;Hors-jeu;ancienne (désactivée);réussie en simulation
+363;équipes, 21 x 33;16,7;0;28;0;3,8;12,4;1;3;3,55;0;surtout de près;Zip Zap;Hors-jeu;ancienne (désactivée);réussie en simulation
+364;équipes, 21 x 33;10,0;0;10;0;9,2;18,0;0;5;5,16;0;surtout de près;Double Bluff;Hors-jeu;ancienne (désactivée);réussie en simulation
+365;équipes, 21 x 33;19,5;0;0;0;0,0;32,3;2;5;3,64;0;surtout de près;Snake Out;Hors-jeu;ancienne (désactivée);réussie en simulation
+366;équipes, 21 x 33;18,6;0;26;0;0,0;3,5;1;5;3,65;0;surtout de près;Split Difference;Hors-jeu;ancienne (désactivée);réussie en simulation
+367 483;équipes, 21 x 33;11,5;0;0;0;7,5;17,9;0;5;4,91;0;surtout de près;Goldarm Gulch;Hors-jeu;en service;réussie en simulation
+368 484 666 716;équipes, 21 x 33;17,9;10;0;0;0,0;6,1;0;5;4,41;0;surtout de près;Belles Rock;Hors-jeu;en service / ancienne (désactivée);réussie en simulation
+369 485;équipes, 21 x 33;9,8;0;18;0;7,8;33,2;0;3;5,66;0;surtout de près;Crimewater;Hors-jeu;ancienne (désactivée);réussie en simulation
+370;équipes, 21 x 33;25,4;0;0;0;5,8;13,1;0;3;4,76;0;surtout de près;Hot Pursuit;Carry The Gift;ancienne (désactivée);réussie en simulation
+371;équipes, 21 x 33;17,0;0;0;0;0,0;13,7;0;5;3,99;0;surtout de près;Medal Madness;Carry The Gift;ancienne (désactivée);réussie en simulation
+372;équipes, 21 x 33;17,9;0;0;0;9,2;9,7;0;5;5,1;0;mixte;Prized Possession;Carry The Gift;ancienne (désactivée);réussie en simulation
+373;équipes, 21 x 33;4,3;0;0;0;13,6;26,8;0;5;6,11;0;mixte;Elevator Pitch;Carry The Gift;ancienne (désactivée);réussie en simulation
+374;équipes, 21 x 33;18,2;0;0;0;0,0;12,4;1;5;3,82;0;surtout de près;In The Mix;Carry The Gift;ancienne (désactivée);réussie en simulation
+375;équipes, 21 x 33;8,1;0;0;0;2,3;14,6;0;5;5,34;0;mixte;Racing Trophy;Carry The Gift;ancienne (désactivée);réussie en simulation
+376;équipes, 21 x 33;11,8;0;3;0;0,0;0,4;0;9;4,77;0;mixte;Cornered;Carry The Gift;ancienne (désactivée);incertaine en simulation
+377;équipes, 21 x 33;9,2;0;0;0;0,0;7,4;0;5;5,09;0;mixte;Tiger Leap;Volley Brawl;en service, mode d'événement;réussie en simulation
+378;équipes, 21 x 33;8,7;0;0;0;0,0;4,3;0;7;5,55;0;favorable aux tireurs de loin;Block Party;Volley Brawl;en service, mode d'événement;incertaine en simulation
+379;équipes, 21 x 33;8,7;0;0;0;0,0;6,1;0;7;5,25;0;mixte;Power Alley;Volley Brawl;en service, mode d'événement;réussie en simulation
+380;équipes, 21 x 33;7,8;0;0;0;0,0;2,6;0;7;5,64;0;favorable aux tireurs de loin;Strong Side;Volley Brawl;en service, mode d'événement;incertaine en simulation
+381;équipes, 21 x 33;6,9;0;0;0;0,0;2,2;0;7;5,49;0;favorable aux tireurs de loin;Pancake;Volley Brawl;en service, mode d'événement;incertaine en simulation
+382;équipes, 21 x 33;10,1;0;0;0;0,0;16,2;0;7;5,93;0;favorable aux tireurs de loin;Jungle Ball;Volley Brawl;en service, mode d'événement;réussie en simulation
+383;équipes, 21 x 33;10,7;0;0;0;0,0;4,5;0;7;5,13;0;mixte;Floater;Volley Brawl;en service, mode d'événement;incertaine en simulation
+384;équipes, 21 x 33;2,7;0;2;0;0,0;4,3;0;9;6,58;0;favorable aux tireurs de loin;Ball Hog;Basket Brawl;en service, mode d'événement;incertaine en simulation
+385;équipes, 21 x 33;3,9;0;2;0;0,0;1,2;0;9;6,26;0;favorable aux tireurs de loin;Reversal;Basket Brawl;en service, mode d'événement;incertaine en simulation
+386;équipes, 21 x 33;2,7;0;2;0;0,0;3,2;0;9;6,66;0;favorable aux tireurs de loin;Pocket Pass;Basket Brawl;en service, mode d'événement;incertaine en simulation
+387;équipes, 21 x 33;3,2;0;1;0;0,0;2,0;0;9;6,54;0;favorable aux tireurs de loin;Turnover;Basket Brawl;en service, mode d'événement;incertaine en simulation
+388;équipes, 21 x 33;5,1;0;2;0;0,0;0,0;1;11;5,87;0;favorable aux tireurs de loin;Alley Oop;Basket Brawl;en service, mode d'événement;incertaine en simulation
+389;équipes, 21 x 33;2,7;0;2;0;0,0;0,9;0;9;6,45;0;favorable aux tireurs de loin;Slam Dunk;Basket Brawl;en service, mode d'événement;incertaine en simulation
+390;équipes, 21 x 33;4,5;0;2;0;0,0;0,6;0;9;5,92;0;favorable aux tireurs de loin;Triple-Double;Basket Brawl;en service, mode d'événement;incertaine en simulation
+391 392;Survivant, 60 x 60;10,0;0;6;28;14,7;3,1;1;7;6,21;0;mixte;Dark Fantasies;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+393 394;Survivant, 60 x 60;17,6;0;0;34;1,7;12,4;0;9;5,33;0;surtout de près;Risky Cliffs;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+395 396;Survivant, 60 x 60;17,1;0;6;27;1,7;13,1;0;7;5,4;0;surtout de près;Ignition;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+397 398;Survivant, 60 x 60;21,9;0;0;34;0,5;10,1;0;7;5,15;0;surtout de près;Mystic Touch;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+399;Survivant, 60 x 60;32,5;0;576;60;0,6;4,2;2;7;4,96;0;surtout de près;Trap Map;Survivant solo;ancienne (désactivée);réussie en simulation
+400;Survivant, 60 x 60;32,5;0;576;60;0,6;4,2;4;7;4,96;0;surtout de près;Trap Map;Survivant duo;ancienne (désactivée);réussie en simulation
+401 402;Survivant, 60 x 60;0,0;0;0;0;0,0;0,0;0;59;8,94;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+403;équipes, 21 x 33;11,0;0;0;0;4,6;23,7;0;5;5,57;0;mixte;Stardust Storm;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+404;équipes, 21 x 33;13,6;0;0;0;2,6;24,8;0;7;5,41;0;surtout de près;Cotton Candy Dreams;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+405;équipes, 21 x 33;9,5;0;0;0;7,8;21,4;0;5;5,54;0;mixte;Twisted Torpedo;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+406;équipes, 21 x 33;8,9;0;0;0;2,3;14,4;0;5;5,51;0;mixte;Gem Bash;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+407;équipes, 21 x 33;28,0;0;0;0;2,9;17,0;5;5;3,21;0;surtout de près;Molasses;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+408 419 423;équipes, 21 x 33;0,0;0;0;0;0,0;0,0;0;21;7,6;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+409;équipes, 21 x 33;12,4;0;0;0;0,0;13,3;0;7;4,93;0;surtout de près;Side Strike;Brawl Ball;ancienne (désactivée);réussie en simulation
+410;équipes, 21 x 33;13,7;0;0;0;0,1;15,7;0;5;4,67;0;surtout de près;Wavedash;Brawl Ball;ancienne (désactivée);réussie en simulation
+411;équipes, 21 x 33;8,8;0;0;0;0,1;16,2;0;7;5,3;0;mixte;Retina;Brawl Ball;ancienne (désactivée);réussie en simulation
+412;équipes, 21 x 33;10,7;0;0;0;0,0;18,5;0;5;4,92;0;surtout de près;Turtle Shell;Brawl Ball;ancienne (désactivée);réussie en simulation
+413;équipes, 21 x 33;11,8;0;0;0;0,0;19,6;0;5;4,84;0;surtout de près;Sticky Notes;Brawl Ball;ancienne (désactivée);réussie en simulation
+414 415;équipes, 21 x 33;0,6;0;0;0;0,0;0,0;0;21;7,42;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+416;équipes, 21 x 33;12,4;0;0;0;0,0;24,5;0;5;4,89;0;surtout de près;Cover Crowd;Braquage;ancienne (désactivée);réussie en simulation
+417;équipes, 21 x 33;20,2;0;0;0;0,0;22,4;0;5;4,87;0;surtout de près;Bandit Hook;Braquage;ancienne (désactivée);réussie en simulation
+418;équipes, 21 x 33;9,5;0;0;0;0,0;30,7;0;9;5,39;0;surtout de près;Spring Onions;Braquage;ancienne (désactivée);réussie en simulation
+420;équipes, 21 x 33;13,1;0;0;0;4,6;20,2;0;5;5,17;0;surtout de près;Time Warp;Zone réservée;ancienne (désactivée);réussie en simulation
+421;équipes, 21 x 33;11,8;1;5;0;0,0;12,0;0;5;5,23;0;mixte;Iron Cables;Zone réservée;ancienne (désactivée);réussie en simulation
+422;équipes, 21 x 33;15,3;0;10;0;0,0;16,6;0;7;4,64;0;surtout de près;Sabotage Strip;Zone réservée;ancienne (désactivée);réussie en simulation
+424;équipes, 21 x 33;10,4;0;0;0;4,3;19,3;0;5;5,13;0;surtout de près;Storm Attack;Prime;ancienne (désactivée);réussie en simulation
+425;équipes, 21 x 33;15,9;0;0;0;0,0;21,4;0;7;4,06;0;surtout de près;Flanking Maneuver;Prime;ancienne (désactivée);réussie en simulation
+426;grande équipe, 27 x 39;15,1;0;15;0;0,0;9,7;8;7;4,71;1;surtout de près;Power Washer;Spirit Wars;ancienne (désactivée);réussie en simulation
+427;grande équipe, 27 x 39;12,0;0;3;0;3,6;9,9;4;5;4,75;0;mixte;Rust Belt;Spirit Wars;ancienne (désactivée);réussie en simulation
+428;équipes, 21 x 33;14,4;0;0;0;2,9;10,1;1;5;3,94;0;surtout de près;Splash Out;Hors-jeu;ancienne (désactivée);réussie en simulation
+429;équipes, 21 x 33;4,3;6;0;0;17,9;5,9;0;7;6,62;0;favorable aux tireurs de loin;Deep End;Hors-jeu;en service;réussie en simulation
+430 431;Survivant, 60 x 60;20,6;0;0;24;6,1;14,6;0;7;5,29;0;surtout de près;Dried Up River;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+432 433;Survivant, 60 x 60;10,2;0;0;21;0,7;12,6;0;7;6,12;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+434 435;Survivant, 60 x 60;15,4;0;0;26;0,7;8,4;0;7;5,66;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+436 437 507 508;Survivant, 60 x 60;13,7;0;0;32;10,2;12,1;0;5;6,33;0;mixte;Canyon Rivers;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+438;équipes, 21 x 33;13,9;0;8;0;2,6;20,1;0;5;4,84;0;surtout de près;Luis Revenge;Hors-jeu;ancienne (désactivée);réussie en simulation
+439;équipes, 21 x 33;8,7;0;0;0;7,2;25,8;0;5;5,51;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+440;équipes, 21 x 33;16,2;6;0;0;2,6;16,5;0;5;4,98;0;surtout de près;Flaring Phoenix;Hors-jeu;en service;réussie en simulation
+441;équipes, 21 x 33;24,4;0;0;0;0,0;15,6;0;3;4,12;0;surtout de près;Diagonal Alley;Braquage;ancienne (désactivée);réussie en simulation
+442;équipes, 21 x 33;14,0;0;0;0;0,0;16,7;0;7;5,2;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+443;équipes, 21 x 33;18,3;0;0;0;0,0;11,3;0;7;4,83;0;surtout de près;Rattlesnake Ravine;Braquage;ancienne (désactivée);réussie en simulation
+444;équipes, 21 x 33;10,4;0;0;0;0,0;19,3;0;5;5,36;0;surtout de près;Electric Zone;Prime;ancienne (désactivée);réussie en simulation
+445;équipes, 21 x 33;15,6;0;0;0;0,0;30,6;0;5;4,93;0;surtout de près;Cube Force;Prime;ancienne (désactivée);réussie en simulation
+446;équipes, 21 x 33;11,8;0;0;0;2,6;20,8;0;7;5,94;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+447;grande équipe, 27 x 39;18,8;0;1;0;0,0;18,4;4;3;5,27;1;mixte;inconnu;inconnu;inconnu;réussie en simulation
+448;grande équipe, 27 x 39;11,1;0;3;0;3,0;16,7;6;7;5,85;0;favorable aux tireurs de loin;Robo Ring;Spirit Wars;ancienne (désactivée);réussie en simulation
+449;grande équipe, 27 x 39;11,9;0;7;0;4,7;11,6;6;7;5,95;1;favorable aux tireurs de loin;Bric-A-Brac;Spirit Wars;ancienne (désactivée);réussie en simulation
+450;équipes, 21 x 33;18,8;0;0;0;0,0;7,5;0;7;4,93;0;mixte;Night At The Museum;Zone réservée;ancienne (désactivée);incertaine en simulation
+451;équipes, 21 x 33;9,2;0;12;0;1,2;20,3;0;7;4,72;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+452;équipes, 21 x 33;13,3;0;0;0;6,2;13,6;0;7;5,98;0;favorable aux tireurs de loin;Danger Zone;Zone réservée;ancienne (désactivée);réussie en simulation
+453;équipes, 21 x 33;7,8;0;0;0;0,0;8,9;0;7;5,37;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+454;équipes, 21 x 33;10,1;0;0;0;0,0;18,6;0;5;5,43;0;mixte;Firm Grip;Brawl Ball;ancienne (désactivée);réussie en simulation
+455;équipes, 21 x 33;10,1;0;0;0;0,0;12,4;0;7;4,9;0;surtout de près;Binary Coding;Brawl Ball;ancienne (désactivée);réussie en simulation
+456;équipes, 21 x 33;14,7;0;0;0;0,0;13,0;0;3;4,61;0;surtout de près;Pierced;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+457;équipes, 21 x 33;9,8;0;0;0;10,7;16,7;0;5;5,49;0;mixte;Gem Source;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+458 506;équipes, 21 x 33;18,2;0;0;0;0,0;14,1;0;5;4,97;0;surtout de près;Opposing Forts;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+459;équipes, 21 x 33;16,2;0;0;0;2,6;16,5;0;5;4,98;0;surtout de près;Flaring Phoenix;Duels;en service;réussie en simulation
+460;équipes, 21 x 33;9,2;0;12;0;4,3;3,5;0;9;6,42;0;favorable aux tireurs de loin;No Surrender;Duels;en service;réussie en simulation
+461;équipes, 21 x 33;17,9;0;0;0;0,0;11,7;0;5;5,79;0;favorable aux tireurs de loin;Shrouding Serpent;Duels;en service;réussie en simulation
+462;équipes, 21 x 33;23,1;0;0;0;0,0;5,2;0;5;4,97;0;mixte;Block And Counter;Duels;ancienne (désactivée);réussie en simulation
+463;équipes, 21 x 33;13,3;0;0;0;0,0;9,2;0;5;6,34;0;favorable aux tireurs de loin;Warriors Way;Duels;en service;réussie en simulation
+464;équipes, 21 x 33;24,2;0;0;0;0,0;5,5;0;5;5,16;0;mixte;Duelists Destiny;Duels;ancienne (désactivée);réussie en simulation
+465;équipes, 21 x 33;8,1;0;0;0;2,2;25,1;0;5;6,15;0;mixte;Meadow Of The Crane;Duels;ancienne (désactivée);réussie en simulation
+466;équipes, 21 x 33;19,0;0;0;0;0,0;3,5;0;5;3,95;0;surtout de près;Ninja Checkmate;Duels;ancienne (désactivée);réussie en simulation
+467;équipes, 21 x 33;33,9;0;5;0;0,0;6,9;0;5;3,44;0;surtout de près;Rigid Ravines;Duels;ancienne (désactivée);réussie en simulation
+468;équipes, 21 x 33;17,9;0;0;0;0,0;4,6;0;5;4,58;0;surtout de près;Monkey Maze;Duels;en service;incertaine en simulation
+469;équipes, 21 x 33;41,4;0;0;0;0,0;1,7;0;7;4,73;0;mixte;Tiger Trap;Duels;ancienne (désactivée);réussie en simulation
+470;équipes, 21 x 33;12,4;0;0;0;0,0;12,1;0;5;4,98;0;surtout de près;Danger Chamber;Duels;ancienne (désactivée);réussie en simulation
+471;équipes, 21 x 33;9,2;0;0;0;0,0;18,0;0;5;5,64;0;mixte;Infinite Doom;Wipeout;ancienne (désactivée);réussie en simulation
+472;équipes, 21 x 33;12,4;0;12;0;0,0;7,5;1;7;5,39;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+473;équipes, 21 x 33;5,2;0;0;0;2,2;18,6;0;5;6,05;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+474;équipes, 21 x 33;8,1;0;0;0;0,0;15,9;0;5;5,34;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+475;équipes, 21 x 33;8,1;0;0;0;0,0;4,9;2;5;5,23;0;mixte;inconnu;inconnu;inconnu;incertaine en simulation
+476 759;équipes, 21 x 33;16,2;0;0;0;0,0;8,4;0;7;4,61;0;surtout de près;Camping Grounds;Wipeout;ancienne (désactivée);réussie en simulation
+477;équipes, 21 x 33;9,5;0;0;0;10,0;4,6;0;5;5,42;0;favorable aux tireurs de loin;Friendly Fire Off;Wipeout;ancienne (désactivée);réussie en simulation
+478;équipes, 21 x 33;14,4;0;12;0;0,0;5,2;0;7;5,53;0;favorable aux tireurs de loin;Translocator Exchange;Wipeout;ancienne (désactivée);réussie en simulation
+479 618;équipes, 21 x 33;13,3;0;0;0;2,6;8,1;0;9;5,84;0;favorable aux tireurs de loin;Slayers Paradise;Wipeout / Prime;ancienne (désactivée);réussie en simulation
+480;équipes, 21 x 33;8,4;0;0;0;2,9;5,2;0;7;5,36;0;mixte;Wicked Twig;Wipeout;ancienne (désactivée);réussie en simulation
+481;équipes, 21 x 33;10,4;0;0;0;5,2;7,8;0;7;5,43;0;mixte;Quad Damage;Wipeout;ancienne (désactivée);réussie en simulation
+482;équipes, 21 x 33;18,8;0;26;0;0,0;3,5;0;5;3,65;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+486;équipes, 21 x 33;13,9;0;0;0;11,3;66,1;0;5;4,86;0;surtout de près;Sapphire Plains;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+487;Survivant, 60 x 60;12,4;0;20;36;17,3;12,2;26;7;5,32;0;surtout de près;Training Island;Survivant solo;ancienne (désactivée);vérifiée sur une vraie vidéo
+488;équipes, 21 x 33;12,0;0;0;0;6,9;5,5;1;5;5,2;0;mixte;Drawback;Payload;ancienne (désactivée);réussie en simulation
+489;équipes, 21 x 33;8,1;0;0;0;3,5;5,2;0;5;5,61;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+490;équipes, 21 x 33;13,7;0;0;0;1,7;10,1;1;5;4,92;0;surtout de près;Backhaul;Payload;ancienne (désactivée);réussie en simulation
+491;équipes, 21 x 33;7,2;0;0;0;0,0;4,6;0;7;5,59;0;favorable aux tireurs de loin;Force Majeure;Payload;ancienne (désactivée);réussie en simulation
+492;équipes, 21 x 33;3,8;0;0;0;7,8;6,1;0;9;6,32;0;favorable aux tireurs de loin;Air Waybill;Payload;ancienne (désactivée);réussie en simulation
+493;équipes, 21 x 33;8,8;0;0;0;0,0;5,2;0;9;5,39;0;favorable aux tireurs de loin;Cubic Capacity;Payload;ancienne (désactivée);incertaine en simulation
+494;équipes, 21 x 33;9,7;0;0;0;0,0;0,0;0;7;5,48;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+495;équipes, 21 x 33;7,5;0;0;0;0,0;6,6;2;7;5,65;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+496;équipes, 21 x 33;6,6;0;0;0;5,5;10,5;0;7;5,99;0;favorable aux tireurs de loin;Concealed Damage;Payload;ancienne (désactivée);réussie en simulation
+497;équipes, 21 x 33;10,2;0;0;0;5,2;5,2;0;7;5,38;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+498;équipes, 21 x 33;5,9;0;0;0;0,0;2,9;1;7;5,53;0;favorable aux tireurs de loin;Special Delivery;Payload;ancienne (désactivée);incertaine en simulation
+499;équipes, 21 x 33;7,5;0;0;0;7,2;11,7;0;7;6,0;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;en service;vérifiée sur une vraie vidéo
+500;équipes, 21 x 33;7,4;0;0;0;0,0;11,5;0;5;5,57;0;mixte;Off The Line;Brawl Ball;ancienne (désactivée);réussie en simulation
+501;équipes, 21 x 33;13,6;0;0;0;12,7;24,2;0;5;6,49;0;favorable aux tireurs de loin;Riverside;Hors-jeu;ancienne (désactivée);réussie en simulation
+502;équipes, 21 x 33;12,7;0;0;0;11,5;13,6;2;7;5,69;0;mixte;Flowing Springs;Hors-jeu;en service;réussie en simulation
+503;équipes, 21 x 33;14,4;0;0;0;0,0;16,5;0;5;4,85;0;surtout de près;Double-Sided;Zone réservée;ancienne (désactivée);réussie en simulation
+504;équipes, 21 x 33;7,2;0;0;0;0,0;12,7;0;7;5,69;0;favorable aux tireurs de loin;Hairdryer Treatment;Brawl Ball;ancienne (désactivée);réussie en simulation
+505;équipes, 21 x 33;9,8;0;0;0;0,0;12,1;0;5;5,5;0;mixte;Gem Exchange;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+509 510;Survivant, 60 x 60;11,5;0;29;36;9,5;20,1;1;9;6,58;0;mixte;The Mortuary;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+511;équipes, 21 x 33;8,8;0;18;0;0,0;13,3;0;7;5,61;0;mixte;Devolution;Bot Drop;ancienne (désactivée);réussie en simulation
+512;équipes, 21 x 33;12,0;0;0;0;2,6;4,0;0;7;5,39;0;favorable aux tireurs de loin;Divided;Bot Drop;ancienne (désactivée);réussie en simulation
+513;équipes, 21 x 33;7,5;0;0;0;0,0;65,2;0;5;5,97;0;surtout de près;Val Verde;Bot Drop;ancienne (désactivée);réussie en simulation
+514;équipes, 21 x 33;12,3;0;0;0;0,0;7,2;0;5;5,69;0;favorable aux tireurs de loin;Quadrants;Bot Drop;ancienne (désactivée);réussie en simulation
+515;équipes, 21 x 33;7,5;0;0;0;9,8;8,1;0;7;5,77;0;favorable aux tireurs de loin;Brawl Of The Worlds;Bot Drop;ancienne (désactivée);réussie en simulation
+516;équipes, 21 x 33;11,8;0;0;0;0,0;7,2;0;7;5,5;0;favorable aux tireurs de loin;Killzone;Bot Drop;ancienne (désactivée);incertaine en simulation
+517;équipes, 21 x 33;15,0;0;0;0;1,7;5,8;0;7;5,53;0;favorable aux tireurs de loin;Bullseye;Bot Drop;ancienne (désactivée);réussie en simulation
+518;équipes, 21 x 33;7,2;0;0;0;4,9;13,9;0;7;6,03;0;favorable aux tireurs de loin;Peekaboo;Bot Drop;ancienne (désactivée);réussie en simulation
+519;équipes, 21 x 33;4,3;0;0;0;13,0;8,7;0;5;6,02;0;favorable aux tireurs de loin;Bots Attack;Bot Drop;ancienne (désactivée);réussie en simulation
+520;équipes, 21 x 33;7,8;0;0;0;0,0;4,9;0;7;5,67;0;favorable aux tireurs de loin;Linear Blocks;Bot Drop;ancienne (désactivée);réussie en simulation
+521;équipes, 21 x 33;13,6;0;0;0;0,0;5,2;0;7;4,97;0;mixte;Corridors;Bot Drop;ancienne (désactivée);réussie en simulation
+522;équipes, 21 x 33;6,6;0;0;0;10,1;6,9;0;7;6,43;0;favorable aux tireurs de loin;Riverside;Bot Drop;ancienne (désactivée);réussie en simulation
+523;équipes, 21 x 33;11,3;0;0;0;0,0;5,2;0;5;5,61;0;favorable aux tireurs de loin;Departure;Bot Drop;ancienne (désactivée);incertaine en simulation
+524;équipes, 21 x 33;12,1;0;0;0;0,0;4,9;0;7;5,29;0;mixte;Forts;Bot Drop;ancienne (désactivée);incertaine en simulation
+525;équipes, 21 x 33;6,6;0;0;0;11,7;7,5;0;7;6,05;0;favorable aux tireurs de loin;The Bot;Bot Drop;ancienne (désactivée);réussie en simulation
+526;équipes, 21 x 33;6,6;0;0;0;3,8;15,9;0;5;5,91;0;favorable aux tireurs de loin;A Loud Place;Bot Drop;ancienne (désactivée);réussie en simulation
+527;équipes, 21 x 33;6,6;6;14;0;5,6;22,2;0;9;6,01;0;mixte;Open Zone;Zone réservée;en service;réussie en simulation
+528;équipes, 21 x 33;9,2;0;0;0;5,2;14,9;0;5;5,29;0;mixte;New Perspective;Hors-jeu;en service;réussie en simulation
+529;équipes, 21 x 33;8,1;4;6;0;6,3;11,5;1;5;5,69;0;favorable aux tireurs de loin;X Marks The Spot;Hors-jeu;ancienne (désactivée);réussie en simulation
+530;équipes, 21 x 33;13,6;0;0;0;5,2;7,2;0;7;5,15;0;mixte;Cant Touch This;Braquage;ancienne (désactivée);réussie en simulation
+531;équipes, 21 x 33;9,4;0;0;0;0,0;7,5;3;7;5,16;0;mixte;Extra Bouncy;Brawl Ball;ancienne (désactivée);réussie en simulation
+532;équipes, 21 x 33;6,8;0;0;0;0,0;2,9;0;11;5,85;0;favorable aux tireurs de loin;Full Tilt;Brawl Ball;ancienne (désactivée);incertaine en simulation
+533;équipes, 21 x 33;5,8;0;0;0;0,0;7,2;4;7;5,5;0;favorable aux tireurs de loin;High Score;Brawl Ball;ancienne (désactivée);réussie en simulation
+534;équipes, 21 x 33;14,7;0;0;0;0,0;0,0;2;5;4,88;0;mixte;Ping Pong;Brawl Ball;ancienne (désactivée);incertaine en simulation
+535;Survivant, 60 x 60;17,7;0;6;25;5,1;0,6;4;9;5,56;0;mixte;Jump Park;Survivant duo;ancienne (désactivée);réussie en simulation
+536;Survivant, 60 x 60;37,9;0;319;18;4,0;39,7;36;5;3,86;0;surtout de près;Brawler Speedway;Survivant duo;ancienne (désactivée);réussie en simulation
+537;Survivant, 60 x 60;38,2;0;0;30;4,4;17,3;0;5;3,48;0;surtout de près;Teleport Tag;Survivant duo;ancienne (désactivée);réussie en simulation
+538;Survivant, 60 x 60;23,6;0;8;0;2,4;4,6;0;9;6,84;0;favorable aux tireurs de loin;Trials And Tribulations;Hunters;ancienne (désactivée);réussie en simulation
+539;Survivant, 60 x 60;15,9;0;0;0;2,5;2,9;0;9;6,41;0;mixte;Hunting Season;Hunters;ancienne (désactivée);réussie en simulation
+540;Survivant, 60 x 60;17,9;0;0;0;0,0;7,6;0;9;5,41;0;surtout de près;The Prey;Hunters;ancienne (désactivée);réussie en simulation
+541;Survivant, 60 x 60;13,3;0;0;0;1,1;7,2;0;9;6,1;0;mixte;Quick And Restless;Hunters;ancienne (désactivée);réussie en simulation
+542;Survivant, 60 x 60;18,9;0;0;0;2,4;8,8;4;7;6,33;0;mixte;Deliverance;Hunters;ancienne (désactivée);réussie en simulation
+543;Survivant, 60 x 60;12,4;0;24;0;2,0;14,7;0;9;6,27;0;mixte;True Trail;Hunters;ancienne (désactivée);réussie en simulation
+544;Survivant, 60 x 60;24,5;0;0;0;0,0;11,3;2;7;5,18;0;surtout de près;Omega;Hunters;ancienne (désactivée);réussie en simulation
+545;équipes, 21 x 33;7,9;0;0;0;0,0;9,5;0;7;5,23;0;mixte;Double Jeopardy;Brawl Ball;ancienne (désactivée);réussie en simulation
+546;équipes, 21 x 33;8,1;0;0;0;0,0;10,4;0;5;5,0;0;surtout de près;Make It Bounce;Brawl Ball;ancienne (désactivée);réussie en simulation
+547;équipes, 21 x 33;8,7;0;0;0;8,9;19,8;0;9;5,67;0;mixte;Hidden Enemy;Hors-jeu;ancienne (désactivée);réussie en simulation
+548;équipes, 21 x 33;9,8;18;0;0;2,3;11,4;0;7;5,3;0;mixte;Out In The Open;Hors-jeu;en service;réussie en simulation
+549;équipes, 21 x 33;7,5;0;0;0;0,1;5,2;1;7;5,56;0;favorable aux tireurs de loin;River Banks;Braquage;ancienne (désactivée);réussie en simulation
+550;équipes, 21 x 33;10,4;0;0;0;10,5;12,4;0;7;5,56;0;mixte;Treefecta;Braquage;ancienne (désactivée);réussie en simulation
+551;équipes, 21 x 33;6,3;0;0;0;1,7;13,1;0;9;6,14;0;favorable aux tireurs de loin;Glass Half Full;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+552;équipes, 21 x 33;6,9;0;0;0;2,9;17,6;0;7;5,95;0;favorable aux tireurs de loin;Duality;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+553;équipes, 21 x 33;8,9;0;3;0;2,9;7,6;0;9;5,54;0;favorable aux tireurs de loin;Dont Turn Around;Prime;en service;réussie en simulation
+554;équipes, 21 x 33;8,9;0;0;0;5,2;8,8;0;7;6,09;0;favorable aux tireurs de loin;Side By Side;Prime;en service;réussie en simulation
+555;équipes, 21 x 33;6,1;0;0;0;10,8;8,7;0;7;5,97;0;favorable aux tireurs de loin;Trident;Zone réservée;ancienne (désactivée);réussie en simulation
+556;équipes, 21 x 33;6,1;0;0;0;3,3;11,3;0;7;6,27;0;favorable aux tireurs de loin;Imbalance;Zone réservée;ancienne (désactivée);réussie en simulation
+557 558;Survivant, 60 x 60;11,4;0;0;31;3,1;7,8;0;7;6,46;0;mixte;Boxed In;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+559 560;Survivant, 60 x 60;12,3;0;0;24;2,9;7,7;0;9;5,59;0;surtout de près;Zoomed Out;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+561;Survivant, 60 x 60;21,8;0;2;0;0,0;1,4;2;7;4,09;0;surtout de près;The Eliminator;Last Stand;ancienne (désactivée);réussie en simulation
+562;Survivant, 60 x 60;11,2;0;3;0;7,1;16,1;3;7;6,39;0;mixte;Punishment Day;Last Stand;ancienne (désactivée);réussie en simulation
+563;Survivant, 60 x 60;13,0;0;7;0;2,4;2,1;0;11;6,78;0;favorable aux tireurs de loin;Rise Of The Robots;Last Stand;ancienne (désactivée);réussie en simulation
+564;Survivant, 60 x 60;11,4;0;54;0;2,5;1,9;0;9;6,18;0;mixte;Salvation;Last Stand;ancienne (désactivée);réussie en simulation
+565;Survivant, 60 x 60;9,1;0;3;0;7,2;14,6;1;11;6,46;0;mixte;Fried Circuits;Last Stand;ancienne (désactivée);réussie en simulation
+566;Survivant, 60 x 60;12,5;0;47;0;2,7;4,2;0;9;6,59;0;favorable aux tireurs de loin;Dark Destiny;Last Stand;ancienne (désactivée);réussie en simulation
+567;Survivant, 60 x 60;66,5;74;0;0;0,0;0,0;0;17;6,91;0;favorable aux tireurs de loin;The Eliminator;Last Stand;ancienne (désactivée);réussie en simulation
+568;équipes, 21 x 33;7,5;0;9;0;2,0;2,6;0;7;5,75;0;favorable aux tireurs de loin;Juhas Test Chamber;Razzia de gemmes;ancienne (désactivée);incertaine en simulation
+569;équipes, 21 x 33;4,9;0;0;0;10,1;2,9;0;5;6,31;0;favorable aux tireurs de loin;Hamiltons End;Duels;ancienne (désactivée);réussie en simulation
+570;équipes, 21 x 33;5,6;0;0;0;7,5;5,5;0;7;6,06;0;favorable aux tireurs de loin;Black River;Duels;ancienne (désactivée);réussie en simulation
+571;équipes, 21 x 33;4,8;0;0;0;1,7;8,1;0;5;6,42;0;favorable aux tireurs de loin;Petticoat Duel;Duels;ancienne (désactivée);réussie en simulation
+572;équipes, 21 x 33;5,1;0;0;0;5,2;13,3;0;7;6,08;0;favorable aux tireurs de loin;Swallow Cut;Duels;ancienne (désactivée);réussie en simulation
+573;équipes, 21 x 33;11,5;0;6;0;0,0;4,0;0;7;5,6;0;favorable aux tireurs de loin;No Excuses;Duels;ancienne (désactivée);réussie en simulation
+574;équipes, 21 x 33;7,9;0;0;0;6,1;4,0;0;7;5,56;0;favorable aux tireurs de loin;Gladiators;Duels;ancienne (désactivée);réussie en simulation
+575;équipes, 21 x 33;14,4;0;0;0;0,0;20,8;0;5;5,08;0;surtout de près;Hotheaded;Duels;ancienne (désactivée);réussie en simulation
+576;équipes, 21 x 33;11,8;44;18;0;4,3;18,5;0;5;4,76;0;surtout de près;Crossroads;Prime;ancienne (désactivée);réussie en simulation
+577;équipes, 21 x 33;9,5;0;0;0;0,0;14,1;0;5;5,05;0;surtout de près;Four Doors;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+578;équipes, 21 x 33;6,1;0;0;0;5,2;17,0;0;7;6,13;0;favorable aux tireurs de loin;Nowhere To Hide;Prime;ancienne (désactivée);réussie en simulation
+579;équipes, 21 x 33;15,3;0;0;0;0,0;15,6;0;7;5,16;0;surtout de près;Offset Heist;Braquage;ancienne (désactivée);réussie en simulation
+580;équipes, 21 x 33;14,1;1;0;0;0,0;18,6;2;7;5,84;0;mixte;Rush Hour;Zone réservée;ancienne (désactivée);réussie en simulation
+581;équipes, 21 x 33;21,9;0;0;0;0,3;20,3;0;5;4,84;0;surtout de près;Healthy Middle Ground;Hors-jeu;en service;réussie en simulation
+582 583;Survivant, 60 x 60;25,1;0;0;32;0,0;15,7;0;7;5,33;0;surtout de près;Lush Poles;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+584;équipes, 21 x 33;10,1;14;0;0;0,0;8,7;0;7;5,25;0;mixte;Solid Center;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+585;équipes, 21 x 33;8,9;28;0;0;1,7;15,6;0;7;5,42;0;mixte;Iron Standoff;Prime;ancienne (désactivée);réussie en simulation
+586;équipes, 21 x 33;11,0;24;0;0;0,0;10,1;0;5;5,05;0;mixte;Center Control;Braquage;ancienne (désactivée);réussie en simulation
+587;équipes, 21 x 33;7,5;18;0;0;3,5;9,8;0;7;5,77;0;favorable aux tireurs de loin;Iron Cover;Zone réservée;ancienne (désactivée);réussie en simulation
+588;équipes, 21 x 33;12,4;16;8;0;4,0;6,6;0;7;5,18;0;mixte;Step By Step;Hors-jeu;ancienne (désactivée);réussie en simulation
+589 590;Survivant, 60 x 60;12,1;194;0;26;0,7;8,0;0;9;6,07;0;mixte;Hard Limits;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+591;équipes, 21 x 33;11,5;0;0;0;0,3;12,1;0;5;4,93;0;surtout de près;Circular Motion;Brawl Ball;ancienne (désactivée);réussie en simulation
+592;équipes, 21 x 33;8,7;0;0;0;0,0;9,5;0;7;5,17;0;mixte;Iron Corridor;Brawl Ball;ancienne (désactivée);réussie en simulation
+593;équipes, 21 x 33;4,0;0;0;0;0,0;22,5;0;7;7,61;0;favorable aux tireurs de loin;Mogura Tataki;Duels;ancienne (désactivée);réussie en simulation
+594;équipes, 21 x 33;18,5;12;0;0;5,2;7,8;0;5;5,04;0;mixte;Four Lakes;Duels;ancienne (désactivée);réussie en simulation
+595;équipes, 21 x 33;13,1;0;0;0;8,7;21,6;0;7;6,66;0;favorable aux tireurs de loin;Grim Island;Duels;ancienne (désactivée);réussie en simulation
+596;équipes, 21 x 33;4,5;9;0;0;41,6;5,8;0;7;6,35;0;favorable aux tireurs de loin;Iron Core;Duels;ancienne (désactivée);réussie en simulation
+597;équipes, 21 x 33;2,5;0;2;0;0,0;5,2;0;9;7,04;0;favorable aux tireurs de loin;Green Meadows;Basket Brawl;ancienne (désactivée);incertaine en simulation
+598;équipes, 21 x 33;4,8;0;2;0;0,0;9,8;2;7;5,9;0;favorable aux tireurs de loin;Pick And Roll;Basket Brawl;ancienne (désactivée);réussie en simulation
+599;équipes, 21 x 33;5,1;0;2;0;0,0;4,0;0;7;5,91;0;favorable aux tireurs de loin;Basket Fort;Basket Brawl;ancienne (désactivée);incertaine en simulation
+600;équipes, 21 x 33;2,6;0;2;0;0,0;4,6;0;11;6,65;0;favorable aux tireurs de loin;Dancing Roof;Basket Brawl;ancienne (désactivée);incertaine en simulation
+601;équipes, 21 x 33;8,4;0;0;0;0,0;12,1;0;5;5,25;0;mixte;Isolation Play;Volley Brawl;ancienne (désactivée);réussie en simulation
+602;équipes, 21 x 33;10,1;4;0;0;0,0;4,0;0;7;5,12;0;mixte;Victory Road;Volley Brawl;ancienne (désactivée);réussie en simulation
+603;équipes, 21 x 33;4,0;4;0;0;0,0;13,9;0;7;6,53;0;favorable aux tireurs de loin;Smash Land;Volley Brawl;ancienne (désactivée);réussie en simulation
+604;équipes, 21 x 33;9,2;0;0;0;0,0;12,1;0;5;5,53;0;mixte;Quick Attack;Volley Brawl;ancienne (désactivée);réussie en simulation
+605;équipes, 21 x 33;11,0;0;0;0;0,0;3,5;0;7;5,12;0;mixte;Power Alley;Volley Brawl;ancienne (désactivée);réussie en simulation
+606;équipes, 21 x 33;13,6;0;6;0;1,7;9,2;0;7;5,66;0;favorable aux tireurs de loin;Death Loop;Duels;ancienne (désactivée);réussie en simulation
+607;équipes, 21 x 33;7,8;0;16;0;5,8;23,7;0;7;5,53;0;surtout de près;Eyes On The Ground;Duels;ancienne (désactivée);réussie en simulation
+608;équipes, 21 x 33;11,3;0;0;0;2,9;3,2;0;7;6,03;0;favorable aux tireurs de loin;Cheeky Chokepoint;Duels;ancienne (désactivée);réussie en simulation
+609;équipes, 21 x 33;13,6;0;0;0;1,2;6,5;0;7;5,78;0;favorable aux tireurs de loin;Devils Pass;Duels;ancienne (désactivée);réussie en simulation
+610;équipes, 21 x 33;11,3;2;0;0;0,0;5,5;0;5;5,48;0;favorable aux tireurs de loin;Battered Battlefield;Duels;ancienne (désactivée);réussie en simulation
+611;équipes, 21 x 33;12,0;0;0;0;0,0;5,5;0;7;5,38;0;mixte;Midlands;Payload;ancienne (désactivée);incertaine en simulation
+612;équipes, 21 x 33;6,1;0;0;0;1,7;10,4;2;5;5,6;0;favorable aux tireurs de loin;Transfer Of Troubles;Payload;ancienne (désactivée);réussie en simulation
+613;équipes, 21 x 33;7,6;0;0;0;2,7;8,9;1;7;5,66;0;favorable aux tireurs de loin;Lakeside Lappin;Payload;ancienne (désactivée);réussie en simulation
+614 625;équipes, 21 x 33;6,1;23;0;0;0,0;10,4;0;7;5,85;0;favorable aux tireurs de loin;Iron Center / Shiver Me Timbers;Payload;ancienne (désactivée);réussie en simulation
+615;équipes, 21 x 33;11,0;0;0;0;0,0;4,0;0;9;5,24;0;mixte;Highly Trafficated;Payload;ancienne (désactivée);incertaine en simulation
+616 628;équipes, 21 x 33;7,2;0;0;0;2,3;9,2;0;7;5,73;0;favorable aux tireurs de loin;Backhaul Updated / Blimey;Payload;ancienne (désactivée);réussie en simulation
+617;équipes, 21 x 33;9,2;0;0;0;0,0;17,7;0;5;5,64;0;mixte;Infinite Doom;Prime;ancienne (désactivée);réussie en simulation
+623;équipes, 21 x 33;7,8;8;0;0;2,6;6,9;0;7;6,07;0;favorable aux tireurs de loin;Shooting Star;Wipeout;ancienne (désactivée);réussie en simulation
+626;équipes, 21 x 33;7,8;0;0;0;2,7;8,9;1;7;5,61;0;favorable aux tireurs de loin;Walk The Plank;Payload;ancienne (désactivée);réussie en simulation
+627;équipes, 21 x 33;7,6;0;0;0;0,0;10,7;1;5;5,4;0;mixte;Davy Jones Locker;Payload;ancienne (désactivée);réussie en simulation
+629;Survivant, 60 x 60;9,2;0;0;18;0,0;15,4;0;9;7,05;0;favorable aux tireurs de loin;Fractions;Takedown;ancienne (désactivée);réussie en simulation
+630;Survivant, 60 x 60;7,5;116;0;24;0,0;19,4;0;7;6,87;0;mixte;Roundabout;Takedown;ancienne (désactivée);réussie en simulation
+631;Survivant, 60 x 60;9,1;60;0;24;0,0;5,7;0;9;6,56;0;mixte;Ring Of Death;Takedown;ancienne (désactivée);réussie en simulation
+632;Survivant, 60 x 60;11,6;0;0;30;0,0;6,9;0;9;6,97;0;favorable aux tireurs de loin;Poison Fields;Takedown;ancienne (désactivée);réussie en simulation
+633;équipes, 21 x 33;11,3;0;0;0;0,0;13,0;0;5;5,08;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+634;équipes, 21 x 33;6,9;0;0;0;2,3;25,4;0;7;6,36;0;favorable aux tireurs de loin;Layer Bake;Wipeout;ancienne (désactivée);réussie en simulation
+635;équipes, 21 x 33;8,2;0;0;0;0,0;8,8;0;9;5,21;0;mixte;Stepping Stones;Brawl Ball;ancienne (désactivée);réussie en simulation
+636;équipes, 21 x 33;12,7;0;0;0;2,9;22,2;0;9;6,15;0;favorable aux tireurs de loin;Last Stop;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+637;équipes, 21 x 33;15,0;0;0;0;0,0;21,1;0;9;5,11;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+638;Survivant, 60 x 60;6,7;2;2;0;62,1;8,2;43;5;7,07;0;favorable aux tireurs de loin;Freezing Ripples;Brawl Ball 5v5;ancienne (désactivée);réussie en simulation
+639;Survivant, 60 x 60;7,7;2;2;0;53,4;8,5;27;5;6,89;0;favorable aux tireurs de loin;Great Waves;Brawl Ball 5v5;ancienne (désactivée);réussie en simulation
+640;Survivant, 60 x 60;7,4;8;2;0;58,5;6,8;22;5;6,83;0;favorable aux tireurs de loin;Cool Shapes;Brawl Ball 5v5;ancienne (désactivée);réussie en simulation
+641;Survivant, 60 x 60;7,1;16;0;0;60,6;7,1;19;7;6,86;0;favorable aux tireurs de loin;Arctic Extraction;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+642;Survivant, 60 x 60;16,9;38;0;0;56,2;6,4;50;7;6,04;0;mixte;Snowman Forest;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+643;Survivant, 60 x 60;8,8;12;0;0;64,9;5,5;17;5;6,91;0;favorable aux tireurs de loin;Cold Pond Quarry;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+644;Survivant, 60 x 60;8,5;20;0;0;64,1;6,2;4;5;7,13;0;favorable aux tireurs de loin;Snowflakes;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+645;Survivant, 60 x 60;14,6;28;0;0;55,9;11,2;19;5;6,38;0;mixte;Slippery Road;Wipeout 5v5;en service;réussie en simulation
+646;Survivant, 60 x 60;9,7;10;28;0;58,8;9,5;35;5;6,7;0;mixte;Icy Ice Park;Wipeout 5v5;en service;réussie en simulation
+647;Survivant, 60 x 60;12,3;0;0;0;52,3;14,9;39;5;6,42;0;mixte;Frosty Tracks;Wipeout 5v5;en service;réussie en simulation
+648;équipes, 21 x 33;10,1;0;0;0;5,2;8,8;0;5;5,23;0;mixte;Stacking;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+649;équipes, 21 x 33;14,7;0;0;0;0,0;6,1;0;7;4,94;0;mixte;Warehouse;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+650;équipes, 21 x 33;26,1;14;66;0;0,0;35,8;0;5;3,86;0;surtout de près;On The Train;Zone réservée;ancienne (désactivée);réussie en simulation
+651;équipes, 21 x 33;15,9;0;0;0;0,0;25,1;0;9;6,16;0;mixte;Over The Top;Zone réservée;ancienne (désactivée);réussie en simulation
+652;équipes, 21 x 33;7,2;0;0;0;0,0;14,4;4;7;5,74;0;mixte;Iron Bars;Brawl Ball;ancienne (désactivée);réussie en simulation
+653;équipes, 21 x 33;9,5;0;0;0;0,0;8,9;0;7;5,25;0;mixte;Deadly Deflections;Brawl Ball;ancienne (désactivée);réussie en simulation
+654;équipes, 21 x 33;7,2;0;0;0;18,8;18,8;0;9;6,29;0;favorable aux tireurs de loin;Waters Of Doom;Hors-jeu;ancienne (désactivée);réussie en simulation
+655;équipes, 21 x 33;13,6;0;0;0;0,0;10,1;0;5;5,08;0;mixte;Into Infinity;Hors-jeu;ancienne (désactivée);réussie en simulation
+656;équipes, 21 x 33;5,5;4;0;0;0,0;15,6;0;7;5,89;0;favorable aux tireurs de loin;Hungry Hippos;Braquage;ancienne (désactivée);réussie en simulation
+657;équipes, 21 x 33;4,6;0;0;0;7,6;18,8;0;7;6,19;0;favorable aux tireurs de loin;Sultans Of Swing;Braquage;ancienne (désactivée);réussie en simulation
+658 659;Survivant, 60 x 60;10,6;0;0;32;0,7;13,9;0;5;6,65;0;mixte;Vicious Vortex;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+660 661;Survivant, 60 x 60;26,1;0;0;24;0,0;7,4;0;9;6,0;0;mixte;Descending Dimensions;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+662;équipes, 21 x 33;7,8;24;0;0;0,0;11,5;0;7;5,44;0;mixte;Field Goal;Brawl Ball;ancienne (désactivée);réussie en simulation
+663;équipes, 21 x 33;7,2;6;0;0;0,3;5,6;0;7;5,66;0;favorable aux tireurs de loin;Backyard Bowl;Brawl Ball;ancienne (désactivée);réussie en simulation
+667;équipes, 21 x 33;11,5;0;0;0;5,5;17,9;4;5;4,91;0;surtout de près;Goldarm Gulch;Hors-jeu;ancienne (désactivée);réussie en simulation
+668 690 715;équipes, 21 x 33;9,8;0;0;0;4,2;16,5;2;7;5,59;0;mixte;Ring Of Fire;Zone réservée;ancienne (désactivée);réussie en simulation
+669;équipes, 21 x 33;11,0;5;0;0;0,0;13,6;0;7;5,06;0;surtout de près;Split;Zone réservée;ancienne (désactivée);réussie en simulation
+670 692;équipes, 21 x 33;7,8;8;0;0;2,3;6,9;2;7;6,07;0;favorable aux tireurs de loin;Shooting Star;Wipeout;ancienne (désactivée);réussie en simulation
+672;équipes, 21 x 33;11,8;0;0;0;0,0;7,8;0;5;4,71;0;surtout de près;Crossing;Brawl Ball;ancienne (désactivée);réussie en simulation
+673;équipes, 21 x 33;11,3;0;0;0;0,0;12,7;0;5;5,09;0;surtout de près;Side Jump;Brawl Ball;ancienne (désactivée);réussie en simulation
+674;équipes, 21 x 33;11,3;0;0;0;0,0;3,5;0;5;4,75;0;mixte;Strange;Brawl Ball;ancienne (désactivée);réussie en simulation
+675;équipes, 21 x 33;9,2;0;0;0;0,0;6,9;0;7;5,08;0;mixte;Rush;Brawl Ball;ancienne (désactivée);réussie en simulation
+676;équipes, 21 x 33;23,7;0;0;0;0,0;8,1;0;7;5,58;0;favorable aux tireurs de loin;Riverbed;Braquage;ancienne (désactivée);réussie en simulation
+677 686;équipes, 21 x 33;10,4;0;0;0;0,0;13,3;0;5;5,59;0;mixte;Close Call;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+678;équipes, 21 x 33;7,8;6;0;0;2,6;23,7;0;7;5,59;0;mixte;Stay In Your Lane;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+679 688;équipes, 21 x 33;8,4;0;0;0;0,0;13,6;0;5;5,32;0;mixte;Close Quarters;Hors-jeu;ancienne (désactivée);réussie en simulation
+680;équipes, 21 x 33;14,0;0;0;0;0,0;14,6;0;5;4,86;0;surtout de près;The Great Divide;Zone réservée;ancienne (désactivée);réussie en simulation
+681;équipes, 21 x 33;4,6;0;0;0;0,0;22,5;0;9;6,19;0;favorable aux tireurs de loin;Checkered;Zone réservée;ancienne (désactivée);réussie en simulation
+682 696;équipes, 21 x 33;14,4;0;0;0;4,3;10,7;0;9;5,25;0;mixte;The Great Open;Wipeout / Prime;ancienne (désactivée);réussie en simulation
+683 684;Survivant, 60 x 60;24,5;0;0;32;0,0;12,3;0;9;5,99;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+687 718;équipes, 21 x 33;10,0;18;0;0;1,6;11,3;0;7;5,27;0;mixte;Out In The Open;Hors-jeu;ancienne (désactivée);réussie en simulation
+689;équipes, 21 x 33;14,1;0;0;0;0,9;14,6;1;5;4,85;0;surtout de près;The Great Divide;Zone réservée;ancienne (désactivée);réussie en simulation
+691;équipes, 21 x 33;14,4;0;0;0;3,6;10,7;2;9;5,25;0;mixte;The Great Open;Wipeout;ancienne (désactivée);réussie en simulation
+693;équipes, 21 x 33;11,7;4;0;0;0,0;3,2;0;7;4,79;0;mixte;Triple Dribble;Brawl Ball;ancienne (désactivée);incertaine en simulation
+694 711;équipes, 21 x 33;9,5;0;0;0;0,0;9,8;0;7;5,31;0;mixte;Encirclement;Brawl Ball;ancienne (désactivée);réussie en simulation
+695;équipes, 21 x 33;12,1;0;0;0;2,3;25,4;0;7;5,59;0;surtout de près;Layer Bake;Prime;ancienne (désactivée);réussie en simulation
+697;Survivant, 60 x 60;18,1;0;10;8;10,8;11,4;0;7;5,85;0;surtout de près;Breakwater Port;Trophy Escape;ancienne (désactivée);réussie en simulation
+698;Survivant, 60 x 60;13,1;0;78;10;7,5;2,7;0;11;5,87;0;mixte;Bounce Bazaar;Trophy Escape;ancienne (désactivée);réussie en simulation
+699;Survivant, 60 x 60;9,0;29;0;9;12,8;10,2;2;9;6,72;0;mixte;Circling Sands;Trophy Escape;ancienne (désactivée);réussie en simulation
+700 744;Survivant, 60 x 60;21,9;11;0;0;33,7;4,2;3;5;4,43;0;surtout de près;Sizzling Chambers;Knockout 5v5 / Wipeout 5v5;ancienne (désactivée);réussie en simulation
+701 702;Survivant, 60 x 60;6,5;0;0;48;6,7;16,4;0;7;7,27;0;favorable aux tireurs de loin;Marksmans Paradise;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+703;équipes, 21 x 33;11,5;0;0;0;5,2;7,6;0;7;5,23;0;mixte;New Horizons;Hors-jeu;en service;réussie en simulation
+704;équipes, 21 x 33;8,9;0;0;0;0,0;18,2;0;9;5,82;0;mixte;Goalkeepers Dream;Brawl Ball;ancienne (désactivée);réussie en simulation
+705 706;Survivant, 60 x 60;11,5;0;0;8;7,9;5,9;0;7;6,41;0;mixte;Desert Tendrils;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+707;équipes, 21 x 33;6,9;0;0;0;5,2;22,8;3;7;6,03;0;mixte;Flooded Mine;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+709;équipes, 21 x 33;7,6;0;0;0;5,6;11,5;4;7;5,95;0;favorable aux tireurs de loin;Open Space;Razzia de gemmes;ancienne (désactivée);vérifiée sur une vraie vidéo
+712 739;équipes, 21 x 33;9,5;0;0;0;0,0;18,2;0;9;5,75;0;mixte;Goalkeepers Dream;Brawl Ball;ancienne (désactivée);vérifiée sur une vraie vidéo
+713;équipes, 21 x 33;8,9;20;0;0;9,4;7,4;4;7;5,52;0;favorable aux tireurs de loin;Dueling Beetles;Zone réservée;ancienne (désactivée);réussie en simulation
+714;équipes, 21 x 33;4,6;6;0;0;4,0;22,2;4;9;6,66;0;favorable aux tireurs de loin;Open Zone;Zone réservée;ancienne (désactivée);réussie en simulation
+717 738;équipes, 21 x 33;11,5;0;0;0;4,6;7,5;4;7;5,23;0;mixte;New Horizons;Hors-jeu;ancienne (désactivée);réussie en simulation
+719;Survivant, 60 x 60;5,9;11;20;0;56,8;10,2;23;9;7,13;0;favorable aux tireurs de loin;Suspenders;Brawl Ball 5v5;ancienne (désactivée);incertaine en simulation
+720 747;Survivant, 60 x 60;9,9;0;20;0;64,5;4,9;0;7;6,59;0;favorable aux tireurs de loin;Riverbank Crossing;Wipeout 5v5 / Knockout 5v5;ancienne (désactivée);réussie en simulation
+721;Survivant, 60 x 60;9,3;10;84;0;70,3;1,7;0;5;6,71;0;favorable aux tireurs de loin;Gemming Channels;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+722 723;Survivant, 60 x 60;8,3;0;0;6;5,1;21,9;0;7;6,44;0;mixte;Feast Or Famine;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+724 725;Survivant, 60 x 60;11,9;0;0;6;33,3;28,9;0;7;5,89;0;surtout de près;Island Invasion;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+726;Survivant, 60 x 60;4,7;28;0;6;57,7;7,6;7;11;7,3;0;favorable aux tireurs de loin;Downtown Destruction;Godzilla City Smash;ancienne (désactivée);réussie en simulation
+727;Survivant, 60 x 60;10,2;0;16;8;10,7;6,4;0;9;6,4;0;mixte;Hardihood Hideaway;Trophy Escape;ancienne (désactivée);réussie en simulation
+728 745;Survivant, 60 x 60;9,3;8;0;0;45,9;3,0;1;7;6,63;0;favorable aux tireurs de loin;Crispy Crypt;Knockout 5v5 / Wipeout 5v5;ancienne (désactivée);réussie en simulation
+729;Survivant, 60 x 60;8,6;18;114;6;43,7;2,4;17;9;6,65;0;favorable aux tireurs de loin;Capital Chaos;Godzilla City Smash;ancienne (désactivée);réussie en simulation
+730;Survivant, 60 x 60;6,2;27;0;4;59,0;8,1;10;9;6,97;0;favorable aux tireurs de loin;Boom Town Bust;Godzilla City Smash;ancienne (désactivée);réussie en simulation
+731 732;Survivant, 60 x 60;33,4;0;0;24;2,6;8,5;0;5;4,92;0;surtout de près;Fiftyfive;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+733;équipes, 21 x 33;7,5;0;0;0;4,0;11,0;0;7;5,43;0;mixte;Between The Rivers;Hors-jeu;ancienne (désactivée);réussie en simulation
+734;équipes, 21 x 33;14,1;0;0;0;8,9;18,5;0;7;6,2;0;favorable aux tireurs de loin;Four Levels;Hors-jeu;en service;réussie en simulation
+735;équipes, 21 x 33;12,4;0;0;0;6,3;15,0;0;7;5,4;0;mixte;Burning Flares;Duels;ancienne (désactivée);réussie en simulation
+736;équipes, 21 x 33;11,3;14;0;0;5,8;18,8;0;7;5,19;0;surtout de près;Color Me Intrigued;Prime;ancienne (désactivée);réussie en simulation
+737;Survivant, 60 x 60;5,8;22;0;2;55,8;4,5;33;9;6,95;0;favorable aux tireurs de loin;Highway Havoc;Godzilla City Smash;ancienne (désactivée);réussie en simulation
+740;équipes, 21 x 33;7,5;0;0;0;3,5;11,0;3;7;5,43;0;mixte;Between The Rivers;Hors-jeu;ancienne (désactivée);réussie en simulation
+741;équipes, 21 x 33;13,7;0;0;0;7,2;18,5;6;7;6,13;0;favorable aux tireurs de loin;Four Levels;Hors-jeu;ancienne (désactivée);réussie en simulation
+742;équipes, 21 x 33;11,5;14;0;0;3,8;18,8;0;7;5,08;0;surtout de près;Color Me Intrigued;Prime;ancienne (désactivée);réussie en simulation
+743 746;Survivant, 60 x 60;9,0;38;0;0;59,2;2,6;0;5;6,73;0;favorable aux tireurs de loin;Shuffle City;Knockout 5v5 / Wipeout 5v5;ancienne (désactivée);incertaine en simulation
+748;équipes, 21 x 33;7,8;28;0;0;3,5;0,1;0;7;6,1;0;favorable aux tireurs de loin;Rusty Rebound;Paint Brawl;en service, mode d'événement;incertaine en simulation
+749;équipes, 21 x 33;11,5;0;0;0;2,2;0,1;0;7;5,82;0;favorable aux tireurs de loin;Spring Back Alley;Paint Brawl;ancienne (désactivée);réussie en simulation
+750;équipes, 21 x 33;6,3;10;6;0;5,9;16,9;5;5;5,91;0;favorable aux tireurs de loin;Touch Up Tavern;Paint Brawl;ancienne (désactivée);réussie en simulation
+753;équipes, 21 x 33;12,4;0;0;0;10,0;15,6;0;5;5,03;0;surtout de près;Paperback Pond;Soul Collector;en service, mode d'événement;réussie en simulation
+754;équipes, 21 x 33;15,9;0;0;0;0,0;26,6;0;7;4,53;0;surtout de près;Greasepaint Grass;Paint Brawl;ancienne (désactivée);réussie en simulation
+755;équipes, 21 x 33;18,2;40;0;0;0,0;5,8;0;5;4,49;0;surtout de près;Dye Direct;Paint Brawl;ancienne (désactivée);incertaine en simulation
+756;équipes, 21 x 33;12,7;6;30;0;0,0;31,5;0;7;4,23;0;surtout de près;Chromatic Cress;Paint Brawl;ancienne (désactivée);réussie en simulation
+757;équipes, 21 x 33;13,9;4;26;0;5,2;15,6;0;5;5,14;0;surtout de près;Spots Of Yore;Paint Brawl;ancienne (désactivée);réussie en simulation
+758;équipes, 21 x 33;12,7;12;6;0;0,1;16,0;0;7;4,94;0;surtout de près;Tint Terrace;Paint Brawl;ancienne (désactivée);réussie en simulation
+760;équipes, 21 x 33;8,4;0;0;0;0,0;15,9;0;7;5,84;0;favorable aux tireurs de loin;Flank Attack;Prime;ancienne (désactivée);réussie en simulation
+761;équipes, 21 x 33;11,8;0;0;0;0,0;19,3;0;5;5,5;0;mixte;Iris Intervention;Prime;ancienne (désactivée);réussie en simulation
+762;équipes, 21 x 33;10,4;0;0;0;0,0;15,0;0;5;5,49;0;mixte;Spider Crawler;Brawl Ball;ancienne (désactivée);réussie en simulation
+763;équipes, 21 x 33;8,8;0;0;0;0,0;14,3;0;7;5,5;0;mixte;Offside Trap;Brawl Ball;ancienne (désactivée);réussie en simulation
+764;équipes, 21 x 33;7,2;0;0;0;3,5;21,9;0;7;5,99;0;mixte;Sneaky Sneak;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+765;équipes, 21 x 33;11,5;0;0;0;0,0;16,5;0;5;5,31;0;mixte;Ahead Of The Curve;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+766;équipes, 21 x 33;15,9;0;0;0;0,0;18,8;0;5;5,29;0;surtout de près;Diamond Dome;Braquage;ancienne (désactivée);réussie en simulation
+767;équipes, 21 x 33;14,1;0;0;0;0,0;11,3;0;7;5,21;0;mixte;Double Locking;Braquage;ancienne (désactivée);réussie en simulation
+768;équipes, 21 x 33;12,3;5;0;0;0,0;22,1;0;5;5,51;0;mixte;Reflections;Zone réservée;ancienne (désactivée);réussie en simulation
+769;équipes, 21 x 33;12,6;8;0;0;0,0;12,7;0;11;5,67;0;mixte;Local Businesses;Zone réservée;ancienne (désactivée);réussie en simulation
+770;équipes, 21 x 33;14,4;0;0;0;1,2;14,4;0;5;5,0;0;surtout de près;Dragon Jaws;Hors-jeu;ancienne (désactivée);réussie en simulation
+771;équipes, 21 x 33;11,8;0;0;0;0,0;21,5;0;5;5,51;0;mixte;Twilight Passage;Hors-jeu;ancienne (désactivée);réussie en simulation
+772;équipes, 21 x 33;16,5;54;0;0;15,3;24,1;0;3;4,52;0;surtout de près;Hard Lane;Hors-jeu;ancienne (désactivée);réussie en simulation
+773;équipes, 21 x 33;4,6;0;0;0;38,5;16,7;0;3;6,24;0;favorable aux tireurs de loin;Island Hopping;Hors-jeu;ancienne (désactivée);réussie en simulation
+774 775;Survivant, 60 x 60;20,6;18;0;30;1,1;10,7;0;9;5,77;0;surtout de près;Leaping Frogs;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+776 777;Survivant, 60 x 60;18,1;42;0;26;4,8;9,9;0;7;5,63;0;surtout de près;Final Four;Survivant solo / Survivant duo;ancienne (désactivée) / en service;réussie en simulation
+778;équipes, 21 x 33;10,1;0;0;0;0,0;15,6;0;7;5,54;0;mixte;Spice Production;Wipeout;ancienne (désactivée);réussie en simulation
+779;équipes, 21 x 33;9,5;0;0;0;3,9;17,3;0;5;5,61;0;mixte;Coconut Cove;Wipeout;ancienne (désactivée);réussie en simulation
+781;équipes, 21 x 33;6,9;6;0;0;0,0;18,5;0;7;5,87;0;mixte;Crystal Arcade;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+791;Survivant, 60 x 60;12,4;0;0;40;8,8;16,2;0;7;5,98;0;surtout de près;Acid Lakes;Drum Roll;ancienne (désactivée);réussie en simulation
+794;Survivant, 60 x 60;8,7;0;0;32;1,7;19,1;0;7;6,76;0;mixte;Burger Bay;Survivant trio;ancienne (désactivée);réussie en simulation
+795;Survivant, 60 x 60;10,0;0;0;40;8,0;16,5;0;7;6,44;0;mixte;Thousand Jellies;Survivant trio;ancienne (désactivée);réussie en simulation
+796;Survivant, 60 x 60;12,9;0;0;28;9,2;7,6;0;7;5,8;0;mixte;Ring O Brawlin;Survivant trio;en service;réussie en simulation
+797;Survivant, 60 x 60;9,1;0;0;34;3,9;14,7;0;9;6,79;0;mixte;Bullseye;Survivant trio;ancienne (désactivée);réussie en simulation
+798;Survivant, 60 x 60;5,8;0;0;32;0,4;16,1;0;11;7,36;0;favorable aux tireurs de loin;Starr Fish;Survivant trio;ancienne (désactivée);réussie en simulation
+799;Survivant, 60 x 60;9,0;0;0;36;7,6;8,6;0;9;6,69;0;favorable aux tireurs de loin;Splashing Rivers;Survivant trio;ancienne (désactivée);réussie en simulation
+800;Survivant, 60 x 60;4,9;0;0;36;15,2;8,1;0;7;7,61;0;favorable aux tireurs de loin;Squad Out;Survivant trio;ancienne (désactivée);réussie en simulation
+801;équipes, 21 x 33;11,0;6;0;0;1,7;6,9;0;5;5,45;0;favorable aux tireurs de loin;Rubbish Rampage;Cleaning Duty;ancienne (désactivée);réussie en simulation
+802;équipes, 21 x 33;15,2;7;0;0;0,0;7,1;1;7;5,06;0;mixte;Trash Bash;Cleaning Duty;ancienne (désactivée);réussie en simulation
+803;équipes, 21 x 33;11,8;0;0;0;2,3;32,3;0;7;5,78;0;surtout de près;Dumpster Drive;Cleaning Duty;ancienne (désactivée);réussie en simulation
+804;équipes, 21 x 33;10,1;0;0;0;0,0;9,4;1;5;5,21;0;mixte;Waste Haven;Cleaning Duty;ancienne (désactivée);réussie en simulation
+805;équipes, 21 x 33;11,8;0;0;0;0,0;8,1;0;7;5,12;0;mixte;In The Bins;Cleaning Duty;ancienne (désactivée);réussie en simulation
+806;équipes, 21 x 33;9,8;0;0;0;3,5;5,5;0;7;5,5;0;favorable aux tireurs de loin;Garbage Yard;Cleaning Duty;ancienne (désactivée);réussie en simulation
+807;équipes, 21 x 33;15,3;0;0;0;0,0;10,4;0;5;5,07;0;mixte;Litterbug Lane;Cleaning Duty;ancienne (désactivée);réussie en simulation
+808;équipes, 21 x 33;6,9;0;0;0;0,0;12,7;0;7;5,49;0;mixte;Back Pocket;Brawl Ball;ancienne (désactivée);réussie en simulation
+809;équipes, 21 x 33;8,2;23;0;0;0,0;24,5;0;7;5,44;0;surtout de près;Give And Take;Wipeout;ancienne (désactivée);réussie en simulation
+810;équipes, 21 x 33;16,0;10;15;0;0,0;13,6;1;7;5,01;0;surtout de près;Bear Trap;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+811;équipes, 21 x 33;11,5;0;0;0;0,0;15,0;0;5;5,27;0;mixte;Crowd Strike;Prime;ancienne (désactivée);réussie en simulation
+812;équipes, 21 x 33;5,6;0;0;0;0,0;13,9;0;9;5,86;0;favorable aux tireurs de loin;Misty Meadows;Zone réservée;ancienne (désactivée);réussie en simulation
+813;équipes, 21 x 33;7,5;0;0;0;5,2;17,6;0;7;5,73;0;mixte;Secret Or Mystery;Braquage;ancienne (désactivée);réussie en simulation
+814 815;Survivant, 60 x 60;21,9;0;0;32;1,6;11,1;0;7;5,29;0;surtout de près;Sunset Vista;Survivant solo / Survivant duo;ancienne (désactivée);réussie en simulation
+816;équipes, 21 x 33;15,6;0;0;0;0,0;17,0;0;5;5,19;0;surtout de près;Sunset Spar;Hors-jeu;ancienne (désactivée);réussie en simulation
+817;Survivant, 60 x 60;12,5;0;0;22;1,2;15,9;0;5;6,09;0;surtout de près;Skull Creek;Solo Showdown Limbo;ancienne (désactivée);vérifiée sur une vraie vidéo
+818;équipes, 21 x 33;15,0;0;0;0;1,2;21,9;0;5;4,31;0;surtout de près;Ends Meet;Knockout Limbo;ancienne (désactivée);réussie en simulation
+819;équipes, 21 x 33;12,1;0;12;0;5,2;10,4;0;3;4,98;0;surtout de près;Foursquare Fortress;Soul Collector;en service, mode d'événement;réussie en simulation
+820;équipes, 21 x 33;14,7;4;0;0;5,2;9,5;0;5;4,97;0;surtout de près;Broiler Room;Soul Collector;en service, mode d'événement;réussie en simulation
+821;équipes, 21 x 33;15,9;2;0;0;0,0;32,9;1;5;4,39;0;surtout de près;Hoop Boot Hill;Soul Collector;en service, mode d'événement;réussie en simulation
+822;équipes, 21 x 33;12,8;0;0;0;6,5;12,3;0;5;5,14;0;mixte;Kooky Gates;Soul Collector;en service, mode d'événement;réussie en simulation
+823 995;équipes, 21 x 33;19,0;0;0;0;0,0;12,7;0;5;4,31;0;surtout de près;Afterpiece Arena;Soul Collector;en service, mode d'événement;réussie en simulation
+824;équipes, 21 x 33;14,1;4;2;0;0,0;9,4;0;5;4,6;0;surtout de près;Divine Descent;Spirit Wars;en service, mode d'événement;réussie en simulation
+825;équipes, 21 x 33;13,3;4;2;0;2,6;5,3;0;5;5,07;0;mixte;Hellish Harvest;Spirit Wars;en service, mode d'événement;réussie en simulation
+826;équipes, 21 x 33;16,2;8;2;0;6,9;3,3;0;5;4,65;0;surtout de près;Final Frontier;Spirit Wars;en service, mode d'événement;réussie en simulation
+827;équipes, 21 x 33;13,3;4;2;0;1,3;6,8;0;5;4,79;0;surtout de près;Infernal Invasion;Spirit Wars;en service, mode d'événement;réussie en simulation
+828;équipes, 21 x 33;19,0;12;2;0;0,0;2,2;0;5;4,12;0;surtout de près;Celestial Crusade;Spirit Wars;en service, mode d'événement;incertaine en simulation
+829;équipes, 21 x 33;12,8;4;2;0;2,9;9,7;0;3;4,64;0;surtout de près;Abyssal Assault;Spirit Wars;en service, mode d'événement;réussie en simulation
+830;équipes, 21 x 33;15,0;8;2;0;1,7;5,9;0;5;4,8;0;surtout de près;Radiant Rampage;Spirit Wars;en service, mode d'événement;réussie en simulation
+831;équipes, 21 x 33;14,4;0;2;0;0,0;7,1;0;5;4,67;0;surtout de près;Underworld Uprising;Spirit Wars;en service, mode d'événement;réussie en simulation
+832;équipes, 21 x 33;19,6;0;0;0;3,5;13,0;3;7;5,32;0;mixte;Zen Garden;Duels;ancienne (désactivée);réussie en simulation
+833;équipes, 21 x 33;11,5;0;0;0;9,2;10,4;0;7;6,42;0;favorable aux tireurs de loin;Swimming Skills;Duels;ancienne (désactivée);réussie en simulation
+834;équipes, 21 x 33;11,3;0;0;0;0,0;18,2;0;7;4,97;0;surtout de près;Tangled Shrubs;Duels;ancienne (désactivée);réussie en simulation
+835;équipes, 21 x 33;13,9;4;0;0;11,0;6,6;0;7;5,88;0;favorable aux tireurs de loin;Breaks;Duels;ancienne (désactivée);réussie en simulation
+836;équipes, 21 x 33;23,1;8;0;0;6,6;12,1;0;5;4,89;0;surtout de près;Pillars Of Doom;Duels;ancienne (désactivée);réussie en simulation
+837;équipes, 21 x 33;15,3;4;0;0;2,6;17,3;0;7;6,08;0;favorable aux tireurs de loin;Mantis Claw;Duels;ancienne (désactivée);réussie en simulation
+838;équipes, 21 x 33;10,7;0;0;0;8,7;13,4;0;7;6,36;0;favorable aux tireurs de loin;Line Of Defense;Duels;ancienne (désactivée);réussie en simulation
+839;équipes, 21 x 33;12,4;0;0;0;4,0;13,9;0;7;5,91;0;favorable aux tireurs de loin;Too Cool For Summer;Duels;ancienne (désactivée);réussie en simulation
+840;équipes, 21 x 33;13,7;0;0;0;0,1;25,4;0;7;5,5;0;surtout de près;Rush;Zone réservée;ancienne (désactivée);réussie en simulation
+841;équipes, 21 x 33;12,3;0;0;0;2,2;16,5;0;7;6,0;0;favorable aux tireurs de loin;From Dusk Till Dawn;Zone réservée;ancienne (désactivée);réussie en simulation
+842;équipes, 21 x 33;17,0;0;0;0;0,0;16,5;0;5;5,25;0;surtout de près;Pineapple Plaza;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+843;équipes, 21 x 33;9,8;10;0;0;0,0;14,7;0;7;5,29;0;mixte;Corkscrew;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+844;équipes, 21 x 33;9,5;0;0;0;7,5;17,6;0;7;5,77;0;mixte;Gratitude;Hors-jeu;ancienne (désactivée);réussie en simulation
+845;équipes, 21 x 33;12,0;0;0;0;0,0;13,9;0;5;4,98;0;surtout de près;Weak Foot;Brawl Ball;ancienne (désactivée);réussie en simulation
+846;équipes, 21 x 33;10,7;0;0;0;0,0;15,6;0;5;5,06;0;surtout de près;Razzle Dazzle;Brawl Ball;ancienne (désactivée);réussie en simulation
+847;équipes, 21 x 33;12,4;0;0;0;1,3;17,9;0;7;5,07;0;surtout de près;Electric Storm;Braquage;ancienne (désactivée);réussie en simulation
+850;équipes, 21 x 33;5,9;6;0;0;0,9;1,0;2;7;5,83;0;favorable aux tireurs de loin;Super Center;Brawl Hockey;en service;incertaine en simulation
+851;équipes, 21 x 33;4,8;0;4;0;0,9;6,5;4;7;6,08;0;favorable aux tireurs de loin;Slippery Slap;Brawl Hockey;en service;réussie en simulation
+852;équipes, 21 x 33;5,6;0;10;0;0,9;3,0;2;7;5,96;0;favorable aux tireurs de loin;Bouncy Bowl;Brawl Hockey;en service;incertaine en simulation
+853;équipes, 21 x 33;5,1;0;0;0;0,9;1,0;1;7;5,97;0;favorable aux tireurs de loin;Below Zero;Brawl Hockey;en service;incertaine en simulation
+854;équipes, 21 x 33;4,3;0;1;0;0,9;4,5;3;7;6,2;0;favorable aux tireurs de loin;Cool Box;Brawl Hockey;en service;incertaine en simulation
+855;équipes, 21 x 33;4,5;6;0;0;0,9;1,0;1;7;6,13;0;favorable aux tireurs de loin;Starr Garden;Brawl Hockey;en service;incertaine en simulation
+856;équipes, 21 x 33;10,2;0;0;0;0,0;5,2;0;9;5,39;0;favorable aux tireurs de loin;Corridor Creeper;Special Delivery;ancienne (désactivée);incertaine en simulation
+857;Survivant, 60 x 60;5,9;27;0;0;65,5;5,7;0;7;7,14;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+858;équipes, 21 x 33;4,9;0;0;0;6,9;8,7;0;7;6,13;0;favorable aux tireurs de loin;Cooperative Chaos;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+859;équipes, 21 x 33;11,5;0;0;0;0,0;8,1;0;9;5,39;0;mixte;Buddy Brawl;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+860;équipes, 21 x 33;10,4;0;0;0;0,0;5,8;0;7;4,93;0;mixte;Double Dribble;Brawl Ball 2v2;ancienne (désactivée);réussie en simulation
+861;équipes, 21 x 33;7,8;0;0;0;0,0;6,6;0;5;5,21;0;mixte;Lines Of Play;Brawl Ball 2v2;ancienne (désactivée);réussie en simulation
+862;équipes, 21 x 33;9,7;1;0;0;3,6;8,9;0;7;5,89;0;favorable aux tireurs de loin;Protected Pools;Hot Zone 2v2;ancienne (désactivée);réussie en simulation
+863;équipes, 21 x 33;11,8;0;0;0;0,1;6,3;1;5;5,11;0;mixte;Double Play Palace;Hot Zone 2v2;ancienne (désactivée);incertaine en simulation
+864;équipes, 21 x 33;8,9;0;0;0;8,1;12,3;1;5;5,65;0;mixte;Grassy Grave;Knockout 2v2;ancienne (désactivée);réussie en simulation
+865;équipes, 21 x 33;12,4;0;0;0;0,0;4,3;0;5;5,32;0;mixte;Lane Of Duty;Knockout 2v2;ancienne (désactivée);réussie en simulation
+866;équipes, 21 x 33;2,7;0;2;0;0,0;2,9;1;9;6,53;0;favorable aux tireurs de loin;Basket Case;Basket Brawl 2v2;ancienne (désactivée);incertaine en simulation
+867;équipes, 21 x 33;3,6;0;2;0;0,0;3,5;1;7;6,3;0;favorable aux tireurs de loin;Dorky Dunkin;Basket Brawl 2v2;ancienne (désactivée);incertaine en simulation
+868;équipes, 21 x 33;10,4;0;0;0;4,0;8,7;0;7;5,24;0;mixte;Partner Panic;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+869;équipes, 21 x 33;11,0;0;0;0;0,0;6,3;0;9;5,9;0;favorable aux tireurs de loin;Pair Plaza;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+870;équipes, 21 x 33;13,0;0;0;0;1,7;6,6;0;7;5,23;0;mixte;Tango;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+871;équipes, 21 x 33;8,2;0;0;0;0,0;4,6;0;7;5,3;0;mixte;Penny Drop;Brawl Ball 2v2;ancienne (désactivée);réussie en simulation
+872;équipes, 21 x 33;12,0;0;0;0;0,0;10,1;0;5;5,05;0;mixte;Field Frenzy;Brawl Ball 2v2;ancienne (désactivée);réussie en simulation
+873;équipes, 21 x 33;7,5;0;0;0;0,0;8,7;0;7;5,8;0;favorable aux tireurs de loin;Checkpoint Chase;Special Delivery 2v2;ancienne (désactivée);réussie en simulation
+874;équipes, 21 x 33;5,9;0;0;0;9,8;6,1;2;7;6,25;0;favorable aux tireurs de loin;River Race;Special Delivery 2v2;ancienne (désactivée);réussie en simulation
+875;équipes, 21 x 33;12,3;0;0;0;0,0;4,6;1;7;5,29;0;mixte;Instant Delivery;Special Delivery;ancienne (désactivée);incertaine en simulation
+876;équipes, 21 x 33;8,7;0;0;0;3,8;7,8;0;5;5,58;0;favorable aux tireurs de loin;Triple Cheese;Special Delivery;ancienne (désactivée);incertaine en simulation
+877;équipes, 21 x 33;7,6;0;0;0;11,0;5,8;1;5;5,55;0;favorable aux tireurs de loin;Dough Or Die;Special Delivery;ancienne (désactivée);réussie en simulation
+878;équipes, 21 x 33;10,1;0;0;0;7,9;30,6;2;5;4,96;0;surtout de près;Watersport;Zone réservée;ancienne (désactivée);réussie en simulation
+879;équipes, 21 x 33;14,6;11;0;0;0,0;19,0;0;11;4,53;0;surtout de près;Noisy Neighbors;Zone réservée;ancienne (désactivée);réussie en simulation
+880;équipes, 21 x 33;11,0;0;0;0;0,0;27,1;0;7;5,5;0;surtout de près;Forest Clearing;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+881;équipes, 21 x 33;11,5;12;0;0;0,0;22,8;0;5;4,68;0;surtout de près;The Cooler Hard Rock;Razzia de gemmes;ancienne (désactivée);réussie en simulation
+882;équipes, 21 x 33;16,6;28;0;0;0,0;10,7;1;5;5,69;0;favorable aux tireurs de loin;H For...;Hors-jeu;en service;réussie en simulation
+883;équipes, 21 x 33;7,2;2;0;0;17,3;18,9;1;5;7,17;0;favorable aux tireurs de loin;Two Rivers;Hors-jeu;ancienne (désactivée);réussie en simulation
+884;équipes, 21 x 33;5,1;0;0;0;0,0;18,9;1;9;6,09;0;favorable aux tireurs de loin;Second Try;Brawl Ball;ancienne (désactivée);réussie en simulation
+885;équipes, 21 x 33;11,7;0;0;0;0,0;10,2;0;7;5,23;0;mixte;Trickey;Brawl Ball;ancienne (désactivée);réussie en simulation
+886;équipes, 21 x 33;8,7;16;0;0;5,8;15,0;0;5;6,13;0;favorable aux tireurs de loin;Safe(r) Zone;Braquage;ancienne (désactivée);réussie en simulation
+887;équipes, 21 x 33;8,1;28;0;0;12,8;18,8;0;7;5,64;0;mixte;The Great Lake;Braquage;ancienne (désactivée);réussie en simulation
+888;équipes, 21 x 33;6,6;0;0;0;0,0;7,6;0;7;5,87;0;favorable aux tireurs de loin;Blocky Blockade;Knockout 2v2;ancienne (désactivée);réussie en simulation
+889;équipes, 21 x 33;17,3;0;8;0;2,5;5,5;0;5;6,05;0;favorable aux tireurs de loin;Ravens Pass;Knockout 2v2;ancienne (désactivée);réussie en simulation
+890;équipes, 21 x 33;5,8;0;0;0;0,0;4,6;0;7;5,87;0;favorable aux tireurs de loin;Ball Stars;Brawl Ball 2v2;ancienne (désactivée);réussie en simulation
+891;équipes, 21 x 33;4,3;0;0;0;0,0;5,8;0;7;6,2;0;favorable aux tireurs de loin;Pitch Perfect;Brawl Ball 2v2;ancienne (désactivée);incertaine en simulation
+892;équipes, 21 x 33;15,0;0;0;0;0,0;7,5;2;9;5,17;0;mixte;Joystick Jungle;Hot Zone 2v2;ancienne (désactivée);réussie en simulation
+893;équipes, 21 x 33;9,2;0;0;0;3,5;5,5;0;7;5,85;0;favorable aux tireurs de loin;Mirror Point;Hot Zone 2v2;ancienne (désactivée);réussie en simulation
+894;équipes, 21 x 33;3,0;0;2;0;0,0;2,3;0;9;6,57;0;favorable aux tireurs de loin;Buzzer Beater;Basket Brawl 2v2;ancienne (désactivée);incertaine en simulation
+895;équipes, 21 x 33;6,1;0;1;0;0,0;1,2;1;7;6,2;0;favorable aux tireurs de loin;Off The Charts;Basket Brawl 2v2;ancienne (désactivée);incertaine en simulation
+896;équipes, 21 x 33;25,4;0;0;0;8,7;59,7;1;3;4,28;0;surtout de près;Deep Forest;Hors-jeu;ancienne (désactivée);réussie en simulation
+897;équipes, 21 x 33;13,3;0;80;0;22,2;6,2;0;3;5,14;0;mixte;Tiny Islands;Hors-jeu;ancienne (désactivée);réussie en simulation
+898;équipes, 21 x 33;12,1;0;0;0;0,0;52,1;0;5;5,64;0;surtout de près;Temple Of Vroom;Hors-jeu;ancienne (désactivée);réussie en simulation
+899;équipes, 21 x 33;16,7;0;0;0;0,0;32,8;1;3;4,61;0;surtout de près;Overgrown Ruins;Hors-jeu;ancienne (désactivée);réussie en simulation
+900;équipes, 21 x 33;8,7;22;0;0;6,3;21,9;0;5;5,42;0;surtout de près;Gg 2.0;Braquage;en service;réussie en simulation
+901 907;équipes, 21 x 33;12,7;0;0;0;0,0;19,6;0;7;5,57;0;mixte;We Messed Up;Special Delivery 2v2 / Special Delivery;ancienne (désactivée);réussie en simulation
+902;équipes, 21 x 33;4,8;0;0;0;0,3;12,1;0;5;5,85;0;favorable aux tireurs de loin;Puck Palace;Brawl Hockey 2v2;ancienne (désactivée);réussie en simulation
+903;équipes, 21 x 33;6,6;8;0;0;0,0;18,8;0;7;5,67;0;mixte;Duo Dash;Gem Grab 2v2;ancienne (désactivée);réussie en simulation
+904;équipes, 21 x 33;4,5;0;0;0;0,6;10,2;2;7;6,14;0;favorable aux tireurs de loin;Slapshot Stadium;Brawl Hockey 2v2;ancienne (désactivée);réussie en simulation
+905;équipes, 21 x 33;5,3;0;0;0;0,6;6,9;0;9;5,98;0;favorable aux tireurs de loin;Air Sports Arena;Brawl Hockey 2v2;ancienne (désactivée);réussie en simulation
+906;équipes, 21 x 33;8,9;0;0;0;0,0;58,0;0;3;5,71;0;surtout de près;Right On Time;Special Delivery;ancienne (désactivée);réussie en simulation
+908;équipes, 21 x 33;3,9;0;0;0;0,6;15,2;0;7;6,16;0;favorable aux tireurs de loin;Puck Man;Brawl Hockey 2v2;ancienne (désactivée);réussie en simulation
+909;équipes, 21 x 33;6,3;0;0;0;2,6;19,0;0;5;5,71;0;mixte;Wild Greens;Token Run;en service, mode d'événement;réussie en simulation
+910;Survivant, 60 x 60;8,3;2;2;0;61,8;5,0;40;5;6,83;0;favorable aux tireurs de loin;Polar Park;Brawl Ball 5v5;ancienne (désactivée);réussie en simulation
+911;équipes, 21 x 33;13,9;0;0;0;0,0;11,5;0;5;4,74;0;surtout de près;Hidden In Plain Sight;Treasure Hunt;en service, mode d'événement;réussie en simulation
+912;équipes, 21 x 33;9,5;16;0;0;9,5;6,6;1;7;5,74;0;favorable aux tireurs de loin;Reverse Crossing;Token Run;en service, mode d'événement;réussie en simulation
+913;équipes, 21 x 33;12,3;0;0;0;0,4;9,8;3;7;4,54;0;surtout de près;Skipyard;Token Run;en service, mode d'événement;réussie en simulation
+914;équipes, 21 x 33;14,1;10;0;0;0,0;12,4;0;5;5,1;0;mixte;Middle Management;Treasure Hunt;en service, mode d'événement;réussie en simulation
+915;équipes, 21 x 33;12,4;0;0;0;0,0;12,7;0;5;5,29;0;mixte;Treasure Marks The Spot;Treasure Hunt;en service, mode d'événement;réussie en simulation
+916;équipes, 21 x 33;13,7;5;0;0;0,6;12,1;1;5;5,08;0;mixte;Ancient Treasure;Treasure Hunt;en service, mode d'événement;réussie en simulation
+917;équipes, 21 x 33;12,1;0;0;0;3,8;11,3;1;5;5,36;0;mixte;Excellent Excavations;Treasure Hunt;en service, mode d'événement;réussie en simulation
+918;équipes, 21 x 33;11,0;0;0;0;0,0;12,4;0;5;5,26;0;mixte;Can You Dig It;Treasure Hunt;en service, mode d'événement;réussie en simulation
+919;Survivant, 60 x 60;7,7;6;2;0;63,0;6,7;37;7;6,98;0;favorable aux tireurs de loin;Stockpile Stadium;Brawl Ball 5v5;en service;réussie en simulation
+920 922;Survivant, 60 x 60;8,8;0;0;0;45,5;6,6;9;9;6,58;0;mixte;Big Battle Basin;Wipeout 5v5 / Knockout 5v5;en service / ancienne (désactivée);réussie en simulation
+921;Survivant, 60 x 60;8,7;0;0;0;32,4;4,7;17;7;6,32;0;mixte;Unhappy Arena;Wipeout 5v5;ancienne (désactivée);réussie en simulation
+923;Survivant, 60 x 60;8,7;0;0;0;32,3;4,8;18;7;6,32;0;mixte;Unhappy Arena;Knockout 5v5;en service;réussie en simulation
+924;équipes, 21 x 33;14,4;6;0;0;2,3;14,7;0;5;5,62;0;mixte;Brawl Starrgate;Treasure Hunt;en service, mode d'événement;réussie en simulation
+925;Survivant, 60 x 60;6,4;2;2;0;70,0;1,7;2;7;7,14;0;favorable aux tireurs de loin;Snowcone Square;Brawl Hockey;en service;incertaine en simulation
+926;équipes, 21 x 33;12,3;5;0;0;0,0;12,1;1;7;5,66;0;favorable aux tireurs de loin;Bejeweled;Zone réservée;ancienne (désactivée);réussie en simulation
+927;équipes, 21 x 33;10,7;0;0;0;9,5;11,4;2;5;5,38;0;mixte;Fishing Bed;Zone réservée;en service;réussie en simulation
+928;équipes, 21 x 33;10,2;0;0;0;0,0;11,5;0;5;5,29;0;mixte;Priceless Cactus;Brawl Ball;en service;réussie en simulation
+929;équipes, 21 x 33;5,5;0;0;0;0,0;12,1;2;9;5,88;0;favorable aux tireurs de loin;Rooftop Runners;Brawl Ball;en service;réussie en simulation
+930 999;équipes, 21 x 33;8,1;0;0;0;5,2;13,3;0;5;5,45;0;mixte;Mossy Crossing;Hors-jeu;ancienne (désactivée);réussie en simulation
+931;équipes, 21 x 33;8,7;6;0;0;3,5;16,7;1;7;6,24;0;favorable aux tireurs de loin;Lilygear Lake;Razzia de gemmes;en service;réussie en simulation
+932;équipes, 21 x 33;15,9;4;0;0;0,0;16,2;0;5;4,82;0;surtout de près;Local Restaurants;Razzia de gemmes;en service;réussie en simulation
+933;équipes, 21 x 33;13,6;0;0;0;0,0;16,7;0;5;5,07;0;surtout de près;Plain Text;Braquage;en service;réussie en simulation
+934;équipes, 21 x 33;11,8;0;0;0;1,2;14,6;0;5;5,69;0;mixte;Hurricane;Duels;ancienne (désactivée);réussie en simulation
+935;équipes, 21 x 33;10,1;24;0;0;4,6;16,0;0;7;5,99;0;favorable aux tireurs de loin;Brace For Impact;Prime;en service;réussie en simulation
+936;équipes, 21 x 33;11,3;0;0;0;6,1;15,0;0;5;5,46;0;mixte;Covered Garden;Wipeout;ancienne (désactivée);réussie en simulation
+939;Survivant, 60 x 60;12,4;0;0;40;8,8;16,2;1;7;5,97;0;surtout de près;Acid Lakes;Survivant trio;ancienne (désactivée);réussie en simulation
+944 1194 1239;Survivant, 60 x 60;12,4;0;0;22;1,0;15,4;0;5;6,09;0;mixte;Skull Creek;Survivant solo / Loaded Showdown / Loaded Duo Showdown;en service / en service, mode d'événement;vérifiée sur une vraie vidéo
+945 946;Survivant, 60 x 60;12,4;0;0;22;1,0;15,4;0;5;6,09;0;mixte;Skull Creek;Survivant duo / Survivant trio;en service;vérifiée sur une vraie vidéo
+947 1195 1250;Survivant, 60 x 60;15,4;0;0;32;0,0;28,4;0;7;5,35;0;surtout de près;Rockwall Brawl;Survivant solo / Loaded Showdown / Loaded Duo Showdown;en service / en service, mode d'événement;vérifiée sur une vraie vidéo
+948;Survivant, 60 x 60;15,3;1;0;32;0,0;28,3;1;7;5,36;0;surtout de près;Rockwall Brawl;Survivant duo;en service;vérifiée sur une vraie vidéo
+949;Survivant, 60 x 60;15,3;1;0;32;0,0;28,3;1;7;5,36;0;surtout de près;Rockwall Brawl;Survivant trio;en service;vérifiée sur une vraie vidéo
+953 1196 1251;Survivant, 60 x 60;45,8;0;0;34;0,2;9,8;2;7;3,73;0;surtout de près;Cavern Churn;Survivant solo / Loaded Showdown / Loaded Duo Showdown;en service / en service, mode d'événement;réussie en simulation
+954 955;Survivant, 60 x 60;45,8;2;0;34;0,2;9,8;4;7;3,73;0;surtout de près;Cavern Churn;Survivant duo / Survivant trio;en service;réussie en simulation
+956;Survivant, 60 x 60;12,4;0;0;40;8,6;16,2;0;7;5,99;0;surtout de près;Acid Lakes;Survivant solo;en service;réussie en simulation
+957 958;Survivant, 60 x 60;12,4;0;0;40;8,6;16,2;0;7;5,99;0;surtout de près;Acid Lakes;Survivant duo / Survivant trio;en service;réussie en simulation
+959;Survivant, 60 x 60;3,8;0;0;32;21,4;11,2;4;7;7,46;0;favorable aux tireurs de loin;Flying Fantasies;Survivant solo;en service;réussie en simulation
+960;Survivant, 60 x 60;3,8;0;0;32;21,5;11,1;5;7;7,46;0;favorable aux tireurs de loin;Flying Fantasies;Survivant duo;en service;réussie en simulation
+961;Survivant, 60 x 60;3,8;0;0;32;21,5;11,2;5;7;7,46;0;favorable aux tireurs de loin;Flying Fantasies;Survivant trio;en service;réussie en simulation
+965 966 967;Survivant, 60 x 60;11,9;0;0;36;1,4;5,9;0;9;6,41;0;mixte;Double Trouble;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+968 969 970;Survivant, 60 x 60;11,9;0;0;27;5,8;11,2;0;5;5,95;0;mixte;Safety Center;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+971;Survivant, 60 x 60;7,9;18;2;0;61,0;3,9;30;5;6,79;0;favorable aux tireurs de loin;Siberian Stand Off;Brawl Ball 5v5;en service;incertaine en simulation
+972 975;Survivant, 60 x 60;8,0;4;0;0;66,3;2,8;0;5;6,96;0;favorable aux tireurs de loin;Survival Of The Meanest;Wipeout 5v5 / Knockout 5v5;ancienne (désactivée) / en service;incertaine en simulation
+973 976;Survivant, 60 x 60;8,6;0;0;0;61,0;2,8;1;7;6,67;0;favorable aux tireurs de loin;Mirages Of Madness;Wipeout 5v5 / Knockout 5v5;en service / ancienne (désactivée);réussie en simulation
+974 977;Survivant, 60 x 60;12,5;80;0;0;42,1;3,7;1;7;5,79;0;mixte;Courtyard Clashers;Wipeout 5v5 / Knockout 5v5;ancienne (désactivée);réussie en simulation
+978;Survivant, 60 x 60;8,5;0;0;0;40,6;10,2;6;7;6,61;0;mixte;Shimmering Forest;Gem Grab 5v5;ancienne (désactivée);réussie en simulation
+979;Survivant, 60 x 60;8,5;8;0;0;52,3;8,4;10;7;6,83;0;favorable aux tireurs de loin;Arctic Ambush;Gem Grab 5v5;en service;réussie en simulation
+980;Survivant, 60 x 60;8,7;6;0;0;53,4;5,2;26;7;6,53;0;mixte;Treasure Island;Gem Grab 5v5;en service;réussie en simulation
+981 982 983;Survivant, 60 x 60;20,9;0;0;26;0,8;9,2;0;7;5,04;0;surtout de près;Mystical Thirty Three;Survivant solo / Survivant duo / Survivant trio;ancienne (désactivée);réussie en simulation
+984;Survivant, 60 x 60;22,3;0;0;24;5,3;11,6;0;5;5,7;0;surtout de près;Waveform;Survivant solo;en service;réussie en simulation
+985;Survivant, 60 x 60;22,3;0;1;24;5,3;11,5;0;5;5,69;0;surtout de près;Waveform;Survivant duo;en service;réussie en simulation
+986;Survivant, 60 x 60;22,3;0;0;24;5,3;11,5;0;5;5,7;0;surtout de près;Waveform;Survivant trio;en service;réussie en simulation
+987 988 989;Survivant, 60 x 60;16,6;0;0;24;3,0;9,3;2;7;5,83;0;mixte;Core Of Orbit;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+990 991 992;Survivant, 60 x 60;14,8;0;0;27;3,4;19,1;3;7;6,31;0;mixte;Lilypond Grove;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+993;Survivant, 60 x 60;6,4;40;0;0;58,5;5,0;15;9;7,13;0;favorable aux tireurs de loin;Kaiju Lake;Brawl Arena;en service, mode d'événement;réussie en simulation
+994;Survivant, 60 x 60;19,2;219;0;0;47,1;4,8;3;9;6,38;0;mixte;inconnu;inconnu;inconnu;incertaine en simulation
+996;Survivant, 60 x 60;8,4;95;8;0;51,7;7,0;17;7;6,81;0;favorable aux tireurs de loin;Arena Of Glory;Brawl Arena;en service, mode d'événement;incertaine en simulation
+997;Survivant, 60 x 60;9,3;113;4;0;49,9;6,1;16;7;6,73;0;favorable aux tireurs de loin;Mirage Arena;Brawl Arena;en service, mode d'événement;réussie en simulation
+998;Survivant, 60 x 60;14,1;0;0;0;2,1;10,2;0;9;5,86;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1000;Survivant, 60 x 60;19,3;0;0;0;3,1;14,0;0;7;5,37;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1001;Survivant, 60 x 60;11,7;6;0;0;24,2;28,5;0;7;5,44;0;surtout de près;Maki Market;Samurai Smash;ancienne (désactivée);réussie en simulation
+1002;Survivant, 60 x 60;9,1;6;0;0;44,9;12,2;30;5;6,48;0;mixte;Sashimi Shores;Samurai Smash;ancienne (désactivée);réussie en simulation
+1003;Survivant, 60 x 60;10,9;0;6;0;21,7;9,7;28;7;5,73;0;surtout de près;Wasabi In The Eyes;Boss Fight;ancienne (désactivée);réussie en simulation
+1004;Survivant, 60 x 60;7,6;20;8;0;60,8;5,2;48;5;6,72;0;favorable aux tireurs de loin;Isle Of Grain;Samurai Smash;ancienne (désactivée);réussie en simulation
+1005;Survivant, 60 x 60;6,7;0;8;0;0,0;66,6;0;5;7,09;0;surtout de près;Dragonroll Reef;Samurai Smash;ancienne (désactivée);réussie en simulation
+1006;Survivant, 60 x 60;13,2;12;0;0;30,3;35,9;20;5;5,11;0;surtout de près;Wasabi Fortress;Samurai Smash;ancienne (désactivée);réussie en simulation
+1007;Survivant, 60 x 60;6,9;50;4;0;62,7;2,7;44;5;7,15;0;favorable aux tireurs de loin;Mount Sushimura;Samurai Smash;ancienne (désactivée);réussie en simulation
+1008;Survivant, 60 x 60;8,1;0;0;0;56,2;12,8;26;5;7,0;0;favorable aux tireurs de loin;Battlebento Basin;Samurai Smash;ancienne (désactivée);réussie en simulation
+1009;Survivant, 60 x 60;9,6;16;0;0;34,9;29,2;46;7;6,24;0;surtout de près;Steamrise Island;Samurai Smash;ancienne (désactivée);réussie en simulation
+1010;Survivant, 60 x 60;7,9;0;0;0;56,9;8,6;22;5;7,21;0;favorable aux tireurs de loin;Tempura Valley;Samurai Smash;ancienne (désactivée);réussie en simulation
+1011;Survivant, 60 x 60;11,6;42;0;0;27,9;12,8;16;7;5,87;0;surtout de près;Fishblade Village;Samurai Smash;ancienne (désactivée);réussie en simulation
+1012;Survivant, 60 x 60;16,9;45;0;24;3,0;18,4;0;7;5,72;0;surtout de près;Crystal Eye Castle;Survivant solo;en service;réussie en simulation
+1013 1014;Survivant, 60 x 60;16,9;45;0;24;2,9;18,4;3;7;5,72;0;surtout de près;Crystal Eye Castle;Survivant duo / Survivant trio;en service;réussie en simulation
+1015 1016 1017;Survivant, 60 x 60;15,9;0;0;26;2,8;9,6;0;9;5,97;0;mixte;Seeker;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+1018;équipes, 21 x 33;13,3;0;0;0;0,0;12,6;0;5;5,37;0;mixte;Double Decker;Hors-jeu;en service;réussie en simulation
+1019;équipes, 21 x 33;7,2;0;0;0;4,8;12,7;2;5;5,82;0;favorable aux tireurs de loin;Streets With No Name;Hors-jeu;en service;réussie en simulation
+1020;équipes, 21 x 33;10,0;0;0;0;0,0;10,7;0;7;5,52;0;mixte;Grass Knot;Brawl Ball;en service;réussie en simulation
+1021;équipes, 21 x 33;6,9;0;0;0;0,0;5,2;0;7;5,51;0;favorable aux tireurs de loin;Spiraling Out;Brawl Ball;en service;réussie en simulation
+1022;équipes, 21 x 33;8,5;0;0;0;2,6;14,9;0;5;5,65;0;mixte;Abracadabra;Zone réservée;en service;réussie en simulation
+1023;équipes, 21 x 33;7,2;0;0;0;0,3;16,5;1;7;5,86;0;favorable aux tireurs de loin;In The Liminal;Zone réservée;en service;réussie en simulation
+1024;équipes, 21 x 33;11,8;0;0;0;0,0;12,7;0;7;5,26;0;mixte;Subway Turfers;Braquage;en service;réussie en simulation
+1025;équipes, 21 x 33;6,9;0;0;0;3,8;16,3;2;7;5,98;0;favorable aux tireurs de loin;Ghoulish Lagoon;Braquage;ancienne (désactivée);réussie en simulation
+1026;équipes, 21 x 33;8,1;0;0;0;0,0;11,8;0;7;5,47;0;mixte;On A Roll;Razzia de gemmes;en service;réussie en simulation
+1027;équipes, 21 x 33;7,8;0;0;0;5,8;16,2;0;5;5,61;0;mixte;Storage Sector;Razzia de gemmes;en service;réussie en simulation
+1028;Survivant, 60 x 60;9,7;0;0;0;20,1;13,4;21;5;5,99;0;mixte;Soy Sauce Stains;Boss Fight;ancienne (désactivée);réussie en simulation
+1029;équipes, 21 x 33;5,8;0;0;0;1,2;6,1;3;5;6,26;0;favorable aux tireurs de loin;Moonbark Meadow;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1030;équipes, 21 x 33;11,0;10;0;0;0,0;6,6;0;5;5,02;0;mixte;Case Of The Mondays;Present Plunder;en service, mode d'événement;incertaine en simulation
+1031;équipes, 21 x 33;7,5;0;0;0;5,2;13,3;1;5;5,66;0;mixte;Jump To Conclusions;Present Plunder;en service, mode d'événement;réussie en simulation
+1032;équipes, 21 x 33;37,7;0;0;0;0,0;8,5;3;7;6,26;0;favorable aux tireurs de loin;Rebound Ring;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1033;équipes, 21 x 33;7,2;0;14;0;0,0;8,4;1;7;5,56;0;favorable aux tireurs de loin;Hug Or Hurl;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1034;Survivant, 60 x 60;7,2;2;2;0;0,0;1,3;3;15;7,0;0;favorable aux tireurs de loin;Massive Meltdown;Brawl Hockey;en service;réussie en simulation
+1035;Survivant, 60 x 60;6,6;2;2;0;0,0;2,4;4;15;7,06;0;favorable aux tireurs de loin;Frostbite Rink;Brawl Hockey;en service;réussie en simulation
+1036;équipes, 21 x 33;10,4;0;0;0;3,5;10,2;0;5;5,15;0;mixte;Thin Walls;Present Plunder;en service, mode d'événement;réussie en simulation
+1037;équipes, 21 x 33;13,6;5;0;0;0,0;6,8;1;5;4,99;0;mixte;Paper Jam;Present Plunder;en service, mode d'événement;réussie en simulation
+1038;équipes, 21 x 33;4,6;0;32;0;5,5;12,6;1;5;6,3;0;favorable aux tireurs de loin;Side Hustle;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1039;équipes, 21 x 33;3,5;0;0;0;4,5;3,5;0;7;6,57;0;favorable aux tireurs de loin;Squish Court;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1040;équipes, 21 x 33;10,4;0;0;0;3,5;9,5;1;5;5,51;0;mixte;Wispwillow Ward;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1041;Survivant, 60 x 60;6,4;2;2;0;0,0;1,9;3;15;7,16;0;favorable aux tireurs de loin;Cold Snap;Brawl Hockey;en service;réussie en simulation
+1042;Survivant, 60 x 60;3,7;0;19;0;5,0;37,1;0;9;7,54;0;mixte;Toot Town;Subway Run;en service, mode d'événement;réussie en simulation
+1043;Survivant, 60 x 60;7,9;6;2;0;57,6;5,6;3;5;6,95;0;favorable aux tireurs de loin;Insane Streamer;Brawl Ball 5v5;en service;réussie en simulation
+1044;Survivant, 60 x 60;8,8;2;2;0;47,1;6,9;33;7;6,59;0;mixte;Pocket Pleasures;Brawl Ball 5v5;en service;réussie en simulation
+1045;Survivant, 60 x 60;10,0;0;0;0;61,1;7,2;24;7;6,56;0;mixte;Cobblestone Swamp;Gem Grab 5v5;en service;réussie en simulation
+1046;Survivant, 60 x 60;11,9;94;0;0;46,9;7,4;0;7;6,02;0;mixte;Public Transport;Gem Grab 5v5;en service;réussie en simulation
+1047;Survivant, 60 x 60;14,6;6;0;0;50,9;6,2;8;7;5,59;0;surtout de près;Brawlerverse;Knockout 5v5;en service;réussie en simulation
+1048;Survivant, 60 x 60;11,4;0;0;0;52,3;10,2;14;5;6,44;0;mixte;The Emptiness Machine;Knockout 5v5;en service;réussie en simulation
+1049;Survivant, 60 x 60;12,2;0;0;0;40,5;15,4;13;5;5,99;0;surtout de près;Hee Hee;Wipeout 5v5;en service;réussie en simulation
+1050;Survivant, 60 x 60;7,3;0;0;0;72,7;4,6;0;7;7,05;0;favorable aux tireurs de loin;Island Of Finality;Wipeout 5v5;en service;incertaine en simulation
+1051;équipes, 21 x 33;7,8;0;0;0;0,0;16,2;0;5;5,57;0;mixte;Whisper Vale;Razzia de gemmes;en service;réussie en simulation
+1052;équipes, 21 x 33;10,7;12;0;0;0,0;14,4;0;5;5,49;0;mixte;Extreme Nonchalance;Razzia de gemmes;en service;réussie en simulation
+1053;équipes, 21 x 33;9,2;0;0;0;0,0;12,1;1;7;5,26;0;mixte;Sidetrack;Brawl Ball;en service;réussie en simulation
+1054;équipes, 21 x 33;7,8;0;0;0;0,0;16,2;0;7;5,66;0;mixte;Match 1123581321;Brawl Ball;en service;réussie en simulation
+1055;équipes, 21 x 33;15,3;0;0;0;2,3;13,9;0;5;5,34;0;mixte;Twentyfive To Two;Wipeout;en service;réussie en simulation
+1056;équipes, 21 x 33;10,5;0;0;0;0,0;13,0;0;5;5,26;0;mixte;Time Flies;Wipeout;en service;réussie en simulation
+1057;équipes, 21 x 33;10,5;14;0;0;0,0;8,1;0;7;5,51;0;favorable aux tireurs de loin;Playmaker;Zone réservée;en service;réussie en simulation
+1058;équipes, 21 x 33;14,1;0;0;0;0,0;13,1;0;7;5,05;0;surtout de près;Think Ahead;Hors-jeu;en service;réussie en simulation
+1059;équipes, 21 x 33;10,7;0;0;0;5,8;15,9;0;7;5,61;0;mixte;Call Of The Water;Hors-jeu;en service;réussie en simulation
+1060;équipes, 21 x 33;13,3;20;0;0;0,0;8,9;0;7;6,37;0;favorable aux tireurs de loin;Coin Flip;Duels;en service;réussie en simulation
+1061;équipes, 21 x 33;6,6;0;0;0;4,6;15,6;0;7;6,23;0;favorable aux tireurs de loin;Search And Destroy;Duels;en service;réussie en simulation
+1062;équipes, 21 x 33;8,7;6;1;0;4,3;18,8;0;5;5,61;0;mixte;Zip Zap Zoom;Braquage;en service;réussie en simulation
+1063;équipes, 21 x 33;7,9;0;2;0;0,0;12,7;1;7;5,47;0;mixte;Corner Cave;Braquage;en service;réussie en simulation
+1064;Survivant, 60 x 60;8,4;53;10;0;37,3;19,3;17;7;6,83;0;mixte;Knockout Grounds;Brawl Arena;en service, mode d'événement;réussie en simulation
+1065;Survivant, 60 x 60;10,1;60;19;0;35,4;16,9;26;7;6,38;0;mixte;The Smackdome;Brawl Arena;en service, mode d'événement;réussie en simulation
+1066;Survivant, 60 x 60;13,4;62;10;0;21,2;14,8;8;9;6,13;0;mixte;Battle Bowl;Brawl Arena;ancienne (désactivée);réussie en simulation
+1067;équipes, 21 x 33;12,7;0;0;0;0,0;18,8;0;7;5,36;0;mixte;Starrburst;Prime;en service;réussie en simulation
+1068;équipes, 21 x 33;15,3;12;0;0;8,9;10,7;0;7;4,74;0;surtout de près;Million Dollars;Present Plunder;en service, mode d'événement;réussie en simulation
+1069;Survivant, 60 x 60;66,8;120;0;0;0,1;2,3;0;7;6,29;0;mixte;Metro Mayhem;Subway Run;en service, mode d'événement;réussie en simulation
+1070;Survivant, 60 x 60;10,5;0;0;0;0,0;52,2;0;7;6,02;0;surtout de près;Backtrack Attack;Subway Run;en service, mode d'événement;réussie en simulation
+1071;Survivant, 60 x 60;28,7;0;20;0;0,4;16,6;1;9;4,6;0;surtout de près;Loopy Line;Subway Run;en service, mode d'événement;réussie en simulation
+1072;Survivant, 60 x 60;19,6;16;22;0;2,0;26,2;1;9;4,94;0;surtout de près;Trainbow Road;Subway Run;en service, mode d'événement;réussie en simulation
+1073;Survivant, 60 x 60;12,8;0;196;0;17,3;40,5;0;7;5,24;0;surtout de près;Choo Choo Showdown;Subway Run;en service, mode d'événement;réussie en simulation
+1074;équipes, 21 x 33;5,9;0;0;0;3,3;4,9;1;5;6,03;0;favorable aux tireurs de loin;Insert Victory;Token Run;en service, mode d'événement;réussie en simulation
+1075;équipes, 21 x 33;9,8;16;0;0;6,6;7,5;1;5;5,21;0;mixte;Invaded Space;Token Run;en service, mode d'événement;réussie en simulation
+1076;équipes, 21 x 33;12,8;0;0;0;0,4;8,4;4;5;4,66;0;surtout de près;1-2-3 Play;Token Run;en service, mode d'événement;réussie en simulation
+1077;équipes, 21 x 33;8,2;0;0;0;10,7;4,9;3;5;6,01;0;favorable aux tireurs de loin;Prize Pushing;Token Run;en service, mode d'événement;réussie en simulation
+1078;Survivant, 60 x 60;22,3;0;0;0;1,4;10,7;0;11;6,46;0;mixte;Gargoyle Rt;Boss Fight;ancienne (désactivée);réussie en simulation
+1079;Survivant, 60 x 60;8,8;0;12;0;61,3;5,8;15;7;6,64;0;favorable aux tireurs de loin;Ghost Diver Rico;Boss Fight;ancienne (désactivée);réussie en simulation
+1080;Survivant, 60 x 60;7,9;0;0;0;11,2;9,8;0;7;6,77;0;favorable aux tireurs de loin;Plague Doctor Crow;Boss Fight;ancienne (désactivée);réussie en simulation
+1081;Survivant, 60 x 60;10,1;0;0;0;0,2;74,5;4;5;6,56;0;surtout de près;Headless Tickman;Boss Fight;ancienne (désactivée);réussie en simulation
+1082;Survivant, 60 x 60;40,1;0;0;0;0,0;4,3;7;9;5,61;0;surtout de près;Carreta Spike;Boss Fight;ancienne (désactivée);réussie en simulation
+1083;Survivant, 60 x 60;8,6;0;35;0;57,4;9,2;19;7;6,99;0;favorable aux tireurs de loin;Kizu Kenji;Boss Fight;ancienne (désactivée);réussie en simulation
+1084;équipes, 21 x 33;9,2;14;0;0;4,9;7,2;1;5;5,19;0;mixte;Crazy For Credits;Token Run;en service, mode d'événement;réussie en simulation
+1085;Survivant, 60 x 60;14,4;8;0;0;0,4;27,0;8;9;5,56;0;surtout de près;T-Rail Rush;Subway Run;en service, mode d'événement;réussie en simulation
+1086;équipes, 21 x 33;8,1;0;0;0;1,2;16,7;1;5;5,69;0;mixte;Dodge Or Die;Dodgebrawl;en service, mode d'événement;réussie en simulation
+1087;Survivant, 60 x 60;16,7;0;0;24;4,2;11,4;1;9;6,01;0;mixte;Truth;Survivant solo;en service;réussie en simulation
+1088 1108 1110;Survivant, 60 x 60;11,1;0;0;26;5,2;18,7;0;7;6,7;0;mixte;Twisting Vines;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+1089;équipes, 21 x 33;12,1;0;0;0;0,0;12,7;0;7;5,25;0;mixte;Atlas;Razzia de gemmes;en service;réussie en simulation
+1090;équipes, 21 x 33;15,0;8;0;0;0,0;19,3;0;5;5,38;0;mixte;Afterparty;Razzia de gemmes;en service;réussie en simulation
+1091;équipes, 21 x 33;13,3;0;0;0;2,7;14,1;0;5;5,74;0;favorable aux tireurs de loin;Just Another Race To Anywhere;Zone réservée;en service;réussie en simulation
+1092;équipes, 21 x 33;13,6;0;0;0;0,0;14,6;0;5;4,91;0;surtout de près;Back Shuffle;Zone réservée;en service;réussie en simulation
+1093;équipes, 21 x 33;11,4;0;0;0;0,1;13,3;0;7;5,29;0;mixte;Flute Chutes;Brawl Ball;en service;réussie en simulation
+1094;équipes, 21 x 33;9,1;0;0;0;0,0;12,0;0;7;5,52;0;mixte;Grab The Moment;Brawl Ball;en service;réussie en simulation
+1095;équipes, 21 x 33;10,7;4;0;0;5,2;16,0;0;5;5,77;0;mixte;Party For You;Hors-jeu;en service;réussie en simulation
+1096;équipes, 21 x 33;12,1;0;0;0;6,3;15,9;1;5;5,43;0;mixte;A Ballad About Minced Cutlets;Hors-jeu;en service;réussie en simulation
+1097;équipes, 21 x 33;14,1;12;26;0;0,0;13,1;0;5;5,06;0;surtout de près;The Great Mighty Lou;Duels;en service;réussie en simulation
+1098;équipes, 21 x 33;12,3;0;0;0;0,0;19,9;0;7;5,35;0;surtout de près;All Things Wicked;Braquage;en service;réussie en simulation
+1099;équipes, 21 x 33;10,0;13;0;0;2,9;17,3;0;5;5,36;0;mixte;Photic Doom;Braquage;en service;réussie en simulation
+1100;Survivant, 60 x 60;7,6;0;10;0;61,4;7,5;6;9;6,74;0;favorable aux tireurs de loin;Serpentshrine Island;Knockout 5v5;en service;réussie en simulation
+1101;Survivant, 60 x 60;15,1;0;0;0;44,1;6,3;0;5;5,63;0;surtout de près;Crescendo;Knockout 5v5;en service;réussie en simulation
+1102;Survivant, 60 x 60;13,2;0;0;0;53,4;6,6;0;7;6,08;0;mixte;Journey Of A Thousand Steps;Knockout 5v5;en service;réussie en simulation
+1103;équipes, 21 x 33;7,5;0;0;0;3,5;24,2;0;5;5,48;0;surtout de près;Catacombs;Wipeout;en service;réussie en simulation
+1104;équipes, 21 x 33;8,1;0;0;0;6,5;16,5;0;5;5,53;0;mixte;Deathmatch;Wipeout;en service;réussie en simulation
+1105;équipes, 21 x 33;10,7;0;0;0;3,0;20,2;0;5;5,33;0;surtout de près;Pound Of Mass;Wipeout;en service;réussie en simulation
+1106;équipes, 21 x 33;9,4;15;0;0;0,0;14,4;0;5;5,33;0;mixte;Wonderland;Wipeout;en service;réussie en simulation
+1107 1109;Survivant, 60 x 60;16,7;0;0;24;3,9;11,4;3;9;6,01;0;mixte;Truth;Survivant duo / Survivant trio;en service;réussie en simulation
+1111;Survivant, 60 x 60;9,0;8;0;3;47,8;5,0;8;7;6,27;0;mixte;Slay Bay;Trio Wipeout;en service, mode d'événement;réussie en simulation
+1112;Survivant, 60 x 60;8,1;8;0;3;64,0;0,9;0;5;6,82;0;favorable aux tireurs de loin;Overpower Outpost;Trio Wipeout;en service, mode d'événement;réussie en simulation
+1113;Survivant, 60 x 60;8,9;12;0;3;54,6;2,4;1;7;6,45;0;favorable aux tireurs de loin;Nippy Narrows;Trio Wipeout;en service, mode d'événement;réussie en simulation
+1114;Survivant, 60 x 60;13,3;0;0;0;0,9;0,0;12;11;5,66;0;mixte;Spirit Frank;Boss Fight;ancienne (désactivée);réussie en simulation
+1115 1116;Survivant, 60 x 60;10,8;0;6;0;21,7;9,7;28;7;5,75;0;surtout de près;Wasabi In The Eyes;Boss Fight;ancienne (désactivée);réussie en simulation
+1117 1118;Survivant, 60 x 60;7,4;0;0;0;0,4;0,0;4;19;7,22;0;favorable aux tireurs de loin;Demogorgon / Vecna;Boss Fight;ancienne (désactivée);réussie en simulation
+1119;Survivant, 60 x 60;15,7;46;0;30;2,7;21,7;8;7;5,91;0;surtout de près;Kroket;Survivant solo;en service;réussie en simulation
+1120;Survivant, 60 x 60;20,2;0;0;21;2,3;14,3;2;7;5,85;0;surtout de près;Lotus;Survivant solo;en service;réussie en simulation
+1121;Survivant, 60 x 60;18,2;58;0;26;3,0;15,3;0;7;5,89;0;surtout de près;Gated Community;Survivant solo;en service;réussie en simulation
+1122 1141 1145;Survivant, 60 x 60;15,7;0;0;26;0,8;29,3;0;7;5,64;0;surtout de près;Makeshift Scaffolding;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+1123;équipes, 21 x 33;3,5;0;0;0;0,0;12,1;0;9;6,99;0;favorable aux tireurs de loin;Railroad Robbery;Razzia de gemmes;en service;réussie en simulation
+1124;Survivant, 60 x 60;1,4;0;0;36;2,0;5,3;0;9;8,48;0;favorable aux tireurs de loin;Trainhaven;Survivant solo;ancienne (désactivée);réussie en simulation
+1125;équipes, 21 x 33;4,0;0;0;0;0,9;5,5;0;9;6,48;0;favorable aux tireurs de loin;Zone Splitting;Zone réservée;en service;incertaine en simulation
+1126;équipes, 21 x 33;7,8;0;0;0;0,4;5,2;1;5;5,88;0;favorable aux tireurs de loin;Ticket To Die;Zone réservée;en service;incertaine en simulation
+1127;équipes, 21 x 33;8,4;0;0;0;6,9;11,0;0;9;5,6;0;mixte;Chivalry;Hors-jeu;en service;réussie en simulation
+1128;Survivant, 60 x 60;8,4;0;0;3;39,6;0,9;36;7;6,3;0;mixte;Polar Payoff;Trio Gem Grab;en service, mode d'événement;réussie en simulation
+1129;Survivant, 60 x 60;11,7;0;0;3;41,8;0,9;31;7;6,14;0;mixte;Mine All Mine;Trio Gem Grab;en service, mode d'événement;réussie en simulation
+1130;Survivant, 60 x 60;7,5;6;0;3;69,2;0,6;10;7;6,83;0;favorable aux tireurs de loin;Treasure Pressure;Trio Gem Grab;en service, mode d'événement;incertaine en simulation
+1131;Survivant, 60 x 60;5,0;0;18;0;70,8;0,4;13;9;7,55;0;favorable aux tireurs de loin;Art Team Hangout;Survivant solo;ancienne (désactivée);incertaine en simulation
+1132;Survivant, 60 x 60;5,0;0;18;0;67,8;0,4;0;7;7,55;0;favorable aux tireurs de loin;Art Team Hangout;Survivant solo;ancienne (désactivée);incertaine en simulation
+1133;Survivant, 60 x 60;16,5;46;0;29;2,6;21,4;17;7;5,77;0;surtout de près;Kroket;Upside Showdown;en service, mode d'événement;réussie en simulation
+1134;Survivant, 60 x 60;20,7;0;0;20;2,4;14,2;13;7;5,68;0;surtout de près;Lotus;Upside Showdown;en service, mode d'événement;réussie en simulation
+1135;Survivant, 60 x 60;18,8;58;0;25;3,2;14,8;11;7;5,7;0;surtout de près;Gated Community;Upside Showdown;en service, mode d'événement;réussie en simulation
+1136;Survivant, 60 x 60;8,3;14;0;3;52,1;0,5;49;7;6,55;0;favorable aux tireurs de loin;Cold Cash;Trio Gem Grab;en service, mode d'événement;réussie en simulation
+1137;Survivant, 60 x 60;8,8;0;0;3;48,3;3,8;33;5;6,45;0;mixte;Permafrost Bayou;Trio Wipeout;en service, mode d'événement;réussie en simulation
+1138 1142;Survivant, 60 x 60;15,6;46;0;30;2,7;22,2;7;7;5,91;0;surtout de près;Kroket;Survivant duo / Survivant trio;en service;réussie en simulation
+1139 1143;Survivant, 60 x 60;20,2;0;0;21;2,2;14,3;0;7;5,85;0;surtout de près;Lotus;Survivant duo / Survivant trio;en service;réussie en simulation
+1140 1144;Survivant, 60 x 60;18,3;58;0;26;3,0;15,3;0;7;5,88;0;surtout de près;Gated Community;Survivant duo / Survivant trio;en service;réussie en simulation
+1146 1148;équipes, 21 x 33;6,9;0;0;0;5,2;6,9;0;7;6,0;0;favorable aux tireurs de loin;Lovers Lane;Love Bombing;en service, mode d'événement;réussie en simulation
+1147 1149;équipes, 21 x 33;16,2;0;0;0;2,9;8,7;1;5;4,62;0;surtout de près;Caged Hearts;Love Bombing;en service, mode d'événement;réussie en simulation
+1150;Survivant, 60 x 60;4,4;0;28;0;70,7;2,0;24;9;7,64;0;favorable aux tireurs de loin;Mega Love Potion Squeak;Duo Mega Boss;en service, mode d'événement;réussie en simulation
+1151;Survivant, 60 x 60;9,7;0;0;0;62,1;9,4;29;3;6,71;0;favorable aux tireurs de loin;Mega Bear Shade;Duo Mega Boss;en service, mode d'événement;réussie en simulation
+1152;Survivant, 60 x 60;4,2;0;0;0;69,0;4,4;17;5;7,66;0;favorable aux tireurs de loin;Mega Brawlentines Angelo;Duo Mega Boss;en service, mode d'événement;réussie en simulation
+1153;Survivant, 60 x 60;6,4;0;0;0;69,0;4,9;21;5;7,11;0;favorable aux tireurs de loin;Mega Heartbroken Rico;Duo Mega Boss;en service, mode d'événement;réussie en simulation
+1154;équipes, 21 x 33;16,2;0;0;0;10,4;5,2;1;7;4,99;0;mixte;Kiss Kaboom;Love Bombing;en service, mode d'événement;réussie en simulation
+1155;équipes, 21 x 33;8,9;0;0;0;2,5;5,5;0;7;5,73;0;favorable aux tireurs de loin;Fuseyard;Safe Blast;en service, mode d'événement;incertaine en simulation
+1157;équipes, 21 x 33;12,7;0;0;0;5,8;6,9;0;7;4,81;0;surtout de près;Gunpowder Gangway;Safe Blast;en service, mode d'événement;réussie en simulation
+1158;équipes, 21 x 33;35,5;0;0;0;0,0;19,0;1;5;3,09;0;surtout de près;Crush & Burn;Love Bombing;en service, mode d'événement;réussie en simulation
+1159;équipes, 21 x 33;8,4;0;2;0;4,0;6,3;2;5;5,81;0;favorable aux tireurs de loin;Safe Bet;Safe Blast;en service, mode d'événement;réussie en simulation
+1160;équipes, 21 x 33;13,0;0;0;0;3,5;8,9;0;5;5,21;0;mixte;Fast Blast Alley;Safe Blast;en service, mode d'événement;réussie en simulation
+1161;équipes, 21 x 33;7,9;0;0;0;9,2;8,1;0;7;5,72;0;favorable aux tireurs de loin;Violent Withdrawal;Safe Blast;en service, mode d'événement;réussie en simulation
+1162;Survivant, 60 x 60;16,9;40;0;0;56,9;6,2;8;3;5,74;0;mixte;Rastermind;Knockout 5v5;en service;réussie en simulation
+1163;équipes, 21 x 33;14,9;0;16;0;0,0;21,4;0;5;4,81;0;surtout de près;Walking On Hot Sand;Wipeout;en service;réussie en simulation
+1164;équipes, 21 x 33;11,7;10;17;0;0,0;14,4;0;5;4,91;0;surtout de près;Too Gimmicky 2;Wipeout;en service;réussie en simulation
+1165;équipes, 21 x 33;8,8;14;0;0;0,6;13,4;2;7;5,26;0;mixte;Tax Evasion;Zone réservée;en service;réussie en simulation
+1166;équipes, 21 x 33;14,9;0;8;0;0,0;6,3;0;7;4,94;0;mixte;The Seven Pillars Of Humanity;Zone réservée;en service;réussie en simulation
+1167;équipes, 21 x 33;8,9;0;0;0;0,0;18,2;0;7;5,37;0;mixte;Singed Earth;Brawl Ball;en service;réussie en simulation
+1168;équipes, 21 x 33;6,6;0;0;0;0,0;11,8;0;7;5,64;0;favorable aux tireurs de loin;Nutmeg;Brawl Ball;en service;réussie en simulation
+1169;équipes, 21 x 33;11,8;0;0;0;5,6;18,2;0;7;5,67;0;mixte;Aridity;Braquage;en service;réussie en simulation
+1170;équipes, 21 x 33;10,7;0;0;0;0,0;13,7;0;7;5,1;0;surtout de près;Quintillion;Braquage;en service;réussie en simulation
+1171;équipes, 21 x 33;7,2;16;0;0;2,6;18,8;0;5;5,66;0;mixte;Snake Pit;Razzia de gemmes;en service;réussie en simulation
+1172;équipes, 21 x 33;11,3;20;18;0;0,0;14,4;6;7;4,81;0;surtout de près;Fortress Fall;Razzia de gemmes;en service;réussie en simulation
+1173;équipes, 21 x 33;8,7;0;0;0;4,6;11,0;0;7;5,72;0;favorable aux tireurs de loin;Konnakol;Hors-jeu;en service;réussie en simulation
+1174;équipes, 21 x 33;17,6;0;0;0;18,2;7,8;0;5;5,6;0;favorable aux tireurs de loin;Paralysis Pen;Duels;en service;réussie en simulation
+1175;équipes, 21 x 33;9,2;0;0;0;0,0;16,2;0;7;5,43;0;mixte;Wall Hugging;Prime;en service;réussie en simulation
+1176;équipes, 21 x 33;9,5;0;0;0;5,2;16,2;0;9;5,99;0;favorable aux tireurs de loin;Choral Chambers;Prime;en service;réussie en simulation
+1177;équipes, 21 x 33;6,1;0;2;0;1,0;2,7;6;7;5,6;0;favorable aux tireurs de loin;H Is For Holiday;Brawl Hockey;en service;incertaine en simulation
+1178;équipes, 21 x 33;6,2;0;0;0;1,2;6,3;3;7;5,6;0;favorable aux tireurs de loin;Hyperspace;Brawl Hockey;en service;réussie en simulation
+1179;équipes, 21 x 33;8,2;0;12;0;0,0;13,3;1;7;5,32;0;mixte;Pinned Down;Hors-jeu;en service;réussie en simulation
+1180 1181 1182;Survivant, 60 x 60;6,7;0;0;28;3,0;6,2;0;9;7,16;0;favorable aux tireurs de loin;North Park Station;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+1183;Survivant, 60 x 60;7,8;0;52;0;0,0;0,3;0;17;7,01;0;favorable aux tireurs de loin;Boss Dragon Maisie;Boss Fight;ancienne (désactivée);réussie en simulation
+1184;Survivant, 60 x 60;40,0;0;0;0;0,0;4,3;5;13;5,78;0;mixte;Boss Bruce Nita;Boss Fight;ancienne (désactivée);réussie en simulation
+1185;Survivant, 60 x 60;10,2;24;6;0;3,1;0,0;3;17;6,65;0;favorable aux tireurs de loin;Boss Dragrom;Boss Fight;ancienne (désactivée);réussie en simulation
+1186;Survivant, 60 x 60;6,9;12;24;0;0,0;0,0;3;19;7,35;0;favorable aux tireurs de loin;Boss Dragon Griff;Boss Fight;ancienne (désactivée);réussie en simulation
+1187;Survivant, 60 x 60;9,8;0;0;0;0,0;0,0;2;23;6,81;0;favorable aux tireurs de loin;Boss Crow;Boss Fight;ancienne (désactivée);réussie en simulation
+1188;Survivant, 60 x 60;8,3;0;59;0;51,7;3,0;38;7;6,52;0;favorable aux tireurs de loin;Moonveil Mansion;Shadow Smash;en service, mode d'événement;réussie en simulation
+1189;Survivant, 60 x 60;9,4;48;42;0;39,9;9,5;38;7;6,29;0;mixte;Silver Shadow Circus;Shadow Smash;en service, mode d'événement;réussie en simulation
+1190;Survivant, 60 x 60;9,6;20;118;0;58,0;4,2;31;7;6,43;0;mixte;Illusion Alley;Shadow Smash;en service, mode d'événement;réussie en simulation
+1191;Survivant, 60 x 60;9,5;0;100;0;52,0;8,4;34;7;6,33;0;mixte;Doppelzone;Shadow Smash;en service, mode d'événement;réussie en simulation
+1192;équipes, 21 x 33;7,2;2;0;0;0,0;6,1;1;9;5,75;0;favorable aux tireurs de loin;Train Erasure;Treasure Hunt;en service, mode d'événement;réussie en simulation
+1193;équipes, 21 x 33;3,2;2;0;0;0,0;7,8;0;9;6,64;0;favorable aux tireurs de loin;Less Is More;Treasure Hunt;en service, mode d'événement;réussie en simulation
+1198;équipes, 21 x 33;6,3;0;0;0;0,0;6,1;0;7;5,7;0;favorable aux tireurs de loin;Side Quests;Treasure Hunt;en service, mode d'événement;incertaine en simulation
+1199;équipes, 21 x 33;4,9;4;0;0;2,0;6,6;1;7;6,11;0;favorable aux tireurs de loin;Huddle Puddle;Treasure Hunt;en service, mode d'événement;réussie en simulation
+1200;équipes, 21 x 33;16,6;10;11;0;0,0;17,7;1;7;5,41;0;mixte;Hello Always Ends With A Goodbye;Wipeout;en service;réussie en simulation
+1201;équipes, 21 x 33;9,8;4;0;0;1,6;17,9;2;5;5,3;0;surtout de près;Palette Hangout;Wipeout;en service;réussie en simulation
+1202;équipes, 21 x 33;11,0;0;0;0;2,9;15,0;0;7;5,85;0;favorable aux tireurs de loin;Golden Bay;Zone réservée;en service;réussie en simulation
+1203;équipes, 21 x 33;8,5;0;0;0;1,2;13,0;1;5;5,79;0;favorable aux tireurs de loin;Hyacinth House;Zone réservée;en service;réussie en simulation
+1204;équipes, 21 x 33;5,9;0;0;0;0,0;14,7;1;5;5,9;0;favorable aux tireurs de loin;Goalies;Brawl Ball;en service;réussie en simulation
+1205;équipes, 21 x 33;9,2;0;0;0;0,0;7,5;0;7;5,11;0;mixte;No Good Deed;Brawl Ball;en service;réussie en simulation
+1206;équipes, 21 x 33;6,9;0;0;0;1,3;20,5;0;3;5,63;0;mixte;Tuning Fork;Braquage;en service;réussie en simulation
+1207;équipes, 21 x 33;6,9;0;2;0;0,0;20,5;0;7;5,61;0;mixte;Perpetual Motion;Braquage;en service;réussie en simulation
+1208;équipes, 21 x 33;5,5;0;0;0;1,7;17,9;0;7;6,04;0;favorable aux tireurs de loin;Picturesque;Razzia de gemmes;en service;réussie en simulation
+1209;équipes, 21 x 33;11,7;4;0;0;5,9;23,7;1;5;5,94;0;mixte;Satomi Springs;Razzia de gemmes;en service;réussie en simulation
+1210;équipes, 21 x 33;14,7;0;0;0;0,0;17,6;0;5;4,88;0;surtout de près;Opening Move;Hors-jeu;en service;réussie en simulation
+1211;équipes, 21 x 33;14,7;0;0;0;2,3;16,2;0;5;5,32;0;mixte;Crab Claws;Hors-jeu;en service;réussie en simulation
+1212;équipes, 21 x 33;11,3;0;0;0;4,3;7,4;0;5;5,61;0;favorable aux tireurs de loin;Jumpscare Lair;Duels;en service;réussie en simulation
+1213 1214 1215 1227;Survivant, 60 x 60;20,3;0;0;24;2,3;22,3;0;5;5,26;0;surtout de près;Molten To The Core;Survivant solo / Survivant duo / Survivant trio / Loaded Showdown;en service / en service, mode d'événement;réussie en simulation
+1216 1217 1218 1228;Survivant, 60 x 60;18,8;0;0;25;1,2;10,8;0;7;5,59;0;surtout de près;Starfruit Supernova;Survivant solo / Survivant duo / Survivant trio / Loaded Showdown;en service / en service, mode d'événement;réussie en simulation
+1219;équipes, 21 x 33;11,3;0;0;0;0,0;18,6;0;5;5,41;0;mixte;Watermelons;Prime;en service;réussie en simulation
+1220;équipes, 21 x 33;13,9;0;6;0;0,0;22,8;0;5;5,64;0;mixte;Hit And Run;Prime;en service;réussie en simulation
+1221;équipes, 21 x 33;9,7;0;0;0;0,6;6,5;1;7;5,67;0;favorable aux tireurs de loin;Tip Toe;Brawl Hockey;en service;incertaine en simulation
+1222;équipes, 21 x 33;6,1;0;0;0;0,9;7,4;1;5;5,74;0;favorable aux tireurs de loin;Cabin Fever;Brawl Hockey;en service;réussie en simulation
+1223;Survivant, 60 x 60;11,8;8;108;0;36,5;5,8;19;7;5,72;0;mixte;Web Of Shadows;Shadow Smash;en service, mode d'événement;réussie en simulation
+1224;Survivant, 60 x 60;11,7;16;57;0;45,7;7,1;26;7;5,99;0;mixte;The Big Top;Shadow Smash;en service, mode d'événement;réussie en simulation
+1225;Survivant, 60 x 60;11,7;0;109;0;43,5;12,3;45;7;5,61;0;surtout de près;Imposter Pathway;Shadow Smash;en service, mode d'événement;réussie en simulation
+1226;Survivant, 60 x 60;11,0;12;63;0;40,9;7,4;46;5;5,91;0;mixte;Copycat Carnival;Shadow Smash;en service, mode d'événement;réussie en simulation
+1229;Survivant, 60 x 60;8,1;0;0;32;17,6;11,2;0;7;6,41;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1230;équipes, 21 x 33;6,6;6;0;0;0,0;16,5;0;9;5,78;0;mixte;Keepers Corner;Super Ball;en service, mode d'événement;réussie en simulation
+1231;équipes, 21 x 33;5,5;0;14;0;0,0;15,0;0;7;6,09;0;favorable aux tireurs de loin;Backnet Bonanza;Super Ball;en service, mode d'événement;réussie en simulation
+1232;équipes, 21 x 33;6,9;8;0;0;0,0;8,9;0;7;5,61;0;favorable aux tireurs de loin;Goalmouth Scramble;Super Ball;en service, mode d'événement;incertaine en simulation
+1233;équipes, 21 x 33;4,6;8;0;0;0,0;12,1;0;11;6,36;0;favorable aux tireurs de loin;Fox In The Box;Super Ball;en service, mode d'événement;réussie en simulation
+1234;Survivant, 60 x 60;6,1;0;60;0;53,8;2,7;31;11;7,29;0;favorable aux tireurs de loin;Void Master Finx;5 Player Void Boss;ancienne (désactivée);réussie en simulation
+1235;Survivant, 60 x 60;7,4;0;0;0;0,0;3,3;0;19;7,21;0;favorable aux tireurs de loin;Void Colette;5 Player Void Boss;ancienne (désactivée);réussie en simulation
+1236;équipes, 21 x 33;5,2;0;0;0;0,0;8,4;0;9;5,94;0;favorable aux tireurs de loin;Penalty Park;Super Ball;en service, mode d'événement;réussie en simulation
+1237;équipes, 21 x 33;5,5;4;0;0;0,0;6,3;0;9;5,97;0;favorable aux tireurs de loin;Kickoff Coliseum;Super Ball;en service, mode d'événement;réussie en simulation
+1238;équipes, 21 x 33;4,2;3;0;0;0,0;10,2;0;9;6,33;0;favorable aux tireurs de loin;Midfield Madness;Super Ball;en service, mode d'événement;réussie en simulation
+1240;équipes, 21 x 33;0,0;0;0;0;0,9;0,3;2;21;7,6;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+1241;Survivant, 60 x 60;10,3;82;49;0;36,9;5,9;20;7;6,12;0;mixte;Crimson Divide;Brawl Arena;en service, mode d'événement;réussie en simulation
+1242;Survivant, 60 x 60;8,2;56;20;0;45,0;7,4;29;7;6,6;0;mixte;Silver Highlands;Brawl Arena;en service, mode d'événement;réussie en simulation
+1243;équipes, 21 x 33;1,4;0;0;0;0,0;11,0;0;9;7,43;0;favorable aux tireurs de loin;Impossible Arena;Super Ball;en service, mode d'événement;réussie en simulation
+1244;équipes, 21 x 33;7,5;0;0;0;4,0;12,4;0;9;5,56;0;mixte;Attrition;Wipeout;en service;réussie en simulation
+1245;équipes, 21 x 33;16,9;0;0;0;0,0;15,9;0;5;5,32;0;mixte;Eating Good;Braquage;en service;réussie en simulation
+1246;équipes, 21 x 33;13,0;0;0;0;0,0;13,9;0;7;5,26;0;mixte;Ancestral Roots;Razzia de gemmes;en service;réussie en simulation
+1247;équipes, 21 x 33;8,4;20;0;0;0,0;25,0;0;5;5,35;0;surtout de près;Please Remain Standing;Hors-jeu;en service;réussie en simulation
+1248;équipes, 21 x 33;6,9;0;0;0;1,0;0,4;1;7;5,72;0;favorable aux tireurs de loin;Slippery Showdown;Brawl Hockey;en service;incertaine en simulation
+1249;équipes, 21 x 33;6,8;0;0;0;0,4;6,1;2;5;5,58;0;favorable aux tireurs de loin;Arabesque;Brawl Hockey;en service;réussie en simulation
+1253;Survivant, 60 x 60;1,7;0;0;0;62,1;2,4;5;11;8,31;150;favorable aux tireurs de loin;Woktopia;Food Fight;en service, mode d'événement;réussie en simulation
+1254;Survivant, 60 x 60;2,7;0;2;0;71,6;3,2;12;9;8,05;0;favorable aux tireurs de loin;Boss Tech Tara;Boss Fight;ancienne (désactivée);réussie en simulation
+1255;Survivant, 60 x 60;5,9;0;0;0;38,9;1,6;12;11;7,29;186;favorable aux tireurs de loin;You Gotta Push It;Mecha Guard;en service, mode d'événement;réussie en simulation
+1256;Survivant, 60 x 60;2,9;0;0;0;66,6;1,2;9;7;8,13;0;favorable aux tireurs de loin;Cyberboss Brock;Boss Fight;ancienne (désactivée);incertaine en simulation
+1257;Survivant, 60 x 60;2,9;20;0;0;62,8;2,1;9;7;8,02;156;favorable aux tireurs de loin;Cloud Kitchen;Food Fight;en service, mode d'événement;réussie en simulation
+1258;Survivant, 60 x 60;2,6;0;0;0;63,7;1,7;7;7;7,95;0;favorable aux tireurs de loin;Undercooked;Combat Cooking;en service, mode d'événement;réussie en simulation
+1259;Survivant, 60 x 60;2,4;7;0;0;72,7;1,7;6;7;8,25;122;favorable aux tireurs de loin;Mill & Chill;Food Fight;en service, mode d'événement;incertaine en simulation
+1260;Survivant, 60 x 60;2,1;0;0;0;75,0;0,9;8;7;8,29;128;favorable aux tireurs de loin;Turbine Terrace;Food Fight;en service, mode d'événement;incertaine en simulation
+1261;Survivant, 60 x 60;6,6;0;0;0;19,3;3,2;6;11;7,07;214;favorable aux tireurs de loin;Feel The Shock;Mecha Guard;en service, mode d'événement;réussie en simulation
+1262;Survivant, 60 x 60;2,5;0;0;0;58,9;1,3;6;9;8,08;0;favorable aux tireurs de loin;Quantum Kitchen;Combat Cooking;en service, mode d'événement;réussie en simulation
+1263;Survivant, 60 x 60;1,9;0;5;0;69,0;1,1;2;7;8,27;0;favorable aux tireurs de loin;Nano Nori;Boss Fight;ancienne (désactivée);incertaine en simulation
+1264;Survivant, 60 x 60;3,2;0;0;0;61,1;0,5;7;9;7,86;0;favorable aux tireurs de loin;Wok & Roll;Combat Cooking;en service, mode d'événement;incertaine en simulation
+1265;équipes, 21 x 33;7,1;1;14;0;0,3;5,8;1;7;5,49;0;favorable aux tireurs de loin;Nullscapes;Brawl Hockey;en service;réussie en simulation
+1266;équipes, 21 x 33;7,1;0;1;0;0,3;1,2;1;7;5,33;0;favorable aux tireurs de loin;Raging Ocean;Brawl Hockey;en service;incertaine en simulation
+1267;équipes, 21 x 33;6,9;0;0;0;0,0;15,0;0;7;5,8;0;favorable aux tireurs de loin;Solitary Deep Sea Fish;Wipeout;en service;réussie en simulation
+1268;équipes, 21 x 33;11,3;18;0;0;0,3;18,9;0;7;5,54;0;mixte;Reach For The Stars;Zone réservée;en service;réussie en simulation
+1269;équipes, 21 x 33;7,5;0;0;0;2,0;12,8;0;7;5,68;0;favorable aux tireurs de loin;Under Pressure;Zone réservée;en service;réussie en simulation
+1270;équipes, 21 x 33;9,8;0;0;0;0,0;5,9;0;7;4,97;0;mixte;Bustling Business;Brawl Ball;en service;réussie en simulation
+1271;équipes, 21 x 33;6,6;0;0;0;0,0;10,0;0;7;5,44;0;mixte;Deadlock;Brawl Ball;en service;réussie en simulation
+1272;équipes, 21 x 33;5,2;0;0;0;8,7;10,4;0;5;6,34;0;favorable aux tireurs de loin;Hot Tubs;Braquage;en service;réussie en simulation
+1273;équipes, 21 x 33;9,7;8;0;0;0,0;16,9;0;7;5,58;0;mixte;Jedna;Braquage;en service;vérifiée sur une vraie vidéo
+1274;équipes, 21 x 33;7,2;18;0;0;0,0;15,9;0;5;6,13;0;favorable aux tireurs de loin;Bottom Two;Razzia de gemmes;en service;réussie en simulation
+1275;équipes, 21 x 33;11,3;0;0;0;0,0;16,2;0;7;5,15;0;surtout de près;Let Me Dance;Razzia de gemmes;en service;réussie en simulation
+1276;équipes, 21 x 33;9,8;0;0;0;5,2;20,8;0;5;5,9;0;mixte;Jungle Top;Hors-jeu;en service;réussie en simulation
+1277;équipes, 21 x 33;11,4;0;1;0;0,0;13,3;0;5;4,91;0;surtout de près;Leaping Dogs;Hors-jeu;en service;réussie en simulation
+1278 1279;Survivant, 60 x 60;14,6;0;0;0;9,0;12,1;3;9;6,4;0;mixte;Crossing The Coast;Survivant solo / Survivant duo;en service;réussie en simulation
+1280;Survivant, 60 x 60;14,6;0;0;0;9,0;12,1;3;9;6,42;0;mixte;Crossing The Coast;Survivant trio;en service;réussie en simulation
+1281 1282 1283;Survivant, 60 x 60;14,2;12;0;0;2,8;14,3;2;7;5,97;0;surtout de près;Doom Shroom;Survivant solo / Survivant duo / Survivant trio;en service;réussie en simulation
+1284 1285;Survivant, 60 x 60;10,7;0;0;0;6,0;13,6;0;7;6,32;0;mixte;Rice Field;Survivant solo / Survivant duo;en service;réussie en simulation
+1286;Survivant, 60 x 60;10,7;0;0;0;6,0;13,6;0;7;6,32;0;mixte;Rice Field;Survivant trio;en service;réussie en simulation
+1287;équipes, 21 x 33;11,7;0;0;0;3,5;15,9;0;5;5,35;0;mixte;Supercut;Prime;en service;réussie en simulation
+1288;équipes, 21 x 33;10,2;0;0;0;2,6;12,4;0;7;6,05;0;favorable aux tireurs de loin;Tasty Berry;Prime;en service;réussie en simulation
+1289;Survivant, 60 x 60;2,0;0;0;0;57,0;9,7;4;7;8,26;0;favorable aux tireurs de loin;Stir Station;Combat Cooking;en service, mode d'événement;réussie en simulation
+1290;Survivant, 60 x 60;3,4;0;0;0;46,0;3,1;7;11;7,92;184;favorable aux tireurs de loin;Damage Destructor;Mecha Guard;en service, mode d'événement;incertaine en simulation
+1291;Survivant, 60 x 60;1,9;0;0;0;75,0;0,9;8;7;8,38;0;favorable aux tireurs de loin;Turbine Terrace;Food Fight;ancienne (désactivée);incertaine en simulation
+1292;Survivant, 60 x 60;2,1;0;0;0;62,1;2,3;4;9;8,18;0;favorable aux tireurs de loin;Woktopia;Food Fight;ancienne (désactivée);incertaine en simulation
+1293;Survivant, 60 x 60;6,0;0;0;0;76,5;0,8;2;5;7,35;0;favorable aux tireurs de loin;Seekret Passage;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1294;Survivant, 60 x 60;6,2;0;0;0;75,8;3,1;2;5;7,26;0;favorable aux tireurs de loin;Peekproof;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1295;équipes, 21 x 33;3,6;4;7;0;0,3;11,0;1;9;6,33;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1296;équipes, 21 x 33;2,2;0;15;0;0,3;8,7;1;9;6,73;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1297;équipes, 21 x 33;2,2;0;1;0;0,3;3,5;1;11;7,07;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+1298;Survivant, 60 x 60;5,1;0;22;0;85,8;0,7;3;7;7,94;0;favorable aux tireurs de loin;Mega Boss Duo;Boss Fight;en service, mode d'événement;incertaine en simulation
+1299;Survivant, 60 x 60;5,8;0;32;0;84,1;0,2;5;7;7,85;0;favorable aux tireurs de loin;Mega Boss Duo (5 Player);5 Player Void Boss;en service, mode d'événement;incertaine en simulation
+1300;Survivant, 60 x 60;6,9;0;22;0;79,1;0,5;6;9;7,6;0;favorable aux tireurs de loin;Mega Boss Duo (20 Player);Mega Boss Duo (20 Player);en service, mode d'événement;réussie en simulation
+1301 1303;Survivant, 60 x 60;45,9;0;0;0;0,2;9,8;0;7;3,73;0;surtout de près;Cavern Churn;Survivant solo / Survivant trio;en service;réussie en simulation
+1302;Survivant, 60 x 60;45,9;0;0;0;0,2;9,8;0;7;3,73;0;surtout de près;Cavern Churn;Survivant duo;en service;réussie en simulation
+1304;Survivant, 60 x 60;12,1;0;0;0;8,8;16,2;3;7;6,07;0;surtout de près;Acid Lakes;Survivant solo;en service;réussie en simulation
+1305;Survivant, 60 x 60;12,1;0;0;0;8,8;16,2;3;7;6,07;0;surtout de près;Acid Lakes;Survivant duo;en service;réussie en simulation
+1306;Survivant, 60 x 60;12,2;0;1;0;8,8;16,2;4;7;6,06;0;surtout de près;Acid Lakes;Survivant trio;en service;réussie en simulation
+1307 1308 1309;Survivant, 60 x 60;15,5;0;0;0;0,0;29,3;0;7;5,39;0;surtout de près;Rockwall Brawl;Survivant solo / Survivant duo / Survivant trio;en service;vérifiée sur une vraie vidéo
+1310;équipes, 21 x 33;10,4;0;0;0;0,0;12,1;0;5;4,97;0;surtout de près;Beach Ball;Brawl Ball;en service;réussie en simulation
+1311;équipes, 21 x 33;12,0;0;0;0;0,0;16,2;0;5;4,65;0;surtout de près;Sneaky Fields;Brawl Ball;en service;réussie en simulation
+1312;équipes, 21 x 33;12,7;4;0;0;0,0;3,0;3;5;4,51;0;surtout de près;Triple Dribble;Brawl Ball;en service;réussie en simulation
+1313;Survivant, 60 x 60;7,9;4;1;0;66,1;5,5;3;5;6,97;0;favorable aux tireurs de loin;Insane Streamer;Brawl Ball 5v5;en service;réussie en simulation
+1314;Survivant, 60 x 60;7,2;16;1;0;64,9;2,4;5;5;6,88;0;favorable aux tireurs de loin;Siberian Stand Off;Brawl Ball 5v5;en service;réussie en simulation
+1315;Survivant, 60 x 60;6,7;4;1;0;71,3;3,4;6;7;7,18;0;favorable aux tireurs de loin;Stockpile Stadium;Brawl Ball 5v5;en service;réussie en simulation
+1316;équipes, 21 x 33;11,4;0;0;0;7,5;17,9;0;5;4,92;0;surtout de près;Goldarm Gulch;Hors-jeu;en service;réussie en simulation
+1317;équipes, 21 x 33;17,5;10;0;0;0,0;6,1;0;5;4,41;0;surtout de près;Belles Rock;Hors-jeu;en service;réussie en simulation
+1318;équipes, 21 x 33;9,7;18;2;0;2,3;11,3;0;7;5,37;0;mixte;Out In The Open;Hors-jeu;en service;réussie en simulation
+1321;équipes, 21 x 33;8,8;0;0;0;0,0;24,0;0;9;5,41;0;surtout de près;Undermine;Razzia de gemmes;en service;réussie en simulation
+1322;Survivant, 60 x 60;1,9;0;0;0;75,8;2,2;9;7;8,21;0;favorable aux tireurs de loin;Hide Tide;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1323;Survivant, 60 x 60;4,1;69;0;0;66,1;3,4;7;7;7,82;0;favorable aux tireurs de loin;Triple Threat;Brawl Arena;en service, mode d'événement;réussie en simulation
+1324;Survivant, 60 x 60;3,6;44;0;0;57,1;5,8;8;7;7,89;158;favorable aux tireurs de loin;Brawlers Rift;Brawl Arena;en service, mode d'événement;réussie en simulation
+1325;Survivant, 60 x 60;2,7;0;0;0;79,5;2,8;2;5;8,12;0;favorable aux tireurs de loin;Barrel Bluff;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1326;équipes, 21 x 33;4,9;4;0;0;0,0;5,8;0;9;6,26;0;favorable aux tireurs de loin;Diagonal Dribble;Super Ball;en service, mode d'événement;réussie en simulation
+1327;équipes, 21 x 33;5,1;0;0;0;0,0;8,7;0;9;6,38;0;favorable aux tireurs de loin;Corner Kickoff;Super Ball;en service, mode d'événement;réussie en simulation
+1328 1349;Survivant, 60 x 60;6,2;0;0;0;76,7;1,8;1;7;7,37;0;favorable aux tireurs de loin;Hideout Havoc;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1329;équipes, 21 x 33;1,9;0;0;0;0,0;18,3;0;9;7,01;0;favorable aux tireurs de loin;Tread Carefully;Zone réservée;en service;réussie en simulation
+1330;équipes, 21 x 33;6,1;0;0;0;0,0;6,3;0;7;5,66;0;favorable aux tireurs de loin;In Demand;Brawl Ball;en service;réussie en simulation
+1331;équipes, 21 x 33;6,6;3;0;0;0,0;13,1;0;7;6,01;0;favorable aux tireurs de loin;Pump It Up;Brawl Ball;en service;réussie en simulation
+1332;équipes, 21 x 33;4,0;4;0;0;0,0;23,8;0;9;6,8;0;favorable aux tireurs de loin;Dungeon Train;Razzia de gemmes;en service;réussie en simulation
+1333;équipes, 21 x 33;9,2;8;0;0;2,3;16,9;0;7;5,8;0;mixte;Stroke Of Luck;Hors-jeu;en service;réussie en simulation
+1334;équipes, 21 x 33;19,3;0;0;0;11,3;7,5;4;5;5,92;0;favorable aux tireurs de loin;Stone Skipping;Duels;en service;réussie en simulation
+1335;équipes, 21 x 33;4,3;2;0;0;0,0;3,5;0;7;6,49;0;favorable aux tireurs de loin;False Sense Of Security;Duels;en service;incertaine en simulation
+1336;équipes, 21 x 33;8,1;0;0;0;0,0;15,3;1;7;5,58;0;mixte;Alchemy;Prime;en service;réussie en simulation
+1337;Survivant, 60 x 60;3,6;0;0;0;76,5;0,0;9;5;7,94;108;favorable aux tireurs de loin;Nothing Suspicious;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1338;équipes, 21 x 33;4,8;4;13;0;0,3;4,8;1;11;6,15;0;favorable aux tireurs de loin;Net Presence;Brawl Hockey;en service;incertaine en simulation
+1339;Survivant, 60 x 60;5,9;0;0;0;76,5;1,0;2;5;7,35;0;favorable aux tireurs de loin;Seekret Passage;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1340;Survivant, 60 x 60;3,4;0;0;0;75,8;2,1;9;5;7,99;0;favorable aux tireurs de loin;Peekproof;Hide & Seek;en service, mode d'événement;réussie en simulation
+1341;Survivant, 60 x 60;1,8;0;0;0;78,9;2,3;2;5;8,25;0;favorable aux tireurs de loin;Hide Tide;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1342 1354;Survivant, 60 x 60;6,2;0;0;0;76,4;2,3;2;5;7,3;0;favorable aux tireurs de loin;Barrel Bluff;Hide & Seek;en service, mode d'événement;réussie en simulation
+1343;Survivant, 60 x 60;3,3;0;0;0;76,7;1,8;11;7;8,07;112;favorable aux tireurs de loin;Hideout Havoc;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1344;Survivant, 60 x 60;6,1;0;0;0;76,5;0,0;1;5;7,3;0;favorable aux tireurs de loin;Nothing Suspicious;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1345;Survivant, 60 x 60;3,2;0;0;0;76,5;0,8;13;7;7,95;0;favorable aux tireurs de loin;Seekret Passage;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1346;Survivant, 60 x 60;3,4;0;0;0;78,9;2,1;3;5;8,01;0;favorable aux tireurs de loin;Peekproof;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1347;Survivant, 60 x 60;4,7;0;0;0;75,8;2,2;0;7;7,5;0;favorable aux tireurs de loin;Hide Tide;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1348;Survivant, 60 x 60;3,2;0;0;0;76,4;2,3;8;5;8,05;112;favorable aux tireurs de loin;Barrel Bluff;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1350;Survivant, 60 x 60;5,3;0;0;0;76,5;0,8;4;5;7,36;0;favorable aux tireurs de loin;Nothing Suspicious;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1351;Survivant, 60 x 60;2,0;0;0;0;79,3;1,9;3;5;8,18;0;favorable aux tireurs de loin;Seekret Passage;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1352;Survivant, 60 x 60;6,4;0;0;0;75,8;2,1;2;5;7,24;0;favorable aux tireurs de loin;Peekproof;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1353;Survivant, 60 x 60;2,0;0;0;0;75,8;2,2;8;5;8,21;112;favorable aux tireurs de loin;Hide Tide;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1355;Survivant, 60 x 60;5,4;0;0;0;76,7;3,0;12;7;7,38;0;favorable aux tireurs de loin;Hideout Havoc;Hide & Seek;en service, mode d'événement;réussie en simulation
+1356;Survivant, 60 x 60;2,7;0;0;0;76,5;0,0;14;5;7,96;0;favorable aux tireurs de loin;Nothing Suspicious;Hide & Seek;en service, mode d'événement;incertaine en simulation
+1357;équipes, 21 x 33;4,0;0;7;0;0,3;3,2;1;9;6,49;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+1358;équipes, 21 x 33;2,9;4;8;0;0,3;4,9;1;11;6,51;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+1359;Survivant, 60 x 60;6,8;17;0;0;62,4;6,8;3;9;6,97;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1360;Survivant, 60 x 60;8,0;29;0;0;55,6;7,7;3;9;6,47;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1361;Survivant, 60 x 60;6,6;20;0;0;58,0;7,6;1;9;6,84;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1362;Survivant, 60 x 60;7,6;24;0;0;57,7;6,9;3;9;6,71;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;incertaine en simulation
+1363;géante, 100 x 100;9,3;0;40;0;29,3;12,4;5;15;6,7;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1364;Survivant, 60 x 60;8,3;34;0;0;56,1;6,6;2;9;6,43;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1365 1368;géante, 100 x 100;8,1;0;29;0;21,0;10,0;12;9;7,0;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1366;Survivant, 60 x 60;7,2;0;4;0;4,4;8,6;4;9;7,73;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1367;Survivant, 60 x 60;11,2;0;0;0;0,0;49,1;0;5;7,01;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1369 1370;géante, 100 x 100;6,0;0;26;0;29,7;19,4;4;7;7,41;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1371 1372 1373 1374 1375 1376 1377;équipes, 21 x 33;8,4;0;0;0;0,1;18,8;0;5;5,2;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1378;équipes, 21 x 33;12,3;14;0;0;0,0;9,2;0;5;4,96;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1379;équipes, 21 x 33;9,1;8;0;0;0,0;13,4;2;5;5,04;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1380;équipes, 21 x 33;1,7;9;0;0;0,0;19,0;2;5;6,91;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1381;équipes, 21 x 33;7,6;20;0;0;1,3;15,0;2;5;6,34;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1382;équipes, 21 x 33;7,4;4;0;0;0,0;14,6;1;5;5,75;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1383;équipes, 21 x 33;6,9;0;0;0;6,8;15,3;2;5;6,14;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1384;équipes, 21 x 33;5,9;4;0;0;4,3;14,1;0;7;6,08;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1385;équipes, 21 x 33;7,8;12;2;0;7,8;13,0;0;5;6,0;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1386;équipes, 21 x 33;8,7;8;0;0;3,2;17,0;0;7;5,42;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1387;équipes, 21 x 33;11,3;12;1;0;2,3;14,4;0;5;5,52;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1388;équipes, 21 x 33;8,1;38;0;0;2,3;15,0;0;7;5,43;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1389;équipes, 21 x 33;6,9;16;0;0;2,9;16,5;0;7;5,97;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1390;équipes, 21 x 33;8,9;16;4;0;11,5;19,9;0;7;6,12;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;vérifiée sur une vraie vidéo
+1391;équipes, 21 x 33;14,1;34;0;0;0,0;3,5;0;5;4,8;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1392;équipes, 21 x 33;6,6;27;0;0;4,6;12,4;2;5;5,86;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1393;équipes, 21 x 33;6,6;44;0;0;1,7;16,2;0;7;5,83;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation
+1394;équipes, 21 x 33;9,4;6;0;0;0,7;7,1;1;5;5,3;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1395;équipes, 21 x 33;7,1;10;0;0;1,7;13,0;0;5;5,63;0;mixte;inconnu;inconnu;inconnu;réussie en simulation
+1396;équipes, 21 x 33;8,7;0;0;0;0,0;24,0;2;9;5,42;0;surtout de près;inconnu;inconnu;inconnu;réussie en simulation
+1398;Survivant, 60 x 60;6,8;0;21;0;14,3;12,4;0;7;6,97;0;favorable aux tireurs de loin;inconnu;inconnu;inconnu;réussie en simulation

@@ -1,0 +1,12 @@
+/target
+__pycache__/
+node_modules/
+server/cle-api.txt
+# Vidéos et images de vraies parties : elles montrent des pseudos, elles ne vont jamais sur GitHub.
+*.mp4
+*.mov
+*.MP4
+*.MOV
+vision/sorties/
+vision/.venv/
+savoir/sources/

@@ -1,0 +1,5 @@
+numpy>=1.26
+opencv-python-headless>=4.9
+rapidocr-onnxruntime==1.2.3
+pytest>=8
+Pillow>=10

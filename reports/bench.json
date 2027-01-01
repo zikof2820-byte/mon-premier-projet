@@ -1,0 +1,547 @@
+{
+  "games": 1000,
+  "modes": [
+    {
+      "arena": {
+        "attacks": 115740,
+        "cubes": 0,
+        "damage": 96817600.0,
+        "deaths": 3050,
+        "gadgets": 6418,
+        "gems": 18141,
+        "goals": 0,
+        "healed": 5613986.0,
+        "hits": 78709,
+        "kills": 19509,
+        "safe_damage": 0.0,
+        "supers": 17953,
+        "taken": 35489500.0
+      },
+      "bot": {
+        "attacks": 72273,
+        "cubes": 0,
+        "damage": 35489524.0,
+        "deaths": 19509,
+        "gadgets": 8966,
+        "gems": 9093,
+        "goals": 0,
+        "healed": 4331540.0,
+        "hits": 30688,
+        "kills": 3050,
+        "safe_damage": 0.0,
+        "supers": 6248,
+        "taken": 96817584.0
+      },
+      "mode": "gemmes",
+      "opponent": "fonceur",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 1.0,
+        "low": 0.996173083782196,
+        "rate": 1.0,
+        "wins": 1000
+      }
+    },
+    {
+      "arena": {
+        "attacks": 98025,
+        "cubes": 0,
+        "damage": 75254176.0,
+        "deaths": 1419,
+        "gadgets": 6020,
+        "gems": 13595,
+        "goals": 0,
+        "healed": 4942832.0,
+        "hits": 63253,
+        "kills": 14107,
+        "safe_damage": 0.0,
+        "supers": 13614,
+        "taken": 27718600.0
+      },
+      "bot": {
+        "attacks": 88650,
+        "cubes": 0,
+        "damage": 27718586.0,
+        "deaths": 14107,
+        "gadgets": 8529,
+        "gems": 6240,
+        "goals": 0,
+        "healed": 3399481.0,
+        "hits": 26595,
+        "kills": 1419,
+        "safe_damage": 0.0,
+        "supers": 4524,
+        "taken": 75254160.0
+      },
+      "mode": "gemmes",
+      "opponent": "distance",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 1.0,
+        "low": 0.996173083782196,
+        "rate": 1.0,
+        "wins": 1000
+      }
+    },
+    {
+      "arena": {
+        "attacks": 64968,
+        "cubes": 0,
+        "damage": 74549952.0,
+        "deaths": 6140,
+        "gadgets": 6192,
+        "gems": 0,
+        "goals": 1832,
+        "healed": 3973053.75,
+        "hits": 51381,
+        "kills": 13936,
+        "safe_damage": 0.0,
+        "supers": 13474,
+        "taken": 43139948.0
+      },
+      "bot": {
+        "attacks": 62951,
+        "cubes": 0,
+        "damage": 43139988.0,
+        "deaths": 13936,
+        "gadgets": 6985,
+        "gems": 0,
+        "goals": 112,
+        "healed": 4347985.0,
+        "hits": 36572,
+        "kills": 6140,
+        "safe_damage": 0.0,
+        "supers": 7858,
+        "taken": 74549952.0
+      },
+      "mode": "ballon",
+      "opponent": "fonceur",
+      "score": {
+        "draws": 26,
+        "games": 1000,
+        "high": 0.9644730687141418,
+        "low": 0.9380597472190857,
+        "rate": 0.953000009059906,
+        "wins": 953
+      }
+    },
+    {
+      "arena": {
+        "attacks": 37733,
+        "cubes": 0,
+        "damage": 33078282.0,
+        "deaths": 1198,
+        "gadgets": 4608,
+        "gems": 0,
+        "goals": 1922,
+        "healed": 1851108.875,
+        "hits": 26388,
+        "kills": 5189,
+        "safe_damage": 0.0,
+        "supers": 5499,
+        "taken": 17196198.0
+      },
+      "bot": {
+        "attacks": 45954,
+        "cubes": 0,
+        "damage": 17196198.0,
+        "deaths": 5189,
+        "gadgets": 4933,
+        "gems": 0,
+        "goals": 48,
+        "healed": 1819350.625,
+        "hits": 17369,
+        "kills": 1198,
+        "safe_damage": 0.0,
+        "supers": 2511,
+        "taken": 33078286.0
+      },
+      "mode": "ballon",
+      "opponent": "distance",
+      "score": {
+        "draws": 4,
+        "games": 1000,
+        "high": 0.9931223392486572,
+        "low": 0.9791424870491028,
+        "rate": 0.9879999756813049,
+        "wins": 988
+      }
+    },
+    {
+      "arena": {
+        "attacks": 104634,
+        "cubes": 0,
+        "damage": 99295280.0,
+        "deaths": 10405,
+        "gadgets": 6950,
+        "gems": 0,
+        "goals": 0,
+        "healed": 8291515.0,
+        "hits": 89941,
+        "kills": 18547,
+        "safe_damage": 42983184.0,
+        "supers": 25954,
+        "taken": 65019672.0
+      },
+      "bot": {
+        "attacks": 94570,
+        "cubes": 0,
+        "damage": 65019596.0,
+        "deaths": 18547,
+        "gadgets": 7146,
+        "gems": 0,
+        "goals": 0,
+        "healed": 6724534.0,
+        "hits": 55240,
+        "kills": 10405,
+        "safe_damage": 766640.0,
+        "supers": 12801,
+        "taken": 99295096.0
+      },
+      "mode": "coffre",
+      "opponent": "fonceur",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 0.9989792108535767,
+        "low": 0.991216778755188,
+        "rate": 0.996999979019165,
+        "wins": 997
+      }
+    },
+    {
+      "arena": {
+        "attacks": 59395,
+        "cubes": 0,
+        "damage": 31107860.0,
+        "deaths": 2091,
+        "gadgets": 4558,
+        "gems": 0,
+        "goals": 0,
+        "healed": 3411844.75,
+        "hits": 50556,
+        "kills": 5106,
+        "safe_damage": 44932416.0,
+        "supers": 12971,
+        "taken": 19237296.0
+      },
+      "bot": {
+        "attacks": 45444,
+        "cubes": 0,
+        "damage": 19237292.0,
+        "deaths": 5106,
+        "gadgets": 4530,
+        "gems": 0,
+        "goals": 0,
+        "healed": 1829448.375,
+        "hits": 20982,
+        "kills": 2091,
+        "safe_damage": 5140160.0,
+        "supers": 3554,
+        "taken": 31107832.0
+      },
+      "mode": "coffre",
+      "opponent": "distance",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 0.9994513392448425,
+        "low": 0.9927370548248291,
+        "rate": 0.9980000257492065,
+        "wins": 998
+      }
+    },
+    {
+      "arena": {
+        "attacks": 27883,
+        "cubes": 0,
+        "damage": 31381336.0,
+        "deaths": 867,
+        "gadgets": 2985,
+        "gems": 0,
+        "goals": 0,
+        "healed": 1119570.0,
+        "hits": 21684,
+        "kills": 6040,
+        "safe_damage": 0.0,
+        "supers": 4756,
+        "taken": 11380963.0
+      },
+      "bot": {
+        "attacks": 23024,
+        "cubes": 0,
+        "damage": 11380963.0,
+        "deaths": 6040,
+        "gadgets": 5767,
+        "gems": 0,
+        "goals": 0,
+        "healed": 2460340.0,
+        "hits": 11400,
+        "kills": 867,
+        "safe_damage": 0.0,
+        "supers": 1308,
+        "taken": 31381332.0
+      },
+      "mode": "elimination",
+      "opponent": "fonceur",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 0.9989792108535767,
+        "low": 0.991216778755188,
+        "rate": 0.996999979019165,
+        "wins": 997
+      }
+    },
+    {
+      "arena": {
+        "attacks": 39976,
+        "cubes": 0,
+        "damage": 30509076.0,
+        "deaths": 585,
+        "gadgets": 4246,
+        "gems": 0,
+        "goals": 0,
+        "healed": 1265676.0,
+        "hits": 26231,
+        "kills": 5801,
+        "safe_damage": 0.0,
+        "supers": 4756,
+        "taken": 12420744.0
+      },
+      "bot": {
+        "attacks": 35635,
+        "cubes": 0,
+        "damage": 12415265.0,
+        "deaths": 5998,
+        "gadgets": 5683,
+        "gems": 0,
+        "goals": 0,
+        "healed": 2397600.0,
+        "hits": 13340,
+        "kills": 583,
+        "safe_damage": 0.0,
+        "supers": 1435,
+        "taken": 31126926.0
+      },
+      "mode": "elimination",
+      "opponent": "distance",
+      "score": {
+        "draws": 0,
+        "games": 1000,
+        "high": 0.9998233914375305,
+        "low": 0.9943572878837585,
+        "rate": 0.9990000128746033,
+        "wins": 999
+      }
+    }
+  ],
+  "reaction_ms": 200,
+  "rows": [
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 3050,
+        "draws": 0,
+        "ic95": [
+          0.996173083782196,
+          1.0
+        ],
+        "kills": 19509,
+        "precision": 0.6800501346588135,
+        "precision_adverse": 0.42461222410202026
+      },
+      "name": "gemmes contre fonceur",
+      "ok": true,
+      "target": 0.75,
+      "value": 1.0
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 1419,
+        "draws": 0,
+        "ic95": [
+          0.996173083782196,
+          1.0
+        ],
+        "kills": 14107,
+        "precision": 0.6452741622924805,
+        "precision_adverse": 0.30000001192092896
+      },
+      "name": "gemmes contre distance",
+      "ok": true,
+      "target": 0.75,
+      "value": 1.0
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 6140,
+        "draws": 26,
+        "ic95": [
+          0.9380597472190857,
+          0.9644730687141418
+        ],
+        "kills": 13936,
+        "precision": 0.7908662557601929,
+        "precision_adverse": 0.5809597969055176
+      },
+      "name": "ballon contre fonceur",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.953000009059906
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 1198,
+        "draws": 4,
+        "ic95": [
+          0.9791424870491028,
+          0.9931223392486572
+        ],
+        "kills": 5189,
+        "precision": 0.6993348002433777,
+        "precision_adverse": 0.37796491384506226
+      },
+      "name": "ballon contre distance",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.9879999756813049
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 10405,
+        "draws": 0,
+        "ic95": [
+          0.991216778755188,
+          0.9989792108535767
+        ],
+        "kills": 18547,
+        "precision": 0.8595771789550781,
+        "precision_adverse": 0.584117591381073
+      },
+      "name": "coffre contre fonceur",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.996999979019165
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 2091,
+        "draws": 0,
+        "ic95": [
+          0.9927370548248291,
+          0.9994513392448425
+        ],
+        "kills": 5106,
+        "precision": 0.851182758808136,
+        "precision_adverse": 0.4617111086845398
+      },
+      "name": "coffre contre distance",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.9980000257492065
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 867,
+        "draws": 0,
+        "ic95": [
+          0.991216778755188,
+          0.9989792108535767
+        ],
+        "kills": 6040,
+        "precision": 0.7776781320571899,
+        "precision_adverse": 0.49513551592826843
+      },
+      "name": "elimination contre fonceur",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.996999979019165
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "deaths": 585,
+        "draws": 0,
+        "ic95": [
+          0.9943572878837585,
+          0.9998233914375305
+        ],
+        "kills": 5801,
+        "precision": 0.6561686992645264,
+        "precision_adverse": 0.37435105443000793
+      },
+      "name": "elimination contre distance",
+      "ok": true,
+      "target": 0.75,
+      "value": 0.9990000128746033
+    },
+    {
+      "at_least": false,
+      "detail": {
+        "ic95": [
+          2.7075603008270264,
+          3.026439905166626
+        ],
+        "premier": 0.4860000014305115
+      },
+      "name": "survie : classement moyen sur 10",
+      "ok": true,
+      "target": 3.0,
+      "value": 2.867000102996826
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "avec": 0.37435105443000793,
+        "sans": 0.6486961841583252
+      },
+      "name": "esquive : baisse de la précision adverse",
+      "ok": true,
+      "target": 0.25,
+      "value": 0.4229177236557007
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "avec": 0.6862527132034302,
+        "gain_en_match_contre_distance": 0.08555769920349121,
+        "sans": 0.4843582510948181
+      },
+      "name": "visée anticipée : gain sur cible mobile",
+      "ok": true,
+      "target": 0.20000000298023224,
+      "value": 0.4168287515640259
+    },
+    {
+      "at_least": false,
+      "detail": {
+        "decisions": 145983,
+        "max": 126.76200103759766,
+        "median": 7.508999824523926
+      },
+      "name": "temps de décision, 99e centile (µs)",
+      "ok": true,
+      "target": 1000.0,
+      "value": 24.829999923706055
+    },
+    {
+      "at_least": true,
+      "detail": {
+        "parties": 200
+      },
+      "name": "parties rejouées à l'identique",
+      "ok": true,
+      "target": 1.0,
+      "value": 1.0
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+ "checked": "2026-12-27",
+ "total": 111,
+ "note": "Contenu non officiel, ni approuvé ni sponsorisé par Supercell.",
+ "brawlers": [
+  {
+   "name": "8-Bit",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 5200,
+   "damage": "6 × 320",
+   "speed": 600,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Alli",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3900,
+   "damage": "1300",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Amber",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3400,
+   "damage": "1800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Angelo",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3100,
+   "damage": "2000",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Ash",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5900,
+   "damage": "800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 4.67
+  },
+  {
+   "name": "Barley",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 2700,
+   "damage": "800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Bea",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 2800,
+   "damage": "800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Belle",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 2900,
+   "damage": "1040",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Berry",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 2600,
+   "damage": "660",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Bibi",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5000,
+   "damage": "1400",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.67
+  },
+  {
+   "name": "Bo",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3800,
+   "damage": "3 × 640",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.67
+  },
+  {
+   "name": "Bolt",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5400,
+   "damage": "1800",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Bonnie",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 5000,
+   "damage": "1220",
+   "speed": 675,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Brock",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3000,
+   "damage": "1160",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Bull",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5000,
+   "damage": "5 × 440",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 5.33
+  },
+  {
+   "name": "Buster",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5000,
+   "damage": "1380",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 5.33
+  },
+  {
+   "name": "Buzz",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 5000,
+   "damage": "5 × 420",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 2.67
+  },
+  {
+   "name": "Byron",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 2600,
+   "damage": "380",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Carl",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 4200,
+   "damage": "740",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Charlie",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3700,
+   "damage": "800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Chester",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3800,
+   "damage": "3 × 670",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Chuck",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 4400,
+   "damage": "3 × 540",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Clancy",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3500,
+   "damage": "700",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Colette",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3600,
+   "damage": "1100",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.67
+  },
+  {
+   "name": "Colt",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3100,
+   "damage": "6 × 360",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Cordelius",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3500,
+   "damage": "2 × 800",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 5.33
+  },
+  {
+   "name": "Cosmo",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3600,
+   "damage": "1000",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Crow",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 2800,
+   "damage": "3 × 380",
+   "speed": 855,
+   "stats_source": "https://brawlstars.fandom.com/wiki/Crow",
+   "range": 8.67
+  },
+  {
+   "name": "Damian",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5600,
+   "damage": "400",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Darryl",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5500,
+   "damage": "10 × 240",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.0
+  },
+  {
+   "name": "Doug",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 5200,
+   "damage": "1200",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Draco",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5600,
+   "damage": "600",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 4.0
+  },
+  {
+   "name": "Dynamike",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3000,
+   "damage": "2 × 800",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Edgar",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3600,
+   "damage": "2 × 540",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 2.0
+  },
+  {
+   "name": "El Primo",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 6500,
+   "damage": "4 × 380",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.0
+  },
+  {
+   "name": "Emz",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3900,
+   "damage": "560",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Eve",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3100,
+   "damage": "640",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.33
+  },
+  {
+   "name": "Fang",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4500,
+   "damage": "1360",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Finx",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3700,
+   "damage": "900",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Frank",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 6800,
+   "damage": "1160",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.0
+  },
+  {
+   "name": "Gale",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 4000,
+   "damage": "6 × 280",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Gene",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3800,
+   "damage": "1000",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Gigi",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4100,
+   "damage": "500",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 1.67
+  },
+  {
+   "name": "Glowy",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3400,
+   "damage": "550",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Gray",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3400,
+   "damage": "1160",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Griff",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3600,
+   "damage": "9 × 280",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Grom",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3000,
+   "damage": "1140",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.67
+  },
+  {
+   "name": "Gus",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3300,
+   "damage": "1080",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.33
+  },
+  {
+   "name": "Hank",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 6000,
+   "damage": "2100",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Jacky",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5200,
+   "damage": "1240",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Jae-yong",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3700,
+   "damage": "850",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Janet",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3400,
+   "damage": "1000",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 4.0
+  },
+  {
+   "name": "Jessie",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3300,
+   "damage": "1060",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Juju",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3100,
+   "damage": "1000",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Kaze",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4100,
+   "damage": "750",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.0
+  },
+  {
+   "name": "Kenji",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4000,
+   "damage": "750",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.0
+  },
+  {
+   "name": "Kit",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3100,
+   "damage": "1000",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.67
+  },
+  {
+   "name": "Larry & Lawrie",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3000,
+   "damage": "700",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Leon",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3600,
+   "damage": "4 × 480",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.67
+  },
+  {
+   "name": "Lily",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4200,
+   "damage": "1060",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 2.0
+  },
+  {
+   "name": "Lola",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 4000,
+   "damage": "6 × 280",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Lou",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3500,
+   "damage": "3 × 440",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.33
+  },
+  {
+   "name": "Lumi",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3100,
+   "damage": "900",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Maisie",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 4000,
+   "damage": "1360",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.67
+  },
+  {
+   "name": "Mandy",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3000,
+   "damage": "1400",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Max",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3500,
+   "damage": "4 × 320",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Meeple",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3300,
+   "damage": "1260",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Meg",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 3700,
+   "damage": "2 × 300",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Melodie",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3800,
+   "damage": "3 × 1000",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.0
+  },
+  {
+   "name": "Mico",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3500,
+   "damage": "1140",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 4.0
+  },
+  {
+   "name": "Mina",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3600,
+   "damage": "800",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Moe",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3600,
+   "damage": "500",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Mortis",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 4000,
+   "damage": "1000",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 2.67
+  },
+  {
+   "name": "Mr. P",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3700,
+   "damage": "760",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.0
+  },
+  {
+   "name": "Najia",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3400,
+   "damage": "800",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Nani",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 2500,
+   "damage": "3 × 740",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.67
+  },
+  {
+   "name": "Nita",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 4200,
+   "damage": "960",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.0
+  },
+  {
+   "name": "Nori",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3800,
+   "damage": "1100",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Ollie",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5400,
+   "damage": "1000",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  },
+  {
+   "name": "Otis",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3600,
+   "damage": "3 × 460",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Pam",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 5000,
+   "damage": "9 × 260",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Pearl",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 4300,
+   "damage": "6 × 280",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Penny",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3500,
+   "damage": "980",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.0
+  },
+  {
+   "name": "Pierce",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3000,
+   "damage": "950",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 11.0
+  },
+  {
+   "name": "Piper",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 2800,
+   "damage": "1700",
+   "speed": 750,
+   "stats_source": "https://brawlstars.fandom.com/wiki/Piper",
+   "reload": 2.3,
+   "attack": "Balle de très longue portée, plus forte de loin",
+   "super": "Lâche des grenades et s'éloigne d'un bond",
+   "gadgets": [
+    "Auto Aimer",
+    "Homemade Recipe"
+   ],
+   "star": [
+    "Ambush",
+    "Snappy Sniping"
+   ],
+   "range": 10.0
+  },
+  {
+   "name": "Poco",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 4000,
+   "damage": "760",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.0
+  },
+  {
+   "name": "R-T",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 4100,
+   "damage": "700",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 10.0
+  },
+  {
+   "name": "Rey",
+   "class": "marksman",
+   "class_source": "Déduit : seuls Brawlers absents des six autres listes de classes",
+   "hp": 3500,
+   "damage": "1800",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 11.67
+  },
+  {
+   "name": "Rico",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3000,
+   "damage": "5 × 300",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.67
+  },
+  {
+   "name": "Rosa",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5400,
+   "damage": "3 × 460",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.67
+  },
+  {
+   "name": "Ruby",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3300,
+   "damage": "400",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 11.67
+  },
+  {
+   "name": "Ruffs",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 3000,
+   "damage": "2 × 600",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 9.0
+  },
+  {
+   "name": "Sam",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 5700,
+   "damage": "2 × 800",
+   "speed": 800,
+   "stats_source": "https://brawlstars.fandom.com/wiki/Sam",
+   "range": 3.0
+  },
+  {
+   "name": "Sandy",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 4100,
+   "damage": "900",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.0
+  },
+  {
+   "name": "Shade",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3400,
+   "damage": "1600",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 1.33
+  },
+  {
+   "name": "Shelly",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3900,
+   "damage": "5 × 340",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "reload": 1.5,
+   "attack": "Rafale de 5 plombs, très forte de près",
+   "super": "Tir large qui perce, repousse et détruit les obstacles",
+   "gadgets": [
+    "Fast Forward",
+    "Clay Pigeons"
+   ],
+   "star": [
+    "Shell Shock",
+    "Band-Aid"
+   ],
+   "range": 7.67
+  },
+  {
+   "name": "Sirius",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3400,
+   "damage": "2 × 600",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.33
+  },
+  {
+   "name": "Spike",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3000,
+   "damage": "540",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.67
+  },
+  {
+   "name": "Sprout",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3200,
+   "damage": "1040",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 5.0
+  },
+  {
+   "name": "Squeak",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3800,
+   "damage": "1280",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.67
+  },
+  {
+   "name": "Starr Nova",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3700,
+   "damage": "480",
+   "speed": 855,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Stu",
+   "class": "assassin",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Assassin_Brawlers",
+   "hp": 3500,
+   "damage": "2 × 540",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.67
+  },
+  {
+   "name": "Surge",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3300,
+   "damage": "1180",
+   "speed": 705,
+   "stats_source": "https://brawlstars.fandom.com/wiki/Surge",
+   "range": 6.67
+  },
+  {
+   "name": "Tara",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3300,
+   "damage": "3 × 480",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.0
+  },
+  {
+   "name": "Thunder Frogs",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 3500,
+   "damage": "1500",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Tick",
+   "class": "artillery",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Artillery_Brawlers",
+   "hp": 2400,
+   "damage": "3 × 680",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 8.67
+  },
+  {
+   "name": "Trunk",
+   "class": "tank",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Tank_Brawlers",
+   "hp": 5200,
+   "damage": "1400",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 3.33
+  },
+  {
+   "name": "Vince",
+   "class": "damage",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Damage_Dealer_Brawlers",
+   "hp": 3400,
+   "damage": "1100",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Wendy",
+   "class": "support",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Support_Brawlers",
+   "hp": 2500,
+   "damage": "800",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 6.67
+  },
+  {
+   "name": "Willow",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3300,
+   "damage": "1200",
+   "speed": 750,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers",
+   "range": 7.33
+  },
+  {
+   "name": "Ziggy",
+   "class": "controller",
+   "class_source": "https://brawlstars.fandom.com/wiki/Category:Controller_Brawlers",
+   "hp": 3200,
+   "damage": "1050",
+   "speed": 800,
+   "stats_source": "https://www.noff.gg/brawl-stars/brawlers"
+  }
+ ],
+ "stats_checked": "2026-12-27",
+ "stats_note": "Vie et dégâts au niveau 1. Portée en cases. Site non officiel, recoupé avec le wiki sur quelques Brawlers seulement."
+}

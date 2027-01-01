@@ -1,0 +1,7823 @@
+{
+ "note": "Contenu non officiel, ni approuvé ni sponsorisé par Supercell. Vie et dégâts au niveau 1, distances en cases.",
+ "source": "https://api.brawlapi.com/",
+ "releve": "2026-12-28",
+ "brawlers": [
+  {
+   "nom": "8-Bit",
+   "nom_fr": "A.R.K.A.D.",
+   "classe": "damage",
+   "vie": 5200,
+   "vitesse": 2.0,
+   "attaque": {
+    "nom": "Rayons laser",
+    "mecaniques": [],
+    "portee": 10.0,
+    "degats": 340,
+    "fois": 6,
+    "recharge": 1.35,
+    "munitions": 3,
+    "eventail": 18,
+    "vitesse_du_tir": 15.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Amplificateur de dégâts",
+    "mecaniques": [
+     "invoque",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Cartouche de triche",
+     "mecaniques": [
+      "téléporte"
+     ]
+    },
+    {
+     "nom": "Munitions bonus",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Amplification de l'amplificateur",
+     "mecaniques": [
+      "frappe plus fort",
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Courant continu",
+     "mecaniques": [
+      "accélère",
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Aimbot",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "6 × 320"
+   }
+  },
+  {
+   "nom": "Alli",
+   "nom_fr": "Alli",
+   "classe": "assassin",
+   "vie": 3900,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Frappe marécageuse",
+    "mecaniques": [
+     "saute",
+     "fonce"
+    ],
+    "portee": 2.67,
+    "degats": 1300,
+    "fois": 1,
+    "recharge": 2.1,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Traque",
+    "mecaniques": [
+     "invisible"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Les crocos ont les crocs",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Sang froid",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Sang de lézard",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Tous à couvert",
+     "mecaniques": [
+      "accélère",
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Snack marécageux",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 3.33
+   }
+  },
+  {
+   "nom": "Amber",
+   "nom_fr": "Ambre",
+   "classe": "controller",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Souffle de dragon",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "zone au sol",
+     "perce"
+    ],
+    "portee": 8.33,
+    "degats": 210,
+    "fois": 1,
+    "recharge": 0.235,
+    "munitions": 40,
+    "eventail": 30,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pyromane",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Briquet tempête",
+     "mecaniques": []
+    },
+    {
+     "nom": "Liquide allume-feux",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Flammes folles",
+     "mecaniques": []
+    },
+    {
+     "nom": "Siphon brûlant",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Coulée inflammable",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1800"
+   }
+  },
+  {
+   "nom": "Angelo",
+   "nom_fr": "Angelo",
+   "classe": "marksman",
+   "vie": 3100,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Flèche d'expert",
+    "mecaniques": [],
+    "portee": 10.0,
+    "degats": 2000,
+    "fois": 1,
+    "recharge": 0.1,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Marais empoisonné",
+    "mecaniques": [
+     "frappe plus fort",
+     "dégâts dans la durée",
+     "zone au sol"
+    ],
+    "portee": null,
+    "degats": 500
+   },
+   "gadgets": [
+    {
+     "nom": "Piqué au vol",
+     "mecaniques": [
+      "saute"
+     ]
+    },
+    {
+     "nom": "Flèche perforante",
+     "mecaniques": [
+      "perce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Renforcement",
+     "mecaniques": [
+      "soigne",
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Flux",
+     "mecaniques": [
+      "accélère"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Dans mon élément",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Ash",
+   "nom_fr": "Ash",
+   "classe": "tank",
+   "vie": 5900,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Coup de balais",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 4.67,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Robo-rats",
+    "mecaniques": [
+     "invoque",
+     "frappe plus fort",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Pilule anti-stress",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Banane trop mûre",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Débordant de rage",
+     "mecaniques": []
+    },
+    {
+     "nom": "Fou de rage",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Roi des rats",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Barley",
+   "nom_fr": "Bartaba",
+   "classe": "artillery",
+   "vie": 2700,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Cocktail barlotov",
+    "mecaniques": [
+     "frappe plus fort",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 5.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tournée générale",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 9.33,
+    "degats": 800
+   },
+   "gadgets": [
+    {
+     "nom": "Sirop gluant",
+     "mecaniques": [
+      "ralentit",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Tisane réconfortante",
+     "mecaniques": [
+      "soigne",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Usage médical",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Bien arrosé",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Molotov",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Bea",
+   "nom_fr": "Béa",
+   "classe": "marksman",
+   "vie": 2800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Grosse piqûre",
+    "mecaniques": [],
+    "portee": 10.0,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 0.9,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 10.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Ruche d'acier",
+    "mecaniques": [
+     "ralentit"
+    ],
+    "portee": 9.0,
+    "degats": 130
+   },
+   "gadgets": [
+    {
+     "nom": "Gelée pas très royale",
+     "mecaniques": [
+      "ralentit",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Ruche enragée",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Recharge instantanée",
+     "mecaniques": []
+    },
+    {
+     "nom": "Rayon de miel",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Protection royale",
+    "mecaniques": [
+     "porte plus loin"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Belle",
+   "nom_fr": "Belle",
+   "classe": "marksman",
+   "vie": 2900,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Choquante",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 10.0,
+    "degats": 1140,
+    "fois": 1,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Point faible",
+    "mecaniques": [
+     "frappe plus fort"
+    ],
+    "portee": 10.67,
+    "degats": 550
+   },
+   "gadgets": [
+    {
+     "nom": "Œuf explosif",
+     "mecaniques": [
+      "ralentit",
+      "piège",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Générateur magnétique",
+     "mecaniques": [
+      "rebondit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Charge positive",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "À plat",
+     "mecaniques": [
+      "charge le Super",
+      "fait taire"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Magnétique",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1040"
+   }
+  },
+  {
+   "nom": "Berry",
+   "nom_fr": "Berry",
+   "classe": "support",
+   "vie": 2600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Boules de glace",
+    "mecaniques": [
+     "soigne",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 6.33,
+    "degats": 660,
+    "fois": 1,
+    "recharge": 2.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 7.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Crème de la crème",
+    "mecaniques": [
+     "soigne",
+     "fonce"
+    ],
+    "portee": 8.33,
+    "degats": 1520
+   },
+   "gadgets": [
+    {
+     "nom": "Entre amis",
+     "mecaniques": [
+      "repousse",
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Additifs sains",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Sol glissant",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Peinture sucrée",
+     "mecaniques": [
+      "frappe plus fort",
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Deux boules",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Bibi",
+   "nom_fr": "Billie",
+   "classe": "tank",
+   "vie": 5000,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Bas les battes !",
+    "mecaniques": [
+     "repousse"
+    ],
+    "portee": 3.67,
+    "degats": 1400,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 3,
+    "eventail": 300,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Chewing-balle",
+    "mecaniques": [
+     "rebondit",
+     "perce"
+    ],
+    "portee": 40.0,
+    "degats": 900
+   },
+   "gadgets": [
+    {
+     "nom": "Paquet de vitamines",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Super glue",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Cours, billie, cours",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Paré à tirer",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Petits bonds",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Bo",
+   "nom_fr": "Bo",
+   "classe": "controller",
+   "vie": 3800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Serres d'aigle",
+    "mecaniques": [],
+    "portee": 8.67,
+    "degats": 700,
+    "fois": 3,
+    "recharge": 1.7,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 9.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Renard malin",
+    "mecaniques": [
+     "repousse",
+     "piège",
+     "par-dessus les murs"
+    ],
+    "portee": 8.67,
+    "degats": 1440
+   },
+   "gadgets": [
+    {
+     "nom": "Totem de puissance",
+     "mecaniques": [
+      "invoque",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Cordon détonnant",
+     "mecaniques": [
+      "piège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Aigle sentinelle",
+     "mecaniques": [
+      "révèle",
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Piège immobilisant",
+     "mecaniques": [
+      "étourdit",
+      "piège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Piège à ours",
+    "mecaniques": [
+     "piège"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "3 × 640"
+   }
+  },
+  {
+   "nom": "Bolt",
+   "nom_fr": "Bolt",
+   "classe": "tank",
+   "vie": 5000,
+   "vitesse": 1.82,
+   "attaque": {
+    "nom": "Roule-rouleau compresseur",
+    "mecaniques": [
+     "invoque",
+     "frappe plus fort"
+    ],
+    "portee": null,
+    "degats": null,
+    "fois": 1,
+    "recharge": 2.2,
+    "munitions": 2,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Mille chevaux",
+    "mecaniques": [
+     "accélère"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Vidange",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "Balle rebondissante",
+     "mecaniques": [
+      "saute",
+      "casse les murs",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Hors de mon chemin",
+     "mecaniques": []
+    },
+    {
+     "nom": "Non-stop",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bolt de bowling",
+    "mecaniques": [
+     "casse les murs"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "en désaccord",
+    "portee": "une seule source",
+    "degats": "une seule source"
+   },
+   "autre_source": {
+    "vie": 5400,
+    "vitesse": 2.85
+   }
+  },
+  {
+   "nom": "Bonnie",
+   "nom_fr": "Bonnie",
+   "classe": "marksman",
+   "vie": 5000,
+   "vitesse": 2.1,
+   "attaque": {
+    "nom": "La dent dure",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 1220,
+    "fois": 1,
+    "recharge": 1.0,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Étoile filante",
+    "mecaniques": [
+     "saute",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Poudre à canon",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Briquet d'allumage",
+     "mecaniques": [
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Tir record",
+     "mecaniques": [
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Dent de sagesse",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Casse-cou",
+    "mecaniques": [
+     "étourdit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "en désaccord",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vitesse": 2.25
+   }
+  },
+  {
+   "nom": "Brock",
+   "nom_fr": "Brock",
+   "classe": "marksman",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Rock n' roquette",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 1160,
+    "fois": 1,
+    "recharge": 1.95,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 9.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pluie de roquettes",
+    "mecaniques": [
+     "casse les murs",
+     "par-dessus les murs"
+    ],
+    "portee": 8.33,
+    "degats": 1040
+   },
+   "gadgets": [
+    {
+     "nom": "Lacets à fusées",
+     "mecaniques": [
+      "repousse",
+      "saute",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Méga roquette",
+     "mecaniques": [
+      "casse les murs"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Plus de roquettes !",
+     "mecaniques": []
+    },
+    {
+     "nom": "4e fantastique",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Déluge de roquettes",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Bull",
+   "nom_fr": "Bull",
+   "classe": "tank",
+   "vie": 5000,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Double canon",
+    "mecaniques": [],
+    "portee": 5.33,
+    "degats": 440,
+    "fois": 5,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 90,
+    "vitesse_du_tir": 9.5,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Bulldozer",
+    "mecaniques": [
+     "ralentit",
+     "fonce",
+     "casse les murs"
+    ],
+    "portee": 11.0,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Missile t-bone",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Gros sabots",
+     "mecaniques": [
+      "ralentit",
+      "étourdit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Berserk",
+     "mecaniques": [
+      "accélère",
+      "recharge les munitions"
+     ]
+    },
+    {
+     "nom": "Gros dur",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Mâchoire d'acier",
+    "mecaniques": [
+     "protège"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Buster",
+   "nom_fr": "Buster",
+   "classe": "tank",
+   "vie": 5000,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Rayon lumineux",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 5.33,
+    "degats": 1380,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 90,
+    "vitesse_du_tir": 14.0,
+    "gerbe": false,
+    "degats_selon_distance": [
+     100,
+     50
+    ]
+   },
+   "super": {
+    "nom": "Montage",
+    "mecaniques": [
+     "étourdit",
+     "protège",
+     "bloque les tirs"
+    ],
+    "portee": 3.0,
+    "degats": 800
+   },
+   "gadgets": [
+    {
+     "nom": "Ceinture de sécurité",
+     "mecaniques": [
+      "soigne",
+      "charge le Super",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Ralenti",
+     "mecaniques": [
+      "attire"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Blockbuster",
+     "mecaniques": [
+      "charge le Super",
+      "frappe plus fort",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Gilet pare-balles",
+     "mecaniques": [
+      "ralentit",
+      "étourdit",
+      "repousse",
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Armure intouchable",
+    "mecaniques": [
+     "protège"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Buzz",
+   "nom_fr": "Buzz",
+   "classe": "assassin",
+   "vie": 5000,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Coup de sifflet",
+    "mecaniques": [
+     "zone au sol",
+     "perce"
+    ],
+    "portee": 2.67,
+    "degats": 420,
+    "fois": 5,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 165,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Lancer de torpille",
+    "mecaniques": [
+     "étourdit",
+     "fonce"
+    ],
+    "portee": 10.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Bouée de secours",
+     "mecaniques": [
+      "étourdit",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Lunettes à rayons x",
+     "mecaniques": [
+      "révèle",
+      "charge le Super",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Torpille renforcée",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Qui-vive",
+     "mecaniques": [
+      "charge le Super",
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "En roue libre",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Byron",
+   "nom_fr": "Byron",
+   "classe": "support",
+   "vie": 2600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Posologie",
+    "mecaniques": [
+     "soigne",
+     "dégâts dans la durée"
+    ],
+    "portee": 10.0,
+    "degats": null,
+    "fois": 1,
+    "recharge": 1.45,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Traitement de choc",
+    "mecaniques": [
+     "soigne",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 1500
+   },
+   "gadgets": [
+    {
+     "nom": "Cocktail revigorant",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Injections boostées",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Malaise",
+     "mecaniques": [
+      "soigne",
+      "empêche de soigner"
+     ]
+    },
+    {
+     "nom": "Injection",
+     "mecaniques": [
+      "perce"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Mélange instable",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "une seule source"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Carl",
+   "nom_fr": "Carl",
+   "classe": "damage",
+   "vie": 4200,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Pioche",
+    "mecaniques": [
+     "attire",
+     "perce"
+    ],
+    "portee": 8.33,
+    "degats": 820,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Wagon-tamponneur",
+    "mecaniques": [
+     "fonce"
+    ],
+    "portee": 2.33,
+    "degats": 500
+   },
+   "gadgets": [
+    {
+     "nom": "Pot d'échappement",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Grappin volant",
+     "mecaniques": [
+      "fonce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Grand jeté",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Pirouette protectrice",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tourbillon enflammé",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "740"
+   }
+  },
+  {
+   "nom": "Charlie",
+   "nom_fr": "Charlie",
+   "classe": "controller",
+   "vie": 3700,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Yo-yo",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 14.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Cocon",
+    "mecaniques": [
+     "étourdit"
+    ],
+    "portee": 9.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Araignées",
+     "mecaniques": []
+    },
+    {
+     "nom": "Bulle perso",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Digestif",
+     "mecaniques": [
+      "affaiblit"
+     ]
+    },
+    {
+     "nom": "Visqueux",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Pestilence",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Chester",
+   "nom_fr": "Chester",
+   "classe": "damage",
+   "vie": 3800,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Chapeau à grelots",
+    "mecaniques": [],
+    "portee": 8.33,
+    "degats": 670,
+    "fois": 3,
+    "recharge": 1.9,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 11.0,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Surprise, surprise !",
+    "mecaniques": [
+     "par-dessus les murs"
+    ],
+    "portee": 6.33,
+    "degats": 1600
+   },
+   "gadgets": [
+    {
+     "nom": "Dé pipé",
+     "mecaniques": []
+    },
+    {
+     "nom": "Jelly bean",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Gros grelot",
+     "mecaniques": []
+    },
+    {
+     "nom": "Perspicace",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bonbombe toxique",
+    "mecaniques": [
+     "ralentit",
+     "dégâts dans la durée",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Chuck",
+   "nom_fr": "Chuck",
+   "classe": "controller",
+   "vie": 4400,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Moteur à vapeur",
+    "mecaniques": [
+     "perce",
+     "zone au sol"
+    ],
+    "portee": 6.0,
+    "degats": 540,
+    "fois": 3,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 9.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tchou tchou !",
+    "mecaniques": [
+     "fonce",
+     "par-dessus les murs"
+    ],
+    "portee": 10.0,
+    "degats": 400
+   },
+   "gadgets": [
+    {
+     "nom": "Remise sur rails",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Train fantôme",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Prochain arrêt",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "P'tits trous",
+     "mecaniques": [
+      "fonce"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "À toute vitesse !",
+    "mecaniques": [
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 6.67
+   }
+  },
+  {
+   "nom": "Clancy",
+   "nom_fr": "Clancy",
+   "classe": "damage",
+   "vie": 3800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Kärcher",
+    "mecaniques": [],
+    "portee": 7.67,
+    "degats": 700,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Torrent",
+    "mecaniques": [
+     "accélère",
+     "zone au sol"
+    ],
+    "portee": 5.67,
+    "degats": 600
+   },
+   "gadgets": [
+    {
+     "nom": "Richesses marines",
+     "mecaniques": [
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Lang-ouste !",
+     "mecaniques": [
+      "fonce",
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Reconnaissance",
+     "mecaniques": []
+    },
+    {
+     "nom": "Gonflé à bloc",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Rappel de billes",
+    "mecaniques": [
+     "perce"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3500,
+    "portee": 7.33
+   }
+  },
+  {
+   "nom": "Colette",
+   "nom_fr": "Colette",
+   "classe": "damage",
+   "vie": 3600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Tir imposant",
+    "mecaniques": [],
+    "portee": 8.67,
+    "degats": 1100,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Déclaration de... revenez !",
+    "mecaniques": [
+     "fonce"
+    ],
+    "portee": 11.0,
+    "degats": 2200
+   },
+   "gadgets": [
+    {
+     "nom": "Calculatrice",
+     "mecaniques": [
+      "attire"
+     ]
+    },
+    {
+     "nom": "Poignée de pv",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Charge directe",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Impôt massif",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Esprit rebelle",
+    "mecaniques": [
+     "fonce"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Colt",
+   "nom_fr": "Colt",
+   "classe": "damage",
+   "vie": 3100,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Six-coups",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 360,
+    "fois": 6,
+    "recharge": 1.3,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pluie de balles",
+    "mecaniques": [
+     "casse les murs",
+     "perce"
+    ],
+    "portee": 11.0,
+    "degats": 320
+   },
+   "gadgets": [
+    {
+     "nom": "Chargeur automatique",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Balle d'argent",
+     "mecaniques": [
+      "casse les murs",
+      "perce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bottes neuves",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Spécial magnum",
+     "mecaniques": [
+      "accélère",
+      "porte plus loin"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Duel de flingues",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Cordelius",
+   "nom_fr": "Cordelius",
+   "classe": "assassin",
+   "vie": 3500,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Champis",
+    "mecaniques": [],
+    "portee": 5.33,
+    "degats": 800,
+    "fois": 2,
+    "recharge": 1.2,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Ici c'est chez moi",
+    "mecaniques": [
+     "accélère",
+     "invoque"
+    ],
+    "portee": 9.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Replantage",
+     "mecaniques": [
+      "saute"
+     ]
+    },
+    {
+     "nom": "Champignon vénéneux",
+     "mecaniques": [
+      "fait taire"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Champi-combo",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Royaume des champis",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Noir complet",
+    "mecaniques": [
+     "ralentit",
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Cosmo",
+   "nom_fr": "Cosmo",
+   "classe": "controller",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Orbite",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 9.0,
+    "degats": null,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 5.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Force gravitationnelle",
+    "mecaniques": [
+     "attire"
+    ],
+    "portee": 9.33,
+    "degats": 500
+   },
+   "gadgets": [
+    {
+     "nom": "Projection planétaire",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Télescopiège",
+     "mecaniques": [
+      "invisible",
+      "fait taire",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Précession",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Attirail attiré",
+     "mecaniques": [
+      "recharge les munitions",
+      "charge le Super"
+     ]
+    }
+   ],
+   "hypercharge": null,
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "une seule source"
+   },
+   "autre_source": {
+    "vie": 3600,
+    "portee": 6.67
+   }
+  },
+  {
+   "nom": "Crow",
+   "nom_fr": "Corbac",
+   "classe": "assassin",
+   "vie": 2800,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Dagues",
+    "mecaniques": [
+     "soigne",
+     "dégâts dans la durée"
+    ],
+    "portee": 8.67,
+    "degats": 320,
+    "fois": 3,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 45,
+    "vitesse_du_tir": 10.9,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Survol",
+    "mecaniques": [
+     "saute",
+     "dégâts dans la durée"
+    ],
+    "portee": 8.67,
+    "degats": 320
+   },
+   "gadgets": [
+    {
+     "nom": "Poison rapide",
+     "mecaniques": [
+      "protège",
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Toxine engourdissante",
+     "mecaniques": [
+      "ralentit",
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Extratoxique",
+     "mecaniques": [
+      "protège",
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Rapace",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Lames rétractables",
+    "mecaniques": [
+     "perce"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "3 × 380"
+   }
+  },
+  {
+   "nom": "Damian",
+   "nom_fr": "Damian",
+   "classe": "tank",
+   "vie": 5600,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Trio de pouvoirs",
+    "mecaniques": [
+     "repousse",
+     "dégâts dans la durée",
+     "perce"
+    ],
+    "portee": 2.67,
+    "degats": 700,
+    "fois": 1,
+    "recharge": 1.2,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pogore",
+    "mecaniques": [
+     "repousse"
+    ],
+    "portee": 6.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Chœurs en cœur",
+     "mecaniques": [
+      "soigne",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Mur de son",
+     "mecaniques": [
+      "bâtit un obstacle"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Splat",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Baffle ou baffe",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Foule enflammée",
+    "mecaniques": [
+     "saute",
+     "dégâts dans la durée"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "400"
+   }
+  },
+  {
+   "nom": "Darryl",
+   "nom_fr": "Darryl",
+   "classe": "tank",
+   "vie": 5500,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Coup double",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ],
+    "portee": 6.0,
+    "degats": 240,
+    "fois": 10,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 80,
+    "vitesse_du_tir": 13.3,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Flipper tonneau",
+    "mecaniques": [
+     "repousse",
+     "protège",
+     "rebondit",
+     "charge le Super"
+    ],
+    "portee": 7.0,
+    "degats": 660
+   },
+   "gadgets": [
+    {
+     "nom": "Rotateur de recul",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Tonneau de goudron",
+     "mecaniques": [
+      "ralentit",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Anneaux de fer",
+     "mecaniques": []
+    },
+    {
+     "nom": "Recharge qui roule",
+     "mecaniques": [
+      "accélère",
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tonneau de balles",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Doug",
+   "nom_fr": "Doug",
+   "classe": "support",
+   "vie": 5200,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Snack d'attaque",
+    "mecaniques": [
+     "soigne"
+    ],
+    "portee": 3.33,
+    "degats": 1200,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Double ration",
+    "mecaniques": [],
+    "portee": 9.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Double saucisse",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Supplément moutarde",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Fast food",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Libre-service",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Suppléments gratuits",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Draco",
+   "nom_fr": "Draco",
+   "classe": "tank",
+   "vie": 5600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Lance acérée",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 4.0,
+    "degats": 700,
+    "fois": 1,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Solo draconique",
+    "mecaniques": [
+     "protège",
+     "accélère"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Uppercut",
+     "mecaniques": []
+    },
+    {
+     "nom": "Dernier effort",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Révélation",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Effréné",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tout feu tout flamme",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "600"
+   }
+  },
+  {
+   "nom": "Dynamike",
+   "nom_fr": "Dynamike",
+   "classe": "artillery",
+   "vie": 3000,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Pétage de plombs",
+    "mecaniques": [
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 800,
+    "fois": 2,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 6.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tonneau qui fait boum",
+    "mecaniques": [
+     "repousse",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 2200
+   },
+   "gadgets": [
+    {
+     "nom": "Toupie de main",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Sacoche chargée",
+     "mecaniques": [
+      "étourdit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Saut dynamike",
+     "mecaniques": [
+      "saute",
+      "par-dessus les murs"
+     ]
+    },
+    {
+     "nom": "Démolition",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Explosions en chaîne",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Edgar",
+   "nom_fr": "Edgar",
+   "classe": "assassin",
+   "vie": 3700,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Bagarreur",
+    "mecaniques": [
+     "soigne",
+     "perce"
+    ],
+    "portee": 2.0,
+    "degats": 540,
+    "fois": 2,
+    "recharge": 0.7,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Emmagasinage",
+    "mecaniques": [
+     "saute",
+     "charge le Super"
+    ],
+    "portee": 6.67,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Chargeur induction",
+     "mecaniques": [
+      "attire",
+      "saute"
+     ]
+    },
+    {
+     "nom": "Protections",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Atterrisage contrôlé",
+     "mecaniques": [
+      "saute",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Rififi",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Empressement",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3600
+   }
+  },
+  {
+   "nom": "El Primo",
+   "nom_fr": "El Costo",
+   "classe": "tank",
+   "vie": 6500,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Fureur de vaincre",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 3.0,
+    "degats": 380,
+    "fois": 4,
+    "recharge": 0.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.9,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Coup de coude explosif",
+    "mecaniques": [
+     "repousse",
+     "saute",
+     "casse les murs"
+    ],
+    "portee": 9.0,
+    "degats": 960
+   },
+   "gadgets": [
+    {
+     "nom": "Supplément suplex",
+     "mecaniques": [
+      "repousse",
+      "attire",
+      "fonce"
+     ]
+    },
+    {
+     "nom": "Ceinture d'astéroïdes",
+     "mecaniques": [
+      "bloque les tirs"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "El fuego",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Météore",
+     "mecaniques": [
+      "accélère"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Saut gravitationnel",
+    "mecaniques": [
+     "attire",
+     "saute"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Emz",
+   "nom_fr": "Eliz@",
+   "classe": "controller",
+   "vie": 3900,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Spray",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 6.67,
+    "degats": 560,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 80,
+    "vitesse_du_tir": 5.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Charisme caustique",
+    "mecaniques": [
+     "ralentit",
+     "zone au sol"
+    ],
+    "portee": null,
+    "degats": 240
+   },
+   "gadgets": [
+    {
+     "nom": "Cordon de sécurité",
+     "mecaniques": [
+      "repousse"
+     ]
+    },
+    {
+     "nom": "Acide en spray",
+     "mecaniques": [
+      "casse les murs",
+      "perce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Mauvais karma",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Tendance",
+     "mecaniques": [
+      "soigne",
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Cercle du cancel",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Eve",
+   "nom_fr": "Eve",
+   "classe": "damage",
+   "vie": 3100,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Lance-œufs",
+    "mecaniques": [],
+    "portee": 9.33,
+    "degats": 400,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Baby boom",
+    "mecaniques": [
+     "invoque",
+     "dégâts dans la durée",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Propulseur",
+     "mecaniques": [
+      "saute",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Amour maternel",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Désordre naturel",
+     "mecaniques": []
+    },
+    {
+     "nom": "Surprise !",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Générations",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "640"
+   }
+  },
+  {
+   "nom": "Fang",
+   "nom_fr": "Fang",
+   "classe": "assassin",
+   "vie": 4800,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Wu-shaussure",
+    "mecaniques": [
+     "saute"
+    ],
+    "portee": 2.67,
+    "degats": 1360,
+    "fois": 1,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Coup sur coup",
+    "mecaniques": [],
+    "portee": 10.0,
+    "degats": 1500
+   },
+   "gadgets": [
+    {
+     "nom": "Pop-corn-fu",
+     "mecaniques": []
+    },
+    {
+     "nom": "Semelles en acier",
+     "mecaniques": [
+      "étourdit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Remise sur pied",
+     "mecaniques": []
+    },
+    {
+     "nom": "Bon pied bon œil",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Coup du dragon",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 4500
+   }
+  },
+  {
+   "nom": "Finx",
+   "nom_fr": "Finx",
+   "classe": "controller",
+   "vie": 3700,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Chrono-missiles",
+    "mecaniques": [],
+    "portee": 8.33,
+    "degats": 900,
+    "fois": 1,
+    "recharge": 1.3,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Vortex temporel",
+    "mecaniques": [
+     "ralentit",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Retour vers le finxtur",
+     "mecaniques": []
+    },
+    {
+     "nom": "Interruption",
+     "mecaniques": [
+      "étourdit",
+      "fait taire"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Anonbis",
+     "mecaniques": []
+    },
+    {
+     "nom": "Panthéonesque",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Voyage dans le temps",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "en désaccord",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vitesse": 2.5
+   }
+  },
+  {
+   "nom": "Frank",
+   "nom_fr": "Frank",
+   "classe": "tank",
+   "vie": 6800,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Coup de massue",
+    "mecaniques": [
+     "accélère",
+     "perce"
+    ],
+    "portee": 6.0,
+    "degats": 1160,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 3,
+    "eventail": 130,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Torgnole étourdissante",
+    "mecaniques": [
+     "étourdit",
+     "casse les murs",
+     "perce"
+    ],
+    "portee": 7.0,
+    "degats": 1240
+   },
+   "gadgets": [
+    {
+     "nom": "Casque antibruit",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "Massue aimantée",
+     "mecaniques": [
+      "attire"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Tour de force",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Éponge",
+     "mecaniques": [
+      "soigne",
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Frappe sismique",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Gale",
+   "nom_fr": "Gaël",
+   "classe": "controller",
+   "vie": 4000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Vortex polaire",
+    "mecaniques": [],
+    "portee": 8.33,
+    "degats": 300,
+    "fois": 6,
+    "recharge": 1.2,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Coup de vent",
+    "mecaniques": [
+     "repousse",
+     "zone au sol",
+     "perce"
+    ],
+    "portee": 10.0,
+    "degats": 800
+   },
+   "gadgets": [
+    {
+     "nom": "Bloc à ressort",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Générateur de tornade",
+     "mecaniques": [
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Rafale étourdissante",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Neige glacée",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Blizzard",
+    "mecaniques": [
+     "porte plus loin"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "6 × 280"
+   }
+  },
+  {
+   "nom": "Gene",
+   "nom_fr": "D'Jinn",
+   "classe": "controller",
+   "vie": 3800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Coup de fumée",
+    "mecaniques": [],
+    "portee": 5.67,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tour de main",
+    "mecaniques": [
+     "attire"
+    ],
+    "portee": 7.67,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Purificateur d'air",
+     "mecaniques": [
+      "repousse",
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Gants chercheurs",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Tour de magie",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Esprit gifleur",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tridextrie",
+    "mecaniques": [
+     "attire"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Gigi",
+   "nom_fr": "Gigi",
+   "classe": "assassin",
+   "vie": 4100,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Pirouette endiablée",
+    "mecaniques": [
+     "accélère"
+    ],
+    "portee": 3.33,
+    "degats": 600,
+    "fois": 1,
+    "recharge": 0.22,
+    "munitions": 10,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Ombre sournoise",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 7.33,
+    "degats": 1300
+   },
+   "gadgets": [
+    {
+     "nom": "Ficelles allongées",
+     "mecaniques": [
+      "charge le Super",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Volatilisation",
+     "mecaniques": [
+      "invisible",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Attitude protectrice",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Coup de pouce",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Pas de deux",
+    "mecaniques": [
+     "téléporte"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "portee": 1.67,
+    "degats": "500"
+   }
+  },
+  {
+   "nom": "Glowy",
+   "nom_fr": "Glowy",
+   "classe": "support",
+   "vie": 3900,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Faisceau luminescent",
+    "mecaniques": [
+     "étourdit",
+     "soigne"
+    ],
+    "portee": 7.33,
+    "degats": 280,
+    "fois": 1,
+    "recharge": 1.7,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Créature des profondeurs",
+    "mecaniques": [
+     "ralentit",
+     "révèle",
+     "zone au sol",
+     "perce"
+    ],
+    "portee": 5.67,
+    "degats": 750
+   },
+   "gadgets": [
+    {
+     "nom": "Sauveur visqueux",
+     "mecaniques": [
+      "soigne",
+      "fonce"
+     ]
+    },
+    {
+     "nom": "Plus de lumens !",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Écosystème symbiotique",
+     "mecaniques": []
+    },
+    {
+     "nom": "Parasitisme",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Ami pour la vie",
+    "mecaniques": [
+     "frappe plus fort"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "vie": 3400,
+    "portee": 8.33,
+    "degats": "550"
+   }
+  },
+  {
+   "nom": "Gray",
+   "nom_fr": "Gray",
+   "classe": "support",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Pistodoigts",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 1280,
+    "fois": 1,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Portails dimensionnels",
+    "mecaniques": [],
+    "portee": 6.67,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Canne ferrée",
+     "mecaniques": [
+      "attire"
+     ]
+    },
+    {
+     "nom": "Piano forte",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Blessure factice",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "Nouvelle perspective",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Nouvelle dimension",
+    "mecaniques": [
+     "protège"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1160"
+   }
+  },
+  {
+   "nom": "Griff",
+   "nom_fr": "Griff",
+   "classe": "controller",
+   "vie": 3700,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Quitte ou double",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 8.33,
+    "degats": 280,
+    "fois": 9,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 10.3,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Retrait",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 9.0,
+    "degats": 720
+   },
+   "gadgets": [
+    {
+     "nom": "Tirelire",
+     "mecaniques": [
+      "casse les murs"
+     ]
+    },
+    {
+     "nom": "Porte-monnaie",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Pourboire",
+     "mecaniques": [
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Commerce fructueux",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Remise sur impôt",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3600
+   }
+  },
+  {
+   "nom": "Grom",
+   "nom_fr": "Grom",
+   "classe": "artillery",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Pote explosif",
+    "mecaniques": [
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.67,
+    "degats": 1040,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 2.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Bombe de grom",
+    "mecaniques": [
+     "repousse",
+     "casse les murs",
+     "par-dessus les murs"
+    ],
+    "portee": 8.33,
+    "degats": 1600
+   },
+   "gadgets": [
+    {
+     "nom": "Tour de garde",
+     "mecaniques": [
+      "révèle",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Chaîne de montage",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Patrouillage",
+     "mecaniques": [
+      "accélère",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "X-factor",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Explosions en série",
+    "mecaniques": [
+     "repousse"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1140"
+   }
+  },
+  {
+   "nom": "Gus",
+   "nom_fr": "Gus",
+   "classe": "support",
+   "vie": 3300,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Ballons barjots",
+    "mecaniques": [
+     "soigne"
+    ],
+    "portee": 9.33,
+    "degats": 1080,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Mon ami spooky",
+    "mecaniques": [
+     "repousse",
+     "protège"
+    ],
+    "portee": 9.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Aiguille cruelle",
+     "mecaniques": []
+    },
+    {
+     "nom": "Esprit timide",
+     "mecaniques": [
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Guérison spirituelle",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Renfort spectral",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Explosion de spooky",
+    "mecaniques": [
+     "soigne"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Hank",
+   "nom_fr": "Hank",
+   "classe": "tank",
+   "vie": 5500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Bombe à eau",
+    "mecaniques": [],
+    "portee": 3.33,
+    "degats": null,
+    "fois": 1,
+    "recharge": 0.25,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Nuée de torpilles",
+    "mecaniques": [
+     "soigne"
+    ],
+    "portee": null,
+    "degats": 1320
+   },
+   "gadgets": [
+    {
+     "nom": "Bombe trafiquée",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Barricade",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bon gros boum",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "À couvert !",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Torpilles améliorées",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "une seule source"
+   },
+   "autre_source": {
+    "vie": 6000
+   }
+  },
+  {
+   "nom": "Jacky",
+   "nom_fr": "Jacky",
+   "classe": "tank",
+   "vie": 5200,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Brise-roche",
+    "mecaniques": [],
+    "portee": 3.33,
+    "degats": null,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Travaux en cours",
+    "mecaniques": [
+     "attire"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Boost pneumatique",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Matériaux de btp",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Retour à l'envoyeur",
+     "mecaniques": []
+    },
+    {
+     "nom": "Casque de protection",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Foyer sismique",
+    "mecaniques": [
+     "ralentit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "une seule source"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Jae-Yong",
+   "nom_fr": "Jae-Yong",
+   "classe": "support",
+   "vie": 3700,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Jae-pop",
+    "mecaniques": [
+     "soigne",
+     "perce"
+    ],
+    "portee": 8.33,
+    "degats": 750,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Modulation",
+    "mecaniques": [
+     "soigne",
+     "accélère"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Bourreau de travail",
+     "mecaniques": [
+      "frappe plus fort",
+      "porte plus loin",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Baisse de tempo",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Foule (presque) en délire",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Note suraiguë",
+     "mecaniques": [
+      "perce",
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Pour toi, public",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "850"
+   }
+  },
+  {
+   "nom": "Janet",
+   "nom_fr": "Janet",
+   "classe": "marksman",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Cantate",
+    "mecaniques": [
+     "porte plus loin",
+     "perce"
+    ],
+    "portee": 4.0,
+    "degats": 1100,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 160,
+    "vitesse_du_tir": 12.2,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Crescendo",
+    "mecaniques": [
+     "saute",
+     "par-dessus les murs"
+    ],
+    "portee": 2.33,
+    "degats": 800
+   },
+   "gadgets": [
+    {
+     "nom": "Amplificateur audio",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Pass v.i.p.",
+     "mecaniques": [
+      "repousse",
+      "par-dessus les murs"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Vue d'ensemble",
+     "mecaniques": [
+      "révèle",
+      "saute",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Coryphée",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Grand œuvre",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1000"
+   }
+  },
+  {
+   "nom": "Jessie",
+   "nom_fr": "Jessie",
+   "classe": "controller",
+   "vie": 3300,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Électro-fusil",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 9.0,
+    "degats": 1060,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.2,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Bagarreuse",
+    "mecaniques": [
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Bougie d'allumage",
+     "mecaniques": [
+      "ralentit",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Ressort de recul",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Décharge",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Choquant",
+     "mecaniques": [
+      "invoque",
+      "rebondit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bagarreuse 2.0",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Juju",
+   "nom_fr": "Juju",
+   "classe": "artillery",
+   "vie": 3500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Énergie élémentaire",
+    "mecaniques": [
+     "ralentit",
+     "frappe plus fort",
+     "porte plus loin",
+     "par-dessus les murs"
+    ],
+    "portee": 6.33,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 5.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "De l'au-delà",
+    "mecaniques": [
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Enfant vaudou",
+     "mecaniques": []
+    },
+    {
+     "nom": "Élémentaliste",
+     "mecaniques": [
+      "invisible",
+      "accélère"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Gris-gris renforcé",
+     "mecaniques": [
+      "protège",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Aiguilles engourdissantes",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bokor",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "en désaccord",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3100,
+    "vitesse": 2.85
+   }
+  },
+  {
+   "nom": "Kaze",
+   "nom_fr": "Kaze",
+   "classe": "assassin",
+   "vie": 4100,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Livraison à domicile",
+    "mecaniques": [
+     "fonce",
+     "frappe plus fort"
+    ],
+    "portee": 2.67,
+    "degats": 750,
+    "fois": 1,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tempête d'éventails",
+    "mecaniques": [
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 650
+   },
+   "gadgets": [
+    {
+     "nom": "Professionnalisme",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Hensojutsu",
+     "mecaniques": [
+      "invisible"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Techniques avancées",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Pourboire inclus",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Poids des traditions",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 3.0
+   }
+  },
+  {
+   "nom": "Kenji",
+   "nom_fr": "Kenji",
+   "classe": "assassin",
+   "vie": 4000,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Uchi & tsuki",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 2.67,
+    "degats": 750,
+    "fois": 1,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Slashimi",
+    "mecaniques": [
+     "protège",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 1300
+   },
+   "gadgets": [
+    {
+     "nom": "Uchi au dashi",
+     "mecaniques": []
+    },
+    {
+     "nom": "Soins à l'hosomaki",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Art du slashimi",
+     "mecaniques": [
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Némésis du nigiri",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Buffet à volonté",
+    "mecaniques": [
+     "attire"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 3.0
+   }
+  },
+  {
+   "nom": "Kit",
+   "nom_fr": "Kit",
+   "classe": "support",
+   "vie": 3100,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Griffes",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 3.67,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 3,
+    "eventail": 150,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Ami pour la vie",
+    "mecaniques": [
+     "soigne",
+     "saute"
+    ],
+    "portee": 6.67,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Boîte en carton",
+     "mecaniques": [
+      "invisible",
+      "accélère",
+      "recharge les munitions",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Herbe à chat",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Soif de pouvoir",
+     "mecaniques": []
+    },
+    {
+     "nom": "Pot de colle",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Chat pâtissier",
+    "mecaniques": [
+     "étourdit",
+     "soigne"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Larry & Lawrie",
+   "nom_fr": "Larry & Lawrie",
+   "classe": "artillery",
+   "vie": 3000,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Distributeur de tickets",
+    "mecaniques": [
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 700,
+    "fois": 1,
+    "recharge": 2.2,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 6.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Appel de renforts",
+    "mecaniques": [
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Ordre : échange",
+     "mecaniques": []
+    },
+    {
+     "nom": "Ordre : repli",
+     "mecaniques": [
+      "soigne",
+      "fonce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Protocole de protection",
+     "mecaniques": []
+    },
+    {
+     "nom": "Protocole d'assistance",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Problème à trois bots",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Leon",
+   "nom_fr": "Léon",
+   "classe": "assassin",
+   "vie": 3300,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Lames tournantes",
+    "mecaniques": [],
+    "portee": 9.67,
+    "degats": 480,
+    "fois": 4,
+    "recharge": 1.9,
+    "munitions": 3,
+    "eventail": 35,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": [
+     100,
+     35
+    ]
+   },
+   "super": {
+    "nom": "Fumigène",
+    "mecaniques": [
+     "invisible"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Projecteur d'hologramme",
+     "mecaniques": [
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Sucette masquée",
+     "mecaniques": [
+      "invisible",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Fumée sans feu",
+     "mecaniques": [
+      "invisible",
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Invisi-soins",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Incognito",
+    "mecaniques": [
+     "invisible"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3600
+   }
+  },
+  {
+   "nom": "Lily",
+   "nom_fr": "Lily",
+   "classe": "assassin",
+   "vie": 4200,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Épine aiguisée",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 2.0,
+    "degats": 1060,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 2,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Émergence",
+    "mecaniques": [
+     "téléporte"
+    ],
+    "portee": 9.0,
+    "degats": 500
+   },
+   "gadgets": [
+    {
+     "nom": "Disparition",
+     "mecaniques": [
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Rempotage",
+     "mecaniques": [
+      "téléporte"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Éraflure",
+     "mecaniques": [
+      "téléporte",
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Vigilance",
+     "mecaniques": [
+      "accélère",
+      "charge le Super"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Germination",
+    "mecaniques": [
+     "téléporte",
+     "invoque",
+     "rebondit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Lola",
+   "nom_fr": "Lola",
+   "classe": "damage",
+   "vie": 4000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Regard de diamant",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 280,
+    "fois": 6,
+    "recharge": 1.7,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 15.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Mégalomane",
+    "mecaniques": [
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Clap",
+     "mecaniques": [
+      "étourdit",
+      "protège",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Doublure",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Improvisation",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Baiser de cinéma",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Grosse tête",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Lou",
+   "nom_fr": "Lou",
+   "classe": "controller",
+   "vie": 3500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Crème glaçante",
+    "mecaniques": [],
+    "portee": 9.33,
+    "degats": 440,
+    "fois": 3,
+    "recharge": 1.1,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Piste de glisse",
+    "mecaniques": [
+     "étourdit",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.67,
+    "degats": 40
+   },
+   "gadgets": [
+    {
+     "nom": "Bloc de glace",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "Sirop cryo",
+     "mecaniques": [
+      "étourdit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Super frais",
+     "mecaniques": [
+      "accélère",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Hypothermie",
+     "mecaniques": [
+      "affaiblit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tempête de granité",
+    "mecaniques": [
+     "étourdit",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Lumi",
+   "nom_fr": "Lumi",
+   "classe": "damage",
+   "vie": 3500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Attention, ça pique",
+    "mecaniques": [
+     "attire",
+     "perce"
+    ],
+    "portee": 8.0,
+    "degats": 600,
+    "fois": 1,
+    "recharge": null,
+    "munitions": 2,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Batterie explosive",
+    "mecaniques": [
+     "étourdit",
+     "zone au sol",
+     "par-dessus les murs",
+     "perce"
+    ],
+    "portee": 7.33,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Métal brûlant",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Glace à l'arme",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "World on fire",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Contre-temps",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Super solo",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "vie": 3100,
+    "degats": "900"
+   }
+  },
+  {
+   "nom": "Maisie",
+   "nom_fr": "Maisie",
+   "classe": "marksman",
+   "vie": 4000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Roquette pression",
+    "mecaniques": [
+     "attire"
+    ],
+    "portee": 8.67,
+    "degats": 1500,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Onde de choc",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 3.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Retraite !",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "C'est terminé !",
+     "mecaniques": [
+      "recharge les munitions",
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Précision mathématique",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Tremblements",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Après-coup",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1360"
+   }
+  },
+  {
+   "nom": "Mandy",
+   "nom_fr": "Mandy",
+   "classe": "marksman",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Ça peze",
+    "mecaniques": [
+     "porte plus loin"
+    ],
+    "portee": 9.0,
+    "degats": 1400,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Rayon sucré",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 40.0,
+    "degats": 2500
+   },
+   "gadgets": [
+    {
+     "nom": "Caramélisation",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Écroulis de chocolat",
+     "mecaniques": [
+      "perce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Sucre lent",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Bonbon dur",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Distribution de bonbons",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Max",
+   "nom_fr": "Max",
+   "classe": "support",
+   "vie": 3500,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Preste blaster",
+    "mecaniques": [
+     "recharge les munitions"
+    ],
+    "portee": 8.33,
+    "degats": 320,
+    "fois": 4,
+    "recharge": 1.3,
+    "munitions": 4,
+    "eventail": 30,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "À vos marques !",
+    "mecaniques": [
+     "accélère"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Module de déphasage",
+     "mecaniques": [
+      "fonce"
+     ]
+    },
+    {
+     "nom": "Baskets de recul",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Chargé à bloc",
+     "mecaniques": [
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Recharge éclair",
+     "mecaniques": [
+      "accélère",
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Inépuisable",
+    "mecaniques": [
+     "accélère",
+     "charge le Super"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Meeple",
+   "nom_fr": "Meeple",
+   "classe": "controller",
+   "vie": 3300,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Carcassombre",
+    "mecaniques": [],
+    "portee": 7.67,
+    "degats": 1260,
+    "fois": 1,
+    "recharge": 1.7,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Réussite critique",
+    "mecaniques": [
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Cité médiévale",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Ragequit",
+     "mecaniques": [
+      "étourdit",
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Carte prison",
+     "mecaniques": []
+    },
+    {
+     "nom": "Maître du jeu",
+     "mecaniques": [
+      "accélère",
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Le dernier maître du jeu",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Meg",
+   "nom_fr": "Meg",
+   "classe": "tank",
+   "vie": 2400,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Cible verrouillée",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 300,
+    "fois": 2,
+    "recharge": 1.3,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Méga machina",
+    "mecaniques": [
+     "saute"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Pièce de remplacement",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Recyclage",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Champ de force",
+     "mecaniques": [
+      "protège"
+     ]
+    },
+    {
+     "nom": "Heavy metal",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Renforcé au tungstène",
+    "mecaniques": [
+     "ralentit",
+     "porte plus loin"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "en désaccord",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vie": 3700,
+    "vitesse": 2.67
+   }
+  },
+  {
+   "nom": "Melodie",
+   "nom_fr": "Melody",
+   "classe": "assassin",
+   "vie": 4000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Notes monstrueuses",
+    "mecaniques": [],
+    "portee": 8.0,
+    "degats": 460,
+    "fois": 3,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 15.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Refrain entêtant",
+    "mecaniques": [
+     "attire",
+     "fonce"
+    ],
+    "portee": 5.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Accord parfait",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Interlude",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Basses cursives",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Version deluxe",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Flash mob",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "vie": 3800,
+    "degats": "3 × 1000"
+   }
+  },
+  {
+   "nom": "Mico",
+   "nom_fr": "Mico",
+   "classe": "assassin",
+   "vie": 3500,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Lâcher de micro",
+    "mecaniques": [
+     "saute"
+    ],
+    "portee": 4.0,
+    "degats": 1140,
+    "fois": 1,
+    "recharge": 2.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Saut vertigineux",
+    "mecaniques": [
+     "protège",
+     "saute"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Cri assommant",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Presto",
+     "mecaniques": [
+      "saute"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Singerie",
+     "mecaniques": []
+    },
+    {
+     "nom": "Grosses mandales",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Effet larsen",
+    "mecaniques": [
+     "étourdit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Mina",
+   "nom_fr": "Mina",
+   "classe": "damage",
+   "vie": 3600,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Combo de capoeira",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 8.0,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Furacão 3000",
+    "mecaniques": [
+     "saute",
+     "perce"
+    ],
+    "portee": 7.0,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Éolienne",
+     "mecaniques": [
+      "bloque les tirs",
+      "bâtit un obstacle"
+     ]
+    },
+    {
+     "nom": "Capo-quoi ?",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bim bam boum",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Move renversant",
+     "mecaniques": [
+      "étourdit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Torna-trio",
+    "mecaniques": [
+     "rebondit",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Moe",
+   "nom_fr": "Moe",
+   "classe": "damage",
+   "vie": 3600,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Pelle lance-pierre",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 5.0,
+    "degats": 500,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 9.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Machine de moe",
+    "mecaniques": [
+     "saute"
+    ],
+    "portee": 7.33,
+    "degats": 600
+   },
+   "gadgets": [
+    {
+     "nom": "Trouvailles",
+     "mecaniques": [
+      "accélère",
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Attaque en rat",
+     "mecaniques": [
+      "repousse",
+      "fonce",
+      "casse les murs"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Ricochets",
+     "mecaniques": [
+      "rebondit"
+     ]
+    },
+    {
+     "nom": "Excès de vitesse",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tout un fromage !",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 7.33
+   }
+  },
+  {
+   "nom": "Mortis",
+   "nom_fr": "Mortis",
+   "classe": "assassin",
+   "vie": 4000,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Coup de pelle",
+    "mecaniques": [
+     "fonce"
+    ],
+    "portee": 2.67,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 2.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Chauves-souris",
+    "mecaniques": [
+     "invoque",
+     "perce"
+    ],
+    "portee": 10.0,
+    "degats": 900
+   },
+   "gadgets": [
+    {
+     "nom": "Bobine de combo",
+     "mecaniques": []
+    },
+    {
+     "nom": "Créature de la nuit",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Moissombre",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Serpent sournois",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Boomerang sanguin",
+    "mecaniques": [
+     "soigne"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Mr. P",
+   "nom_fr": "Monsieur M.",
+   "classe": "controller",
+   "vie": 3700,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Votre valise, monsieur !",
+    "mecaniques": [
+     "rebondit",
+     "zone au sol"
+    ],
+    "portee": 7.0,
+    "degats": 760,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Attaque des porteurs",
+    "mecaniques": [
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Sonnette de table",
+     "mecaniques": [
+      "invoque",
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Robo-porteur de renfort",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Contenu explosif",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Chaises musicales",
+     "mecaniques": [
+      "invoque",
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Réunion de robo-porteurs",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Najia",
+   "nom_fr": "Najia",
+   "classe": "damage",
+   "vie": 3400,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Livraison ssspéciale",
+    "mecaniques": [
+     "saute",
+     "perce",
+     "dégâts dans la durée"
+    ],
+    "portee": 6.0,
+    "degats": 300,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 1,
+    "eventail": 0,
+    "vitesse_du_tir": 5.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Nœud de vipères",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 5.33,
+    "degats": 750
+   },
+   "gadgets": [
+    {
+     "nom": "Champs empoisonnés",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Jarre de najia",
+     "mecaniques": [
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Protecteur empoisonné",
+     "mecaniques": [
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Vénéneux",
+     "mecaniques": [
+      "frappe plus fort",
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Serpents jumelés",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "portee": 10.0,
+    "degats": "800"
+   }
+  },
+  {
+   "nom": "Nani",
+   "nom_fr": "Nani",
+   "classe": "marksman",
+   "vie": 2500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Angles morts",
+    "mecaniques": [],
+    "portee": 8.67,
+    "degats": 800,
+    "fois": 3,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 50,
+    "vitesse_du_tir": 13.3,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Contrôle à distance",
+    "mecaniques": [],
+    "portee": 3.33,
+    "degats": 1800
+   },
+   "gadgets": [
+    {
+     "nom": "Saut temporel",
+     "mecaniques": [
+      "téléporte"
+     ]
+    },
+    {
+     "nom": "Formulaire de retour",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Autofocus",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Acier trempé",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Gros bip",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "3 × 740"
+   }
+  },
+  {
+   "nom": "Nita",
+   "nom_fr": "Nita",
+   "classe": "damage",
+   "vie": 4200,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Rupture",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 6.0,
+    "degats": 960,
+    "fois": 1,
+    "recharge": 1.1,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 9.1,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Mal léché",
+    "mecaniques": [
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Patte d'ours",
+     "mecaniques": [
+      "étourdit"
+     ]
+    },
+    {
+     "nom": "Fourrure synthétique",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bonne patte",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Expéditif",
+     "mecaniques": [
+      "accélère"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Gros nounours",
+    "mecaniques": [
+     "accélère"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Nori",
+   "nom_fr": "Nori",
+   "classe": "assassin",
+   "vie": 3500,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Pêche pêchue",
+    "mecaniques": [
+     "attire",
+     "saute",
+     "par-dessus les murs"
+    ],
+    "portee": 3.67,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 0.1,
+    "munitions": 1,
+    "eventail": 260,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pêche du jour",
+    "mecaniques": [
+     "saute",
+     "frappe plus fort",
+     "zone au sol"
+    ],
+    "portee": 6.67,
+    "degats": 1250
+   },
+   "gadgets": [
+    {
+     "nom": "Nourri au sashimi",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Filet bien rempli",
+     "mecaniques": [
+      "étourdit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Belle prise",
+     "mecaniques": [
+      "attire"
+     ]
+    },
+    {
+     "nom": "Digne fils de sa mère",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": null,
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "vie": 3800,
+    "portee": 6.67,
+    "degats": "1100"
+   }
+  },
+  {
+   "nom": "Ollie",
+   "nom_fr": "Ollie",
+   "classe": "tank",
+   "vie": 5400,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Fais péter le son",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 6.33,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 27,
+    "vitesse_du_tir": 10.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Hypnose",
+    "mecaniques": [
+     "fonce"
+    ],
+    "portee": 5.67,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Régulateur",
+     "mecaniques": [
+      "saute"
+     ]
+    },
+    {
+     "nom": "Centre de l'attention",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bouge de là",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Nargueur",
+     "mecaniques": [
+      "soigne",
+      "protège",
+      "fonce"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Jusqu'au-boutiste",
+    "mecaniques": [
+     "accélère",
+     "fonce",
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Otis",
+   "nom_fr": "Otis",
+   "classe": "controller",
+   "vie": 3600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Encre de chine",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 500,
+    "fois": 3,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 22,
+    "vitesse_du_tir": 12.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Bonne étoile",
+    "mecaniques": [
+     "fait taire"
+    ],
+    "portee": 9.0,
+    "degats": 340
+   },
+   "gadgets": [
+    {
+     "nom": "Kit de camouflage",
+     "mecaniques": []
+    },
+    {
+     "nom": "Bombe à encre",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Baiser tentaculaire",
+     "mecaniques": [
+      "fait taire"
+     ]
+    },
+    {
+     "nom": "Recharge d'encre",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Immobilisation silencieuse",
+    "mecaniques": [
+     "étourdit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "3 × 460"
+   }
+  },
+  {
+   "nom": "Pam",
+   "nom_fr": "Pam",
+   "classe": "support",
+   "vie": 5000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Déferlante",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": 9.0,
+    "degats": 300,
+    "fois": 9,
+    "recharge": 1.3,
+    "munitions": 3,
+    "eventail": 60,
+    "vitesse_du_tir": 13.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Poutou magique",
+    "mecaniques": [
+     "soigne",
+     "invoque",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Modulateur d'impulsion",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Aimant à ferraille",
+     "mecaniques": [
+      "affaiblit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Câlin magique",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Très gros câlin",
+     "mecaniques": [
+      "soigne",
+      "invoque",
+      "dégâts dans la durée"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Maman bobo",
+    "mecaniques": [
+     "soigne",
+     "protège",
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "9 × 260"
+   }
+  },
+  {
+   "nom": "Pearl",
+   "nom_fr": "Pearl",
+   "classe": "damage",
+   "vie": 4300,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Fournée de cookies",
+    "mecaniques": [],
+    "portee": 9.0,
+    "degats": 280,
+    "fois": 6,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 40,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Explosion de vapeur",
+    "mecaniques": [
+     "zone au sol"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Carbonisé",
+     "mecaniques": [
+      "frappe plus fort",
+      "dégâts dans la durée"
+     ]
+    },
+    {
+     "nom": "Faits avec amour",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Et que ça chauffe",
+     "mecaniques": []
+    },
+    {
+     "nom": "Bouclier de chaleur",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Pyrolyse",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Penny",
+   "nom_fr": "Penny",
+   "classe": "controller",
+   "vie": 3500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Coup de tromblon",
+    "mecaniques": [],
+    "portee": 8.67,
+    "degats": 980,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Bon vieux boulet",
+    "mecaniques": [
+     "par-dessus les murs",
+     "dégâts dans la durée"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Baril de sel",
+     "mecaniques": [
+      "bloque les tirs"
+     ]
+    },
+    {
+     "nom": "Longue-vue",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Grosses pièces",
+     "mecaniques": [
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Maestro du blaster",
+     "mecaniques": [
+      "repousse",
+      "invoque"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Boulet tout neuf",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 8.0
+   }
+  },
+  {
+   "nom": "Pierce",
+   "nom_fr": "Pierce",
+   "classe": "marksman",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Sniper du petit bain",
+    "mecaniques": [
+     "frappe plus fort"
+    ],
+    "portee": 10.0,
+    "degats": 950,
+    "fois": 1,
+    "recharge": null,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Poisson dans l'eau",
+    "mecaniques": [
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 8.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Vagues de balles",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    },
+    {
+     "nom": "On ne brawl que deux fois",
+     "mecaniques": [
+      "repousse",
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Mission insubmersible",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Canardage",
+     "mecaniques": [
+      "accélère"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Deuxième vague",
+    "mecaniques": [
+     "protège",
+     "perce"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 11.0
+   }
+  },
+  {
+   "nom": "Piper",
+   "nom_fr": "Polly",
+   "classe": "marksman",
+   "vie": 2800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Parafusil",
+    "mecaniques": [],
+    "portee": 10.0,
+    "degats": 1800,
+    "fois": 1,
+    "recharge": 2.3,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": [
+     20,
+     100
+    ]
+   },
+   "super": {
+    "nom": "Et hop !",
+    "mecaniques": [
+     "saute"
+    ],
+    "portee": 8.67,
+    "degats": 900
+   },
+   "gadgets": [
+    {
+     "nom": "Visée automatique",
+     "mecaniques": [
+      "repousse"
+     ]
+    },
+    {
+     "nom": "Recette de grand-maman",
+     "mecaniques": [
+      "vise tout seul"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Embuscade",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Tir de recharge",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Envol explosif",
+    "mecaniques": [
+     "saute"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1700"
+   }
+  },
+  {
+   "nom": "Poco",
+   "nom_fr": "Poco",
+   "classe": "support",
+   "vie": 4000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Accord majeur",
+    "mecaniques": [
+     "soigne",
+     "perce"
+    ],
+    "portee": 7.0,
+    "degats": 760,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 130,
+    "vitesse_du_tir": 8.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Rappel",
+    "mecaniques": [
+     "soigne",
+     "perce"
+    ],
+    "portee": 9.33,
+    "degats": 2100
+   },
+   "gadgets": [
+    {
+     "nom": "Diapason",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Chant de protection",
+     "mecaniques": [
+      "protège",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Da capo",
+     "mecaniques": [
+      "soigne",
+      "protège"
+     ]
+    },
+    {
+     "nom": "Tintamarre",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Musique soignante",
+    "mecaniques": [
+     "soigne",
+     "protège"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "R-T",
+   "nom_fr": "R-T",
+   "classe": "damage",
+   "vie": 4100,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Tape-cible",
+    "mecaniques": [
+     "frappe plus fort"
+    ],
+    "portee": 10.0,
+    "degats": 700,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 15.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Cache-cache",
+    "mecaniques": [],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Plus possible",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Hacks !",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Calcul mental",
+     "mecaniques": []
+    },
+    {
+     "nom": "Dossier",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Surveillance à 360°",
+    "mecaniques": [
+     "charge le Super"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "en désaccord",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vitesse": 2.85
+   }
+  },
+  {
+   "nom": "Rico",
+   "nom_fr": "Ricochet",
+   "classe": "damage",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Balles ricochantes",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 9.67,
+    "degats": 300,
+    "fois": 5,
+    "recharge": 1.1,
+    "munitions": 3,
+    "eventail": 15,
+    "vitesse_du_tir": 11.6,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Snooker",
+    "mecaniques": [
+     "perce",
+     "rebondit"
+    ],
+    "portee": 13.33,
+    "degats": 360
+   },
+   "gadgets": [
+    {
+     "nom": "Lanceur multiple",
+     "mecaniques": [
+      "rebondit"
+     ]
+    },
+    {
+     "nom": "Multiballes",
+     "mecaniques": [
+      "rebondit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Super rebond",
+     "mecaniques": [
+      "rebondit",
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Repli robotique",
+     "mecaniques": [
+      "accélère",
+      "rebondit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Roi du rebond",
+    "mecaniques": [
+     "rebondit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Rosa",
+   "nom_fr": "Rosa",
+   "classe": "tank",
+   "vie": 5400,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Poings de pierre",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 3.67,
+    "degats": 500,
+    "fois": 3,
+    "recharge": 1.0,
+    "munitions": 3,
+    "eventail": 130,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Peau dure",
+    "mecaniques": [
+     "protège"
+    ],
+    "portee": null,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Lampe solaire",
+     "mecaniques": [
+      "invisible",
+      "fait pousser des buissons"
+     ]
+    },
+    {
+     "nom": "Buissons hostiles",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Soin par les plantes",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Gants épineux",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Racines collantes",
+    "mecaniques": [
+     "ralentit",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "3 × 460"
+   }
+  },
+  {
+   "nom": "Ruffs",
+   "nom_fr": "Médor",
+   "classe": "support",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Double laser",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 9.0,
+    "degats": 600,
+    "fois": 2,
+    "recharge": 1.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 12.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Largage aérien",
+    "mecaniques": [
+     "frappe plus fort",
+     "par-dessus les murs"
+    ],
+    "portee": 7.67,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Sacs de sable",
+     "mecaniques": [
+      "bloque les tirs",
+      "bâtit un obstacle"
+     ]
+    },
+    {
+     "nom": "Radio militaire",
+     "mecaniques": []
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Avantage aérien",
+     "mecaniques": [
+      "casse les murs",
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Promotion",
+     "mecaniques": [
+      "protège",
+      "porte plus loin"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Gentil toutou",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Sam",
+   "nom_fr": "Sam",
+   "classe": "assassin",
+   "vie": 5700,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Salade de phalanges",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 3.0,
+    "degats": 800,
+    "fois": 2,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 100,
+    "vitesse_du_tir": 16.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Poings explosifs",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 8.67,
+    "degats": 1400
+   },
+   "gadgets": [
+    {
+     "nom": "Champ magnétique",
+     "mecaniques": [
+      "attire"
+     ]
+    },
+    {
+     "nom": "Répulsion électrique",
+     "mecaniques": [
+      "repousse"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Robustesse",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Chargement à distance",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Hyperpoing",
+    "mecaniques": [
+     "charge le Super"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Sandy",
+   "nom_fr": "Émeri",
+   "classe": "controller",
+   "vie": 4100,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Lapidaire",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 6.0,
+    "degats": 900,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 80,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tempête de sable",
+    "mecaniques": [
+     "invoque",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Stimulateur de sommeil",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Sable magique",
+     "mecaniques": [
+      "saute"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Sablage",
+     "mecaniques": [
+      "dégâts dans la durée",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Mistral soignant",
+     "mecaniques": [
+      "soigne",
+      "zone au sol"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Vent vivifiant",
+    "mecaniques": [
+     "accélère",
+     "fait taire",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Shade",
+   "nom_fr": "Shade",
+   "classe": "assassin",
+   "vie": 3700,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Étreinte maudite",
+    "mecaniques": [
+     "frappe plus fort"
+    ],
+    "portee": 3.67,
+    "degats": 800,
+    "fois": 1,
+    "recharge": 0.8,
+    "munitions": 3,
+    "eventail": 300,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Forme incorporelle",
+    "mecaniques": [
+     "accélère"
+    ],
+    "portee": 3.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Bras longs",
+     "mecaniques": []
+    },
+    {
+     "nom": "Coup d'effroi",
+     "mecaniques": [
+      "saute"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Sinistre sprinteur",
+     "mecaniques": [
+      "accélère"
+     ]
+    },
+    {
+     "nom": "Capuche renforcée",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Chair de poule",
+    "mecaniques": [
+     "soigne"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "vie": 3400,
+    "portee": 1.33,
+    "degats": "1600"
+   }
+  },
+  {
+   "nom": "Shelly",
+   "nom_fr": "Shelly",
+   "classe": "damage",
+   "vie": 3900,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Chevrotine",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ],
+    "portee": 7.67,
+    "degats": 300,
+    "fois": 5,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 60,
+    "vitesse_du_tir": 10.3,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Super chevrotine",
+    "mecaniques": [
+     "repousse",
+     "perce"
+    ],
+    "portee": 7.67,
+    "degats": 320
+   },
+   "gadgets": [
+    {
+     "nom": "Avance rapide",
+     "mecaniques": [
+      "accélère",
+      "recharge les munitions"
+     ]
+    },
+    {
+     "nom": "Pigeons d'argile",
+     "mecaniques": [
+      "porte plus loin",
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Étourdi",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Pansement",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Double canon",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "5 × 340"
+   }
+  },
+  {
+   "nom": "Sirius",
+   "nom_fr": "Sirius",
+   "classe": "controller",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Starr rivales",
+    "mecaniques": [
+     "invoque",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 600,
+    "fois": 2,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 8.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Invocation des ombres",
+    "mecaniques": [
+     "invoque",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 10.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Une starr est née",
+     "mecaniques": [
+      "ralentit",
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Maître des ombres",
+     "mecaniques": [
+      "soigne",
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Hérauts du crépuscule",
+     "mecaniques": [
+      "accélère",
+      "invoque",
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Sombre starr",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Puissance illimitée !",
+    "mecaniques": [
+     "invoque"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "en désaccord",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "vitesse": 2.67,
+    "portee": 8.33
+   }
+  },
+  {
+   "nom": "Spike",
+   "nom_fr": "Spike",
+   "classe": "damage",
+   "vie": 3000,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Grenade kipik",
+    "mecaniques": [],
+    "portee": 7.67,
+    "degats": 540,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 7.2,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Épiné sur place",
+    "mecaniques": [
+     "ralentit",
+     "par-dessus les murs"
+    ],
+    "portee": 7.67,
+    "degats": 400
+   },
+   "gadgets": [
+    {
+     "nom": "Pique-épine",
+     "mecaniques": []
+    },
+    {
+     "nom": "Cactus en pot",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Fertilisant",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Balle courbe",
+     "mecaniques": []
+    }
+   ],
+   "hypercharge": {
+    "nom": "Floraison",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Sprout",
+   "nom_fr": "Wally",
+   "classe": "artillery",
+   "vie": 3200,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Graine de bombe",
+    "mecaniques": [
+     "rebondit",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": 1100,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 30,
+    "vitesse_du_tir": 5.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Haie",
+    "mecaniques": [
+     "bâtit un obstacle",
+     "par-dessus les murs"
+    ],
+    "portee": 7.67,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Paillis",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Sécateur",
+     "mecaniques": [
+      "bâtit un obstacle",
+      "charge le Super"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Dispersion",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Photosynthèse",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Épineux",
+    "mecaniques": [
+     "bâtit un obstacle"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1040"
+   }
+  },
+  {
+   "nom": "Squeak",
+   "nom_fr": "Squeak",
+   "classe": "controller",
+   "vie": 3800,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Bombe gluante",
+    "mecaniques": [],
+    "portee": 7.67,
+    "degats": 1160,
+    "fois": 1,
+    "recharge": 2.1,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Belle baballe",
+    "mecaniques": [
+     "par-dessus les murs"
+    ],
+    "portee": 8.33,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Élastique",
+     "mecaniques": [
+      "frappe plus fort",
+      "porte plus loin"
+     ]
+    },
+    {
+     "nom": "Résidus chimiques",
+     "mecaniques": [
+      "ralentit",
+      "révèle"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Réaction en chaîne",
+     "mecaniques": [
+      "frappe plus fort",
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Super collant",
+     "mecaniques": [
+      "ralentit"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Blob rebondissant",
+    "mecaniques": [
+     "rebondit"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1280"
+   }
+  },
+  {
+   "nom": "Starr Nova",
+   "nom_fr": "Starr Nova",
+   "classe": "assassin",
+   "vie": 3700,
+   "vitesse": 2.85,
+   "attaque": {
+    "nom": "Cheveux nova : go !",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 5.67,
+    "degats": 480,
+    "fois": 1,
+    "recharge": 1.6,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 50.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Cristal nova : transformation !",
+    "mecaniques": [
+     "soigne",
+     "accélère",
+     "fonce"
+    ],
+    "portee": 4.33,
+    "degats": 300
+   },
+   "gadgets": [
+    {
+     "nom": "Magical lévitation",
+     "mecaniques": []
+    },
+    {
+     "nom": "Starr de justice et d'amitié",
+     "mecaniques": [
+      "soigne",
+      "téléporte"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Niveau de puissance : maximum",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Technique starr mystique",
+     "mecaniques": [
+      "soigne",
+      "charge le Super"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Starr nova : l'hypercharge",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 6.67
+   }
+  },
+  {
+   "nom": "Stu",
+   "nom_fr": "Stu",
+   "classe": "assassin",
+   "vie": 3500,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Tout feu tout flamme",
+    "mecaniques": [],
+    "portee": 7.67,
+    "degats": 540,
+    "fois": 2,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.0,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Boost nitro",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ],
+    "portee": 2.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Levier de vitesse",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Roue libre",
+     "mecaniques": [
+      "fonce"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Dérapage",
+     "mecaniques": []
+    },
+    {
+     "nom": "Gasolessence",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Infinitro",
+    "mecaniques": []
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Surge",
+   "nom_fr": "Surge",
+   "classe": "damage",
+   "vie": 3300,
+   "vitesse": 2.35,
+   "attaque": {
+    "nom": "Jus-tice",
+    "mecaniques": [],
+    "portee": 6.67,
+    "degats": 1180,
+    "fois": 1,
+    "recharge": 2.0,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Mode fiesta",
+    "mecaniques": [
+     "accélère",
+     "porte plus loin"
+    ],
+    "portee": 3.33,
+    "degats": 1000
+   },
+   "gadgets": [
+    {
+     "nom": "Rush d'énergie",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    },
+    {
+     "nom": "Bouclier surpuissant",
+     "mecaniques": [
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Effet maximum",
+     "mecaniques": [
+      "rebondit"
+     ]
+    },
+    {
+     "nom": "À servir glacé",
+     "mecaniques": [
+      "charge le Super"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Palier 5",
+    "mecaniques": [
+     "saute"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Tara",
+   "nom_fr": "Tara",
+   "classe": "damage",
+   "vie": 3300,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Triple tarot",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 8.0,
+    "degats": 480,
+    "fois": 3,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 50,
+    "vitesse_du_tir": 10.5,
+    "gerbe": true,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Pesanteur",
+    "mecaniques": [
+     "attire",
+     "par-dessus les murs"
+    ],
+    "portee": 6.67,
+    "degats": 800
+   },
+   "gadgets": [
+    {
+     "nom": "Processeur psychique",
+     "mecaniques": [
+      "révèle"
+     ]
+    },
+    {
+     "nom": "Sort d'invocation",
+     "mecaniques": [
+      "invoque"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Portail sombre",
+     "mecaniques": [
+      "invoque"
+     ]
+    },
+    {
+     "nom": "Ombre réparatrice",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Supermassif",
+    "mecaniques": [
+     "porte plus loin",
+     "zone au sol"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Tick",
+   "nom_fr": "Tick",
+   "classe": "artillery",
+   "vie": 2400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Minimines",
+    "mecaniques": [
+     "saute",
+     "piège",
+     "par-dessus les murs"
+    ],
+    "portee": 8.67,
+    "degats": 680,
+    "fois": 3,
+    "recharge": 2.4,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 1.5,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Forte tête",
+    "mecaniques": [
+     "rebondit",
+     "par-dessus les murs"
+    ],
+    "portee": 3.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Caisse de mines",
+     "mecaniques": [
+      "piège"
+     ]
+    },
+    {
+     "nom": "Explosif ultime",
+     "mecaniques": [
+      "protège"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bien huilé",
+     "mecaniques": [
+      "soigne"
+     ]
+    },
+    {
+     "nom": "Recharge automatick",
+     "mecaniques": [
+      "soigne",
+      "recharge les munitions"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Tête baissée",
+    "mecaniques": [
+     "accélère"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Trunk",
+   "nom_fr": "Trunk",
+   "classe": "tank",
+   "vie": 5200,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Attaque de fourmis",
+    "mecaniques": [
+     "accélère"
+    ],
+    "portee": 3.33,
+    "degats": 1400,
+    "fois": 1,
+    "recharge": 1.5,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": null,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Soif de vengeance",
+    "mecaniques": [
+     "rebondit"
+    ],
+    "portee": 7.0,
+    "degats": 150
+   },
+   "gadgets": [
+    {
+     "nom": "Pour la reine !",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Fourmis ouvrières",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Seigneur des fourmis",
+     "mecaniques": []
+    },
+    {
+     "nom": "Colonie d'exploreuses",
+     "mecaniques": [
+      "révèle"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bébêtes qui montent",
+    "mecaniques": [
+     "dégâts dans la durée"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "confirmé"
+   },
+   "autre_source": {}
+  },
+  {
+   "nom": "Vince",
+   "nom_fr": "Vince",
+   "classe": "damage",
+   "vie": 3400,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Shot d'espresso",
+    "mecaniques": [],
+    "portee": 8.33,
+    "degats": 1100,
+    "fois": 1,
+    "recharge": 1.45,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 13.3,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Café grouillant",
+    "mecaniques": [
+     "perce"
+    ],
+    "portee": 9.0,
+    "degats": 400
+   },
+   "gadgets": [
+    {
+     "nom": "Café chaud",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Métamorphose en masse",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Retour à l'envoyeur",
+     "mecaniques": [
+      "zone au sol"
+     ]
+    },
+    {
+     "nom": "Pansement papillon",
+     "mecaniques": [
+      "soigne"
+     ]
+    }
+   ],
+   "hypercharge": null,
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "confirmé"
+   },
+   "autre_source": {
+    "portee": 6.67
+   }
+  },
+  {
+   "nom": "Wendy",
+   "nom_fr": "Wendy",
+   "classe": "support",
+   "vie": 2500,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Sèche-cheveux",
+    "mecaniques": [
+     "protège"
+    ],
+    "portee": 8.0,
+    "degats": 1000,
+    "fois": 1,
+    "recharge": 1.45,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 11.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Dôme protecteur",
+    "mecaniques": [
+     "protège",
+     "par-dessus les murs"
+    ],
+    "portee": 5.0,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Aéro-propulsion",
+     "mecaniques": [
+      "saute"
+     ]
+    },
+    {
+     "nom": "Grenade verte",
+     "mecaniques": [
+      "ralentit",
+      "soigne"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Bouclier ralentisseur",
+     "mecaniques": [
+      "ralentit",
+      "protège"
+     ]
+    },
+    {
+     "nom": "Bouclier solaire",
+     "mecaniques": [
+      "soigne",
+      "protège"
+     ]
+    }
+   ],
+   "hypercharge": null,
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "en désaccord",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "portee": 6.67,
+    "degats": "800"
+   }
+  },
+  {
+   "nom": "Willow",
+   "nom_fr": "Willow",
+   "classe": "controller",
+   "vie": 3600,
+   "vitesse": 2.5,
+   "attaque": {
+    "nom": "Lanterne maudite",
+    "mecaniques": [
+     "dégâts dans la durée",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": null,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 5.8,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Parasite",
+    "mecaniques": [
+     "soigne"
+    ],
+    "portee": 8.33,
+    "degats": null
+   },
+   "gadgets": [
+    {
+     "nom": "Sortilège",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    },
+    {
+     "nom": "Plongeon",
+     "mecaniques": [
+      "saute"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Amour aveugle",
+     "mecaniques": []
+    },
+    {
+     "nom": "Obsession",
+     "mecaniques": [
+      "accélère"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Bulle psychique",
+    "mecaniques": [
+     "protège"
+    ]
+   },
+   "verification": {
+    "vie": "en désaccord",
+    "vitesse": "confirmé",
+    "portee": "confirmé",
+    "degats": "une seule source"
+   },
+   "autre_source": {
+    "vie": 3300
+   }
+  },
+  {
+   "nom": "Ziggy",
+   "nom_fr": "Ziggy",
+   "classe": "controller",
+   "vie": 3200,
+   "vitesse": 2.67,
+   "attaque": {
+    "nom": "Tadam !",
+    "mecaniques": [
+     "invoque",
+     "zone au sol",
+     "par-dessus les murs"
+    ],
+    "portee": 7.33,
+    "degats": 950,
+    "fois": 1,
+    "recharge": 1.8,
+    "munitions": 3,
+    "eventail": 0,
+    "vitesse_du_tir": 96.7,
+    "gerbe": false,
+    "degats_selon_distance": null
+   },
+   "super": {
+    "nom": "Tempête spectaculaire",
+    "mecaniques": [
+     "zone au sol",
+     "perce"
+    ],
+    "portee": 13.33,
+    "degats": 700
+   },
+   "gadgets": [
+    {
+     "nom": "Raclée électrique",
+     "mecaniques": []
+    },
+    {
+     "nom": "Insaisissable",
+     "mecaniques": [
+      "téléporte"
+     ]
+    }
+   ],
+   "pouvoirs_star": [
+    {
+     "nom": "Coup de foudre",
+     "mecaniques": [
+      "ralentit"
+     ]
+    },
+    {
+     "nom": "Le grand ziggini",
+     "mecaniques": [
+      "frappe plus fort"
+     ]
+    }
+   ],
+   "hypercharge": {
+    "nom": "Le grand vortex",
+    "mecaniques": [
+     "charge le Super"
+    ]
+   },
+   "verification": {
+    "vie": "confirmé",
+    "vitesse": "confirmé",
+    "portee": "une seule source",
+    "degats": "en désaccord"
+   },
+   "autre_source": {
+    "degats": "1050"
+   }
+  }
+ ],
+ "sans_donnees": [
+  "Rey",
+  "Ruby",
+  "Thunder Frogs"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "video": "video-b, partie publiée par quelqu'un d'autre : ni conservée ni diffusée",
+ "note": "Relevé à l'oeil avant de lire l'analyse, jamais utilisé pour régler. « coups » : images où le joueur perd de la vie, d'après les nombres rouges affichés, une vue toutes les 18 images.",
+ "camps": [
+  "ennemi"
+ ],
+ "passages": [
+  [
+   190,
+   245
+  ]
+ ],
+ "attaques": [
+  [
+   "ennemi",
+   "tir",
+   203,
+   [
+    203,
+    211
+   ],
+   [
+    471,
+    206
+   ]
+  ]
+ ],
+ "coups": [
+  212,
+  478,
+  1090,
+  1308,
+  2325,
+  2475,
+  2508,
+  2538
+ ]
+}

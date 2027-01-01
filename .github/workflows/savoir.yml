@@ -1,0 +1,19 @@
+# Vérifie les fiches des Brawlers, sans connexion à la source.
+name: savoir
+on:
+  push:
+    paths: ["savoir/**", "data/brawlstars/**", ".github/workflows/savoir.yml"]
+permissions:
+  contents: read
+jobs:
+  fiches:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q savoir/tests
+      - run: python savoir/fiches.py Piper
