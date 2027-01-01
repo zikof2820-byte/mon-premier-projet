@@ -29,6 +29,7 @@ if "%VIDEO%"=="" set "VIDEO=%~dp0partie-test.mp4"
 set PYTHONHOME=
 set PYTHONPATH=
 set PYTHONNOUSERSITE=1
+set PYTHONUTF8=1
 if exist RESULTAT.txt del RESULTAT.txt
 echo ARENA AI analyse la partie. Cela peut durer plusieurs minutes.
 echo Ne ferme pas cette fenetre : le resultat s ouvrira tout seul.
@@ -86,6 +87,8 @@ def fabriquer(dossier, video=None):
     (dossier / "savoir").mkdir()
     for n in ("fiches.py", "importer.py", "brawlers.json", "plans.json"):
         shutil.copy(ICI.parent / "savoir" / n, dossier / "savoir" / n)
+    (dossier / "data" / "brawlstars").mkdir(parents=True)
+    shutil.copy(ICI.parent / "data" / "brawlstars" / "brawlers.json", dossier / "data" / "brawlstars" / "brawlers.json")
     (dossier / "LANCER.bat").write_bytes(LANCEUR.replace("\n", "\r\n").encode("ascii"))
     if video:
         shutil.copyfile(video, dossier / "partie-test.mp4")
